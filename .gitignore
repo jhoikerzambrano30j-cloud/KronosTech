@@ -25,3 +25,7 @@ desktop.ini
 
 .vercel
 .env*
+!.env.example
+
+# Supabase local
+supabase/.temp/
