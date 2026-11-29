@@ -1,0 +1,263 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
+import Link from "next/link";
+import { createClient } from "@/lib/supabase/client";
+
+type FormState = {
+  brand: string;
+  model: string;
+  storage: string;
+  color: string;
+  condition: string;
+  battery: string;
+  imei: string;
+  price: string;
+  status: string;
+  notes: string;
+};
+
+const initial: FormState = {
+  brand: "",
+  model: "",
+  storage: "",
+  color: "",
+  condition: "nuevo",
+  battery: "",
+  imei: "",
+  price: "",
+  status: "disponible",
+  notes: "",
+};
+
+const inputClass =
+  "w-full rounded-xl border border-white/10 bg-black/50 px-4 py-3 text-sm text-white outline-none transition placeholder:text-white/25 focus:border-[#5FE8FF]/60";
+
+const labelClass =
+  "mb-2 block text-[10px] font-semibold uppercase tracking-[0.22em] text-white/45";
+
+export default function ProductForm() {
+  const router = useRouter();
+  const supabase = useMemo(() => createClient(), []);
+  const [form, setForm] = useState<FormState>(initial);
+  const [error, setError] = useState<string | null>(null);
+  const [saving, setSaving] = useState(false);
+
+  function update(field: keyof FormState) {
+    return (
+      event: React.ChangeEvent<
+        HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
+      >
+    ) => {
+      setForm((prev) => ({ ...prev, [field]: event.target.value }));
+    };
+  }
+
+  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setError(null);
+
+    if (!form.brand.trim() || !form.model.trim()) {
+      setError("Marca y modelo son obligatorios.");
+      return;
+    }
+
+    if (form.imei && !/^\d{15}$/.test(form.imei.trim())) {
+      setError("El IMEI debe tener exactamente 15 dígitos.");
+      return;
+    }
+
+    setSaving(true);
+
+    const { error } = await supabase.from("products").insert({
+      brand: form.brand.trim(),
+      model: form.model.trim(),
+      storage: form.storage.trim() || null,
+      color: form.color.trim() || null,
+      condition: form.condition,
+      battery_health: form.battery ? Number(form.battery) : null,
+      imei: form.imei.trim() || null,
+      price_usd: Number(form.price) || 0,
+      status: form.status,
+      notes: form.notes.trim() || null,
+    });
+
+    if (error) {
+      setError(error.message);
+      setSaving(false);
+      return;
+    }
+
+    router.push("/admin/productos");
+    router.refresh();
+  }
+
+  return (
+    <form onSubmit={handleSubmit} className="space-y-5">
+      <div className="grid gap-5 sm:grid-cols-2">
+        <div>
+          <label htmlFor="brand" className={labelClass}>
+            Marca *
+          </label>
+          <input
+            id="brand"
+            required
+            value={form.brand}
+            onChange={update("brand")}
+            placeholder="Apple, Samsung, Xiaomi…"
+            className={inputClass}
+          />
+        </div>
+        <div>
+          <label htmlFor="model" className={labelClass}>
+            Modelo *
+          </label>
+          <input
+            id="model"
+            required
+            value={form.model}
+            onChange={update("model")}
+            placeholder="iPhone 15 Pro"
+            className={inputClass}
+          />
+        </div>
+        <div>
+          <label htmlFor="storage" className={labelClass}>
+            Almacenamiento
+          </label>
+          <input
+            id="storage"
+            value={form.storage}
+            onChange={update("storage")}
+            placeholder="256 GB"
+            className={inputClass}
+          />
+        </div>
+        <div>
+          <label htmlFor="color" className={labelClass}>
+            Color
+          </label>
+          <input
+            id="color"
+            value={form.color}
+            onChange={update("color")}
+            placeholder="Titanio natural"
+            className={inputClass}
+          />
+        </div>
+        <div>
+          <label htmlFor="condition" className={labelClass}>
+            Condición
+          </label>
+          <select
+            id="condition"
+            value={form.condition}
+            onChange={update("condition")}
+            className={inputClass}
+          >
+            <option value="nuevo">Nuevo</option>
+            <option value="usado">Usado certificado</option>
+          </select>
+        </div>
+        <div>
+          <label htmlFor="battery" className={labelClass}>
+            Batería (%)
+          </label>
+          <input
+            id="battery"
+            type="number"
+            min={0}
+            max={100}
+            value={form.battery}
+            onChange={update("battery")}
+            placeholder="100"
+            className={inputClass}
+          />
+        </div>
+        <div>
+          <label htmlFor="imei" className={labelClass}>
+            IMEI
+          </label>
+          <input
+            id="imei"
+            inputMode="numeric"
+            maxLength={15}
+            value={form.imei}
+            onChange={update("imei")}
+            placeholder="15 dígitos"
+            className={`${inputClass} font-mono tracking-wider`}
+          />
+        </div>
+        <div>
+          <label htmlFor="price" className={labelClass}>
+            Precio (USD) *
+          </label>
+          <input
+            id="price"
+            type="number"
+            min={0}
+            step="0.01"
+            required
+            value={form.price}
+            onChange={update("price")}
+            placeholder="0.00"
+            className={inputClass}
+          />
+        </div>
+        <div>
+          <label htmlFor="status" className={labelClass}>
+            Estado
+          </label>
+          <select
+            id="status"
+            value={form.status}
+            onChange={update("status")}
+            className={inputClass}
+          >
+            <option value="disponible">Disponible</option>
+            <option value="reservado">Reservado</option>
+            <option value="vendido">Vendido</option>
+            <option value="garantia">En garantía</option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <label htmlFor="notes" className={labelClass}>
+          Notas
+        </label>
+        <textarea
+          id="notes"
+          rows={3}
+          value={form.notes}
+          onChange={update("notes")}
+          placeholder="Detalles del equipo, accesorios incluidos, observaciones…"
+          className={inputClass}
+        />
+      </div>
+
+      {error ? (
+        <p className="rounded-xl border border-red-500/20 bg-red-500/10 px-4 py-3 text-sm text-red-300">
+          {error}
+        </p>
+      ) : null}
+
+      <div className="flex flex-wrap gap-3 pt-2">
+        <button
+          type="submit"
+          disabled={saving}
+          className="rounded-xl bg-[#5FE8FF] px-6 py-3 text-sm font-semibold text-black transition hover:bg-[#8df0ff] disabled:cursor-not-allowed disabled:opacity-60"
+        >
+          {saving ? "Guardando…" : "Guardar producto"}
+        </button>
+        <Link
+          href="/admin/productos"
+          className="rounded-xl border border-white/10 px-6 py-3 text-sm text-white/60 transition hover:border-white/25"
+        >
+          Cancelar
+        </Link>
+      </div>
+    </form>
+  );
+}

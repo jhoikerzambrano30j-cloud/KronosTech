@@ -1,0 +1,42 @@
+import type { Metadata } from "next";
+import { Inter, Michroma, Montserrat } from "next/font/google";
+import "./globals.css";
+
+const michroma = Michroma({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-michroma",
+  display: "swap",
+});
+
+const montserrat = Montserrat({
+  subsets: ["latin"],
+  variable: "--font-montserrat",
+  display: "swap",
+});
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  title: "KRONOSTECH — Tecnología que trasciende",
+  description:
+    "Teléfonos, cargadores y accesorios con IMEI verificado, garantía real y atención personal.",
+  icons: { icon: "/brand/isotipo-1024.png" },
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{ children: React.ReactNode }>) {
+  return (
+    <html
+      lang="es"
+      className={`${michroma.variable} ${montserrat.variable} ${inter.variable}`}
+    >
+      <body>{children}</body>
+    </html>
+  );
+}
