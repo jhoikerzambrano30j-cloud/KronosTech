@@ -1,0 +1,24 @@
+# Dependencias
+node_modules/
+
+# Secretos y configuracion local
+.env
+.env.*
+*.local
+
+# Archivos comprimidos y respaldos
+*.zip
+_archivo/
+backups/
+
+# Datos privados del negocio (futuro)
+datos/
+facturas/
+fotos/
+clientes/
+
+# Sistema
+Thumbs.db
+desktop.ini
+.DS_Store
+*.log
