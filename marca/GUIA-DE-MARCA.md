@@ -167,8 +167,10 @@ Las tres están en `fuentes/` (licencia SIL Open Font License). Michroma es la q
 - Reemplaza “NOMBRE APELLIDO”, “FUNDADOR” y los datos de contacto.
 - Ambas caras van en negro puro con acabado mate; si puedes, pide **laminado mate + tinta fluorescente** para el cian.
 
-### 5.6 Presentación
+### 5.6 Presentación y manual
 - `presentacion-marca-2400x1920.png` → lámina general del kit.
+- `manual/KRONOSTECH-manual-de-marca.pdf` → manual completo A4 de 10 páginas.
+- `redes/KRONOSTECH-hoja-de-iconos-y-redes.png` → hoja de iconos, perfiles y portadas con nombres y medidas.
 
 ---
 
@@ -220,6 +222,22 @@ marca/
 │  ├─ tarjeta-frente-2100x1200.png
 │  ├─ tarjeta-reverso-2100x1200.png
 │  └─ presentacion-marca-2400x1920.png
+├─ manual/
+│  ├─ KRONOSTECH-manual-de-marca.pdf       Manual completo A4
+│  └─ manual-de-marca.html                 Fuente editable
+├─ redes/
+│  ├─ KRONOSTECH-hoja-de-iconos-y-redes.png
+│  ├─ whatsapp-perfil-1080.png
+│  ├─ instagram-perfil-1080.png
+│  ├─ facebook-perfil-1080.png
+│  ├─ tiktok-perfil-1080.png
+│  ├─ youtube-perfil-1080.png
+│  ├─ facebook-portada-1500x500.png
+│  ├─ linkedin-portada-1584x396.png
+│  ├─ youtube-banner-2560x1440.png
+│  ├─ app-icon-1024.png
+│  ├─ isotipo-transparente.png
+│  └─ favicon-512.png · favicon-192.png · favicon-32.png
 ├─ fuentes/                               Michroma + Montserrat + Inter + OFL
 ├─ galeria.html                           Vista rápida del kit
 ├─ GUIA-DE-MARCA.md                       Este documento

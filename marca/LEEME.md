@@ -2,6 +2,15 @@
 
 Estilo **negro puro · cian neón · violeta · cobre**, basado en el logo del casco + reloj de arena.
 
+## Manual y hoja de iconos
+
+- **Manual de marca completo:** `manual/KRONOSTECH-manual-de-marca.pdf` (10 páginas A4).
+- **Fuente editable del manual:** `manual/manual-de-marca.html`.
+- **Hoja de iconos y redes:** `redes/KRONOSTECH-hoja-de-iconos-y-redes.png` (2400 × 1750 px).
+- **Perfiles listos por red:** `redes/whatsapp-perfil-1080.png`, `instagram-perfil-1080.png`, `facebook-perfil-1080.png`, `tiktok-perfil-1080.png`, `youtube-perfil-1080.png`.
+- **Portadas:** `redes/facebook-portada-1500x500.png`, `redes/linkedin-portada-1584x396.png`, `redes/youtube-banner-2560x1440.png`.
+- **Favicons:** `redes/favicon-512.png`, `favicon-192.png`, `favicon-32.png`.
+
 ## Lo primero que debes hacer
 
 1. **Instala las fuentes** de `fuentes/` (doble clic → Instalar): **Michroma**, **Montserrat** e **Inter**.
@@ -18,10 +27,10 @@ Estilo **negro puro · cian neón · violeta · cobre**, basado en el logo del c
 
 | Necesitas | Archivo |
 |---|---|
-| Foto de perfil (WhatsApp, Instagram, TikTok, Facebook) | `png/perfil-redes-1080.png` |
-| Portada de Facebook o X | `png/portada-redes-1500x500.png` |
-| Portada de LinkedIn | `png/portada-linkedin-1584x396.png` |
-| Portada de YouTube | `png/portada-youtube-2560x1440.png` |
+| Foto de perfil (WhatsApp, Instagram, TikTok, Facebook) | `redes/whatsapp-perfil-1080.png` y equivalentes por red |
+| Portada de Facebook o X | `redes/facebook-portada-1500x500.png` |
+| Portada de LinkedIn | `redes/linkedin-portada-1584x396.png` |
+| Portada de YouTube | `redes/youtube-banner-2560x1440.png` |
 
 ### App / web
 

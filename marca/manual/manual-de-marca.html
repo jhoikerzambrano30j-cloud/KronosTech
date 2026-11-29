@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>KRONOSTECH · Manual de marca</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@500;600;700&family=Michroma&display=swap" rel="stylesheet">
+<style>
+  @page{size:A4;margin:0}
+  *{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  html,body{margin:0;padding:0;background:#fff;color:#0B1115}
+  body{font-family:Inter,'Segoe UI',Arial,sans-serif}
+  .page{width:210mm;height:297mm;padding:15mm 15mm 12mm;position:relative;overflow:hidden;page-break-after:always;background:#fff}
+  .page.dark{background:#000;color:#fff}
+  .page:last-child{page-break-after:auto}
+  .top{display:flex;justify-content:space-between;border-bottom:1px solid #DDE5E8;padding-bottom:7px;font-family:Montserrat;font-size:7px;font-weight:600;letter-spacing:.24em;color:#7C8F99;text-transform:uppercase}
+  .dark .top{border-color:#172126;color:#7C8F99}
+  .content{margin-top:18px;position:relative}
+  .sec{font-family:Michroma;font-size:10px;letter-spacing:.12em;color:#1E8FA6}
+  h1{font-family:Montserrat;font-size:28px;line-height:1.08;font-weight:600;margin:7px 0 8px}
+  h2{font-family:Montserrat;font-size:11px;line-height:1.3;font-weight:600;letter-spacing:.16em;text-transform:uppercase;margin:18px 0 7px}
+  p{font-size:9.6px;line-height:1.62;color:#3B4A50;margin:0 0 6px}
+  .dark p{color:#A9B8BE}
+  .muted{color:#7C8F99}
+  .cyan{color:#1E8FA6}
+  .white{color:#fff}
+  .gold{color:#C9A063}
+  .two{display:grid;grid-template-columns:1.15fr .85fr;gap:16px}
+  .three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+  .card{background:#050708;border:1px solid #172126;border-radius:8px;padding:12px}
+  .card p{color:#A9B8BE}
+  .card p b{color:#fff}
+  .soft{background:#F6F9FA;border:1px solid #DDE5E8;border-radius:8px;padding:12px}
+  .label{font-family:Montserrat;font-size:7px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#7C8F99}
+  .rule{height:1px;background:#DDE5E8;margin:12px 0}
+  .dark .rule{background:#172126}
+
+  /* Cover */
+  .cover{padding:0}
+  .cover-top{position:absolute;left:15mm;right:15mm;top:12mm;display:flex;justify-content:space-between;font-family:Montserrat;font-size:8px;letter-spacing:.28em;color:#6C7C84}
+  .cover-center{position:absolute;left:0;right:0;top:38mm;text-align:center}
+  .cover-icon{height:54mm;width:auto;filter:drop-shadow(0 0 18px rgba(95,232,255,.35))}
+  .cover-logo{width:145mm;margin:6mm auto 0;display:block}
+  .cover-kicker{font-family:Montserrat;font-size:8px;font-weight:600;letter-spacing:.4em;color:#5FE8FF;margin-top:12mm}
+  .cover h1{font-family:Michroma;font-size:26px;font-weight:400;letter-spacing:.02em;margin:5mm 0 0;color:#fff}
+  .cover-tag{font-family:Montserrat;font-size:9px;letter-spacing:.24em;color:#9FB4C0;margin-top:5mm}
+  .cover-foot{position:absolute;left:15mm;right:15mm;bottom:12mm;display:flex;justify-content:space-between;border-top:1px solid #172126;padding-top:5mm;font-family:Montserrat;font-size:7px;letter-spacing:.24em;color:#4C616E}
+
+  /* Footer */
+  .foot{position:absolute;left:15mm;right:15mm;bottom:8mm;display:flex;justify-content:space-between;border-top:1px solid #DDE5E8;padding-top:3mm;font-family:Montserrat;font-size:6.5px;letter-spacing:.24em;color:#7C8F99}
+  .dark .foot{border-color:#172126}
+  .pnum{color:#1E8FA6;font-weight:600}
+
+  /* Swatches */
+  .swatches{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+  .sw{border:1px solid #DDE5E8;border-radius:7px;overflow:hidden}
+  .sw .chip{height:44px}
+  .sw .info{padding:7px 8px}
+  .sw .nm{font-family:Montserrat;font-size:8px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+  .sw .code{font-family:monospace;font-size:7px;color:#5B6B73;line-height:1.55;margin-top:3px}
+  .bar{display:flex;height:10px;border-radius:99px;overflow:hidden;margin-top:8px}
+  .bar span{display:block}
+  .legend{display:flex;justify-content:space-between;font-size:6.5px;color:#7C8F99;margin-top:5px}
+
+  /* Type */
+  .type{border:1px solid #DDE5E8;border-radius:8px;padding:12px}
+  .type .big{font-size:38px;line-height:1;margin-bottom:8px}
+  .type .family{font-family:Montserrat;font-size:8px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+  .type .role{font-size:7.5px;color:#7C8F99;margin-top:3px}
+  .scale{border:1px solid #DDE5E8;border-radius:8px;overflow:hidden}
+  .scale div{display:flex;justify-content:space-between;padding:5px 9px;border-bottom:1px solid #EEF2F4;font-size:8px}
+  .scale div:last-child{border-bottom:0}
+  .scale b{font-family:Montserrat;font-weight:600;font-size:7px;letter-spacing:.12em;text-transform:uppercase;color:#5B6B73}
+
+  /* Logo cards */
+  .logogrid{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:9px}
+  .logocard{background:#050708;border:1px solid #172126;border-radius:8px;padding:10px;display:flex;align-items:center;justify-content:center;min-height:130px}
+  .logocard img{max-width:100%;max-height:62px}
+  .caption{font-family:Montserrat;font-size:6.5px;letter-spacing:.16em;color:#7C8F99;text-transform:uppercase;margin-top:5px}
+
+  /* Icons */
+  .icons{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+  .iconbox{background:#050708;border:1px solid #172126;border-radius:8px;padding:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100px}
+  .iconbox img{max-width:58px;max-height:58px}
+  .iconbox .cap{font-family:Montserrat;font-size:6px;letter-spacing:.14em;color:#7C8F99;margin-top:5px;text-align:center}
+  .covers{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .covers img{width:100%;border:1px solid #172126;border-radius:5px}
+
+  /* Apps */
+  .apps{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .apps img{width:100%;border:1px solid #DDE5E8;border-radius:6px;background:#fff}
+
+  /* Table */
+  .table{border:1px solid #DDE5E8;border-radius:7px;overflow:hidden}
+  .tr{display:flex;border-bottom:1px solid #EEF2F4;font-size:7.5px}
+  .tr:last-child{border-bottom:0}
+  .tr span{padding:5px 8px}
+  .tr span:first-child{flex:1.2;color:#5B6B73}
+  .tr span:last-child{flex:1;font-family:monospace;color:#1E8FA6;text-align:right}
+  .dark .table{border-color:#172126}
+  .dark .tr{border-color:#172126;color:#A9B8BE}
+  .dark .tr span:first-child{color:#8A9AA3}
+
+  /* Steps */
+  .steps{counter-reset:s}
+  .step{display:grid;grid-template-columns:22px 1fr;gap:8px;margin-bottom:8px}
+  .step:before{counter-increment:s;content:"0" counter(s);font-family:Michroma;font-size:8px;color:#7C4DFF}
+  .step b{font-family:Montserrat;font-size:8.5px;font-weight:600;letter-spacing:.04em;display:block}
+  .step p{margin:1px 0 0;font-size:8.6px}
+  .note{border-left:2px solid #1E8FA6;padding-left:9px;font-size:8px;line-height:1.55;color:#5B6B73;margin-top:8px}
+</style>
+</head>
+<body>
+
+<!-- 01 COVER -->
+<section class="page dark cover">
+  <div class="cover-top"><span>MANUAL DE MARCA</span><span>EDICIÓN 2026</span></div>
+  <div class="cover-center">
+    <img class="cover-icon" src="../png/isotipo.png" alt="">
+    <img class="cover-logo" src="../png/logo-horizontal-transparente.png" alt="">
+    <p class="cover-kicker">IDENTIDAD VISUAL</p>
+    <h1>Manual de marca</h1>
+    <p class="cover-tag">TECNOLOGÍA QUE TRASCIENDE EL TIEMPO</p>
+  </div>
+  <div class="cover-foot"><span>KRONOSTECH</span><span>NEGRO · CROMO · CIAN · VIOLETA</span></div>
+</section>
+
+<!-- 02 LA MARCA -->
+<section class="page">
+  <div class="top"><span>MANUAL DE MARCA</span><span>KRONOSTECH</span></div>
+  <div class="content">
+    <div class="sec">01 · LA MARCA</div>
+    <h1>Una marca construida sobre el tiempo.</h1>
+    <div class="two">
+      <div>
+        <p><b>KRONOSTECH</b> nace de <b>Kronos</b> (tiempo) y <b>tech</b> (tecnología). El casco y el reloj de arena representan precisión, duración y confianza; el neón cian y violeta aportan el lado tecnológico.</p>
+        <p>La promesa es simple: tecnología premium con trato real. Equipos verificados, precios claros y respaldo después de la compra.</p>
+        <h2>Tagline</h2>
+        <p><b>Tecnología que trasciende.</b><br>Versión larga: <i>Tecnología que trasciende el tiempo.</i></p>
+        <h2>Tono de voz</h2>
+        <p>Claro · Premium sin arrogancia · Directo · Confiable.</p>
+      </div>
+      <div class="card">
+        <p class="label">ESENCIA</p>
+        <p style="font-family:Montserrat;font-size:17px;line-height:1.25;color:#fff;margin-top:10px">Tecnología premium.<br><span style="color:#5FE8FF">Confianza real.</span></p>
+        <div class="rule"></div>
+        <p style="font-size:8px;color:#8A9AA3">Kronos + Tech<br>Tiempo + tecnología<br>Precisión que permanece.</p>
+      </div>
+    </div>
+    <h2>Descripción para redes</h2>
+    <div class="soft">
+      <p style="margin:0"><b>KRONOSTECH</b> · Tecnología que trasciende. Teléfonos, cargadores, audio y accesorios con IMEI verificado, factura y garantía real. Atención personal antes y después de la compra.</p>
+    </div>
+    <h2>Personalidad</h2>
+    <div class="three">
+      <div class="soft"><p style="margin:0"><b>Precisa</b></p><p style="margin:3px 0 0;font-size:8px">Cada detalle importa: IMEI, batería, condición y precio.</p></div>
+      <div class="soft"><p style="margin:0"><b>Cercana</b></p><p style="margin:3px 0 0;font-size:8px">Atención real antes y después de la compra.</p></div>
+      <div class="soft"><p style="margin:0"><b>Transparente</b></p><p style="margin:3px 0 0;font-size:8px">Factura, garantía y condiciones sin letra pequeña.</p></div>
+    </div>
+    <div class="card" style="margin-top:10px;text-align:center;padding:14px">
+      <p style="font-family:Montserrat;font-size:12px;line-height:1.4;color:#fff;margin:0">“No vendemos solo equipos. Vendemos la tranquilidad de que el equipo es real.”</p>
+      <p style="font-size:7px;letter-spacing:.24em;color:#5FE8FF;margin:6px 0 0">KRONOSTECH</p>
+    </div>
+  </div>
+  <div class="foot"><span class="pnum">02</span><span>TECNOLOGÍA QUE TRASCIENDE</span></div>
+</section>
+
+<!-- 03 LOGO -->
+<section class="page">
+  <div class="top"><span>MANUAL DE MARCA</span><span>KRONOSTECH</span></div>
+  <div class="content">
+    <div class="sec">02 · EL LOGO</div>
+    <h1>El símbolo: casco + reloj de arena.</h1>
+    <p>El isotipo combina un casco futurista con un reloj de arena. Las líneas de neón cian, los detalles violeta y el filo de cobre construyen una marca tecnológica, precisa y reconocible.</p>
+    <div class="logogrid" style="margin-top:10px">
+      <div>
+        <div class="logocard"><img src="../png/logo-horizontal-transparente.png" alt=""></div>
+        <div class="caption">HORIZONTAL · FONDO OSCURO</div>
+      </div>
+      <div>
+        <div class="logocard"><img src="../png/logo-vertical-fondo-negro-1400x1400.png" alt="" style="max-height:120px"></div>
+        <div class="caption">VERTICAL</div>
+      </div>
+      <div>
+        <div class="logocard"><img src="../png/isotipo-1024.png" alt="" style="max-height:90px"></div>
+        <div class="caption">ISOTIPO</div>
+      </div>
+    </div>
+    <div class="two" style="margin-top:12px">
+      <div>
+        <h2>Área de respeto</h2>
+        <p>Deja libre, como mínimo, la altura del reloj de arena alrededor del logo. Nada de textos, bordes ni otros logos dentro de ese espacio.</p>
+        <h2>Tamaños mínimos</h2>
+        <p>Isotipo: 24 px digital / 8 mm impresión.<br>Logo horizontal: 120 px digital / 30 mm impresión.</p>
+      </div>
+      <div>
+        <h2>Sí / No</h2>
+        <p style="color:#1E8FA6">✓ Sobre negro puro o foto oscura con contraste.<br>✓ Una tinta para sellos o grabados.<br>✓ Versión horizontal cuando haya espacio.</p>
+        <p style="color:#B42318">✕ Sobre blanco sin placa negra.<br>✕ Deformar, rotar o añadir efectos.<br>✕ Cambiar el cian por otro color.</p>
+      </div>
+    </div>
+    <h2>Versiones y archivos</h2>
+    <div class="table">
+      <div class="tr"><span>Horizontal (fondo oscuro)</span><span>logo-horizontal-transparente.png</span></div>
+      <div class="tr"><span>Vertical</span><span>logo-vertical-fondo-negro-1400x1400.png</span></div>
+      <div class="tr"><span>Solo símbolo</span><span>isotipo-1024.png / isotipo.png</span></div>
+      <div class="tr"><span>Icono de app</span><span>app-icon-1024.png</span></div>
+    </div>
+  </div>
+  <div class="foot"><span class="pnum">03</span><span>TECNOLOGÍA QUE TRASCIENDE</span></div>
+</section>
+
+<!-- 04 COLOR -->
+<section class="page">
+  <div class="top"><span>MANUAL DE MARCA</span><span>KRONOSTECH</span></div>
+  <div class="content">
+    <div class="sec">03 · COLOR</div>
+    <h1>Negro puro, cian y violeta.</h1>
+    <p>El negro es el escenario; el cian es la energía; el violeta aporta profundidad; la plata y el cobre dan el acabado premium.</p>
+    <div class="swatches" style="margin-top:9px">
+      <div class="sw"><div class="chip" style="background:#000000"></div><div class="info"><div class="nm">Negro puro</div><div class="code">#000000<br>RGB 0 · 0 · 0<br>CMYK 0 · 0 · 0 · 100</div></div></div>
+      <div class="sw"><div class="chip" style="background:#5FE8FF"></div><div class="info"><div class="nm">Cian neón</div><div class="code">#5FE8FF<br>RGB 95 · 232 · 255<br>CMYK 55 · 0 · 12 · 0</div></div></div>
+      <div class="sw"><div class="chip" style="background:#7C4DFF"></div><div class="info"><div class="nm">Violeta</div><div class="code">#7C4DFF<br>RGB 124 · 77 · 255<br>CMYK 65 · 70 · 0 · 0</div></div></div>
+      <div class="sw"><div class="chip" style="background:#D9E8EE"></div><div class="info"><div class="nm">Plata</div><div class="code">#D9E8EE<br>RGB 217 · 232 · 238<br>CMYK 12 · 4 · 5 · 0</div></div></div>
+      <div class="sw"><div class="chip" style="background:#C9A063"></div><div class="info"><div class="nm">Cobre</div><div class="code">#C9A063<br>RGB 201 · 160 · 99<br>CMYK 22 · 36 · 66 · 3</div></div></div>
+      <div class="sw"><div class="chip" style="background:#1E8FA6"></div><div class="info"><div class="nm">Teal</div><div class="code">#1E8FA6<br>RGB 30 · 143 · 166<br>CMYK 80 · 35 · 35 · 10</div></div></div>
+    </div>
+    <h2>Proporción de uso</h2>
+    <div class="bar">
+      <span style="width:85%;background:#000"></span><span style="width:8%;background:#5FE8FF"></span><span style="width:4%;background:#D9E8EE"></span><span style="width:2%;background:#7C4DFF"></span><span style="width:1%;background:#C9A063"></span>
+    </div>
+    <div class="legend"><span>85% negro</span><span>8% cian</span><span>4% plata</span><span>2% violeta</span><span>1% cobre</span></div>
+    <div class="note">El cian sobre negro funciona para títulos y detalles, no para párrafos pequeños. Sobre papel blanco usa <b>#1E8FA6</b>. El neón es digital: en imprenta se imprime como cian/teal plano o con tinta fluorescente.</div>
+    <h2>Cómo aplicar</h2>
+    <div class="two">
+      <div class="card">
+        <p class="label">DIGITAL</p>
+        <p style="margin-top:6px">Fondo negro puro. El cian se usa en títulos, precios y detalles. El violeta solo en acentos pequeños.</p>
+        <div class="bar" style="margin-top:8px"><span style="width:85%;background:#000;border:1px solid #26333A"></span><span style="width:8%;background:#5FE8FF"></span><span style="width:4%;background:#D9E8EE"></span><span style="width:2%;background:#7C4DFF"></span><span style="width:1%;background:#C9A063"></span></div>
+      </div>
+      <div class="soft">
+        <p class="label">PAPEL</p>
+        <p style="margin-top:6px">No uses bloques grandes de cian. Para texto sobre blanco cambia a <b>#1E8FA6</b>. El negro puro funciona mejor en bandas y tarjetas.</p>
+        <p style="margin:6px 0 0;font-size:8px;color:#B42318">✕ Cian neón en párrafos.<br>✕ Degradados metálicos sin prueba de color.</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span class="pnum">04</span><span>TECNOLOGÍA QUE TRASCIENDE</span></div>
+</section>
+
+<!-- 05 TIPOGRAFÍA -->
+<section class="page">
+  <div class="top"><span>MANUAL DE MARCA</span><span>KRONOSTECH</span></div>
+  <div class="content">
+    <div class="sec">04 · TIPOGRAFÍA</div>
+    <h1>Tres voces, una sola marca.</h1>
+    <div class="three">
+      <div class="type">
+        <div class="big" style="font-family:Michroma;font-size:19px;letter-spacing:.02em">KRONOSTECH</div>
+        <div class="family">Michroma</div>
+        <div class="role">Wordmark · 400</div>
+      </div>
+      <div class="type">
+        <div class="big" style="font-family:Montserrat;font-weight:600">Aa</div>
+        <div class="family">Montserrat</div>
+        <div class="role">Títulos · 500/600/700</div>
+      </div>
+      <div class="type">
+        <div class="big" style="font-family:Inter;font-weight:400">Aa</div>
+        <div class="family">Inter</div>
+        <div class="role">Texto · 400/500/600</div>
+      </div>
+    </div>
+    <div class="two" style="margin-top:12px">
+      <div>
+        <h2>Escala digital</h2>
+        <div class="scale">
+          <div><b>Display</b><span>48–72 px · Montserrat 600</span></div>
+          <div><b>H1</b><span>40 px · Montserrat 600</span></div>
+          <div><b>H2</b><span>28 px · Montserrat 600</span></div>
+          <div><b>Cuerpo</b><span>16 px · Inter 400</span></div>
+          <div><b>Etiqueta</b><span>11 px · tracking +3</span></div>
+        </div>
+      </div>
+      <div>
+        <h2>Reglas</h2>
+        <p>· El wordmark va siempre en mayúsculas y con tracking amplio.</p>
+        <p>· No más de dos tipografías por pieza.</p>
+        <p>· No usar Michroma en párrafos.</p>
+        <p>· Títulos en Montserrat; cuerpo y facturas en Inter.</p>
+      </div>
+    </div>
+    <div class="soft" style="margin-top:10px">
+      <p style="margin:0"><b>Fuentes incluidas</b> en <span style="font-family:monospace">marca/fuentes/</span> con licencia SIL Open Font License. Instálalas antes de abrir los archivos editables.</p>
+    </div>
+    <h2>Ejemplo de jerarquía</h2>
+    <div class="soft">
+      <p style="font-family:Montserrat;font-size:17px;line-height:1.15;font-weight:600;margin:0">Tecnología que trasciende.</p>
+      <p style="font-family:Montserrat;font-size:8px;letter-spacing:.18em;text-transform:uppercase;color:#1E8FA6;margin:5px 0 0">Subtítulo · Montserrat 600</p>
+      <p style="margin:6px 0 0;font-size:8.5px">Cuerpo de texto en Inter 400. Se usa para descripciones, fichas de producto, facturas y notas. Mantén los párrafos cortos y el precio siempre visible.</p>
+    </div>
+  </div>
+  <div class="foot"><span class="pnum">05</span><span>TECNOLOGÍA QUE TRASCIENDE</span></div>
+</section>
+
+<!-- 06 ICONOS -->
+<section class="page">
+  <div class="top"><span>MANUAL DE MARCA</span><span>KRONOSTECH</span></div>
+  <div class="content">
+    <div class="sec">05 · ICONOGRAFÍA</div>
+    <h1>El mismo símbolo en todos lados.</h1>
+    <div class="icons" style="margin-top:9px">
+      <div class="iconbox"><img src="../redes/app-icon-1024.png" alt=""><div class="cap">APP ICON<br>1024 × 1024</div></div>
+      <div class="iconbox"><img src="../redes/favicon-512.png" alt=""><div class="cap">FAVICON<br>512 / 192 / 32</div></div>
+      <div class="iconbox"><img src="../redes/whatsapp-perfil-1080.png" alt="" style="border-radius:50%;max-height:54px"><div class="cap">PERFIL<br>1080 × 1080</div></div>
+      <div class="iconbox"><img src="../png/isotipo.png" alt=""><div class="cap">ISOTIPO<br>PNG transparente</div></div>
+    </div>
+    <h2>Portadas</h2>
+    <div class="covers">
+      <div><img src="../redes/facebook-portada-1500x500.png" alt=""><div class="caption">FACEBOOK / X · 1500 × 500</div></div>
+      <div><img src="../redes/linkedin-portada-1584x396.png" alt=""><div class="caption">LINKEDIN · 1584 × 396</div></div>
+      <div><img src="../redes/youtube-banner-2560x1440.png" alt=""><div class="caption">YOUTUBE · 2560 × 1440</div></div>
+    </div>
+    <h2>Archivos</h2>
+    <div class="table">
+      <div class="tr"><span>Icono de app</span><span>app-icon-1024.png</span></div>
+      <div class="tr"><span>Favicon</span><span>favicon-512 / 192 / 32.png</span></div>
+      <div class="tr"><span>Perfiles</span><span>whatsapp · instagram · facebook · tiktok · youtube</span></div>
+      <div class="tr"><span>Portadas</span><span>facebook · linkedin · youtube</span></div>
+    </div>
+    <div class="note">Todos los archivos están en <b>marca/redes/</b>. Los perfiles se suben en 1080 × 1080; la plataforma recorta en círculo, por eso el contenido está dentro del área segura.</div>
+    <h2>Perfiles sociales</h2>
+    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;text-align:center">
+      <div><img src="../redes/whatsapp-perfil-1080.png" alt="" style="width:52px;height:52px;border-radius:50%;border:1px solid #26333A"><div class="caption" style="margin-top:4px">WHATSAPP</div></div>
+      <div><img src="../redes/instagram-perfil-1080.png" alt="" style="width:52px;height:52px;border-radius:50%;border:1px solid #26333A"><div class="caption" style="margin-top:4px">INSTAGRAM</div></div>
+      <div><img src="../redes/facebook-perfil-1080.png" alt="" style="width:52px;height:52px;border-radius:50%;border:1px solid #26333A"><div class="caption" style="margin-top:4px">FACEBOOK</div></div>
+      <div><img src="../redes/tiktok-perfil-1080.png" alt="" style="width:52px;height:52px;border-radius:50%;border:1px solid #26333A"><div class="caption" style="margin-top:4px">TIKTOK</div></div>
+      <div><img src="../redes/youtube-perfil-1080.png" alt="" style="width:52px;height:52px;border-radius:50%;border:1px solid #26333A"><div class="caption" style="margin-top:4px">YOUTUBE</div></div>
+    </div>
+  </div>
+  <div class="foot"><span class="pnum">06</span><span>TECNOLOGÍA QUE TRASCIENDE</span></div>
+</section>
+
+<!-- 07 APLICACIONES -->
+<section class="page">
+  <div class="top"><span>MANUAL DE MARCA</span><span>KRONOSTECH</span></div>
+  <div class="content">
+    <div class="sec">06 · APLICACIONES</div>
+    <h1>De la pantalla al papel.</h1>
+    <div class="apps" style="margin-top:9px">
+      <div><img src="../png/membrete-a4-300dpi.png" alt=""><div class="caption">MEMBRETE A4 · 300 DPI</div></div>
+      <div><img src="../png/factura-a4-300dpi.png" alt=""><div class="caption">FACTURA A4 · 300 DPI</div></div>
+      <div><img src="../png/tarjeta-frente-2100x1200.png" alt=""><div class="caption">TARJETA · FRENTE · 89 × 51 MM</div></div>
+      <div><img src="../png/tarjeta-reverso-2100x1200.png" alt=""><div class="caption">TARJETA · REVERSO · 89 × 51 MM</div></div>
+    </div>
+    <div class="two" style="margin-top:11px">
+      <div>
+        <h2>Impresión</h2>
+        <p>Membrete y factura: A4 210 × 297 mm a 300 dpi (2480 × 3508 px). Añade 3 mm de sangrado.</p>
+        <p>Tarjetas: 89 × 51 mm a 600 dpi (2100 × 1200 px).</p>
+      </div>
+      <div>
+        <h2>Acabado</h2>
+        <p>Negro puro en bandas y tarjetas. Para el cian, pide tinta fluorescente o laminado; si no, se imprime como teal plano.</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span class="pnum">07</span><span>TECNOLOGÍA QUE TRASCIENDE</span></div>
+</section>
+
+<!-- 08 REDES -->
+<section class="page dark">
+  <div class="top"><span>MANUAL DE MARCA</span><span>KRONOSTECH</span></div>
+  <div class="content">
+    <div class="sec" style="color:#5FE8FF">07 · REDES SOCIALES</div>
+    <h1 style="color:#fff">Una marca consistente en cada perfil.</h1>
+    <div class="two" style="margin-top:10px;align-items:center">
+      <div style="text-align:center">
+        <img src="../redes/whatsapp-perfil-1080.png" alt="" style="width:42mm;border-radius:50%;border:1px solid #26333A">
+        <div class="caption" style="text-align:center">PERFIL · 1080 × 1080</div>
+      </div>
+      <div>
+        <h2 style="color:#5FE8FF">Regla de oro</h2>
+        <p>Fondo negro puro, símbolo centrado y nombre legible. El mismo perfil para WhatsApp, Instagram, Facebook, TikTok y YouTube.</p>
+        <p>Si la plataforma recorta en círculo, el contenido importante ya está dentro del área segura.</p>
+        <h2 style="color:#5FE8FF">Portadas</h2>
+        <p>Facebook / X: 1500 × 500.<br>LinkedIn: 1584 × 396.<br>YouTube: 2560 × 1440 (zona segura 1546 × 423).</p>
+      </div>
+    </div>
+    <div class="covers" style="margin-top:14px">
+      <div><img src="../redes/facebook-portada-1500x500.png" alt=""><div class="caption">FACEBOOK / X</div></div>
+      <div><img src="../redes/linkedin-portada-1584x396.png" alt=""><div class="caption">LINKEDIN</div></div>
+      <div><img src="../redes/youtube-banner-2560x1440.png" alt=""><div class="caption">YOUTUBE</div></div>
+    </div>
+    <div class="note" style="border-color:#5FE8FF;color:#A9B8BE">Los archivos individuales están en <b style="color:#fff">marca/redes/</b>. La hoja completa de iconos está en <b style="color:#fff">KRONOSTECH-hoja-de-iconos-y-redes.png</b>.</div>
+  </div>
+  <div class="foot"><span class="pnum">08</span><span>TECNOLOGÍA QUE TRASCIENDE</span></div>
+</section>
+
+<!-- 09 DOCUMENTACIÓN -->
+<section class="page">
+  <div class="top"><span>MANUAL DE MARCA</span><span>KRONOSTECH</span></div>
+  <div class="content">
+    <div class="sec">08 · DOCUMENTACIÓN</div>
+    <h1>Orden desde la primera venta.</h1>
+    <div class="two">
+      <div>
+        <h2>Numeración</h2>
+        <p>Facturas consecutivas con formato <b>KST-0001</b>, sin saltos. Guarda cada factura en PDF y una foto del equipo vendido.</p>
+        <h2>Registro mínimo</h2>
+        <div class="steps">
+          <div class="step"><div><b>Cliente</b><p>Nombre, CI/RIF, teléfono y correo.</p></div></div>
+          <div class="step"><div><b>Equipo</b><p>Marca, modelo, capacidad, condición e IMEI de 15 dígitos.</p></div></div>
+          <div class="step"><div><b>Venta</b><p>Precio, método de pago, fecha y número de factura.</p></div></div>
+          <div class="step"><div><b>Garantía</b><p>Inicio, vencimiento, condiciones y estatus.</p></div></div>
+        </div>
+      </div>
+      <div class="card">
+        <p class="label">GARANTÍA</p>
+        <p style="font-family:Montserrat;font-size:14px;color:#fff;margin-top:8px">30 días por fallas de fábrica.</p>
+        <p style="font-size:8px">No cubre daños físicos, humedad ni manipulación. Aplica solo con factura y empaque original.</p>
+        <div class="rule"></div>
+        <p class="label">FLUJO</p>
+        <p style="font-size:8px;color:#A9B8BE">Producto → Venta → Factura PDF → Garantía → Postventa.</p>
+      </div>
+    </div>
+    <h2>Legal (Venezuela)</h2>
+    <p>Registra la marca en <b>SAPI</b>, obtén el <b>RIF</b> y revisa los requisitos de facturación del <b>SENIAT</b>. La plantilla de factura es de diseño; valídala con tu contador antes de emitir comprobantes fiscales.</p>
+    <div class="note">El panel privado guarda la factura, la foto del equipo y la garantía por cada venta. Todo queda asociado al IMEI.</div>
+  </div>
+  <div class="foot"><span class="pnum">09</span><span>TECNOLOGÍA QUE TRASCIENDE</span></div>
+</section>
+
+<!-- 10 CIERRE -->
+<section class="page dark">
+  <div class="top"><span>MANUAL DE MARCA</span><span>KRONOSTECH</span></div>
+  <div class="content" style="text-align:center;margin-top:22mm">
+    <img src="../png/logo-horizontal-transparente.png" alt="" style="width:120mm;margin:0 auto;display:block">
+    <p class="cover-kicker" style="margin-top:16mm">TECNOLOGÍA QUE TRASCIENDE</p>
+    <h1 style="color:#fff;font-family:Michroma;font-size:18px;font-weight:400">GRACIAS POR CUIDAR LA MARCA.</h1>
+    <p style="max-width:105mm;margin:6mm auto 0;color:#A9B8BE">Este manual reúne las reglas para que KRONOSTECH se vea igual de bien en un teléfono, una factura y una valla.</p>
+    <div style="margin-top:16mm;display:inline-block;text-align:left;border-top:1px solid #172126;padding-top:6mm">
+      <p style="font-family:Montserrat;font-size:8px;letter-spacing:.2em;color:#5FE8FF;margin-bottom:4mm">SITIO · REDES · CONTACTO</p>
+      <p style="font-size:9px;color:#D9E8EE;line-height:2">kronostech.vercel.app<br>kronostech.store<br>@kronostech</p>
+    </div>
+  </div>
+  <div class="foot"><span>KRONOSTECH · 2026</span><span>MANUAL DE MARCA · V3.0</span></div>
+</section>
+
+<script>
+  const page = new URLSearchParams(location.search).get('page');
+  if (page) {
+    document.querySelectorAll('.page').forEach((el, index) => {
+      if (index + 1 !== Number(page)) el.style.display = 'none';
+    });
+  }
+</script>
+</body>
+</html>
