@@ -1,7 +1,15 @@
 import Link from "next/link";
 import ProductForm from "@/components/product-form";
+import { createClient } from "@/lib/supabase/server";
 
-export default function NuevoProductoPage() {
+export default async function NuevoProductoPage() {
+  const supabase = await createClient();
+  const { data: categories } = await supabase
+    .from("categories")
+    .select("id,name")
+    .eq("active", true)
+    .order("sort_order", { ascending: true });
+
   return (
     <div className="mx-auto max-w-3xl">
       <Link
@@ -22,7 +30,7 @@ export default function NuevoProductoPage() {
       </p>
 
       <div className="mt-8 rounded-2xl border border-white/10 bg-white/[0.02] p-6 md:p-8">
-        <ProductForm />
+        <ProductForm categories={categories ?? []} />
       </div>
     </div>
   );

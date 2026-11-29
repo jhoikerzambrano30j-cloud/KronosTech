@@ -1,23 +1,11 @@
+import Image from "next/image";
+import PublicHeader from "@/components/public-header";
+import PublicFooter from "@/components/public-footer";
+
 export default function HomePage() {
   return (
     <>
-      <header className="site-header">
-        <div className="wrap nav">
-          <a href="#inicio" className="brand">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/brand/isotipo-1024.png" alt="KRONOSTECH" />
-            <span>KRONOSTECH</span>
-          </a>
-          <nav className="links">
-            <a href="#catalogo">Catálogo</a>
-            <a href="#garantia">Garantía</a>
-            <a href="#contacto">Contacto</a>
-          </nav>
-          <a className="navcta" href="#contacto">
-            Escríbenos
-          </a>
-        </div>
-      </header>
+      <PublicHeader />
 
       <main>
         <section className="hero" id="inicio">
@@ -43,8 +31,14 @@ export default function HomePage() {
               </div>
             </div>
             <div className="hero-art">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/brand/isotipo.png" alt="Símbolo KRONOSTECH" />
+              <Image
+                src="/brand/isotipo.png"
+                alt="Símbolo KRONOSTECH"
+                width={683}
+                height={1024}
+                priority
+                sizes="(max-width: 900px) 220px, 280px"
+              />
             </div>
           </div>
         </section>
@@ -218,14 +212,7 @@ export default function HomePage() {
         </section>
       </main>
 
-      <footer className="site-footer">
-        <div className="wrap foot">
-          <span>© 2026 KRONOSTECH · TECNOLOGÍA QUE TRASCIENDE</span>
-          <span>
-            <a href="/login">Acceso privado</a>
-          </span>
-        </div>
-      </footer>
+      <PublicFooter />
     </>
   );
 }

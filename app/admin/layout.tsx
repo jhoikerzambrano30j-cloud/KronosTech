@@ -8,6 +8,10 @@ export const dynamic = "force-dynamic";
 const nav = [
   { href: "/admin", label: "Panel" },
   { href: "/admin/productos", label: "Productos" },
+  { href: "/admin/categorias", label: "Categorías" },
+  { href: "/admin/pedidos", label: "Pedidos" },
+  { href: "/admin/ventas", label: "Ventas" },
+  { href: "/admin/garantias", label: "Garantías" },
 ];
 
 export default async function AdminLayout({
@@ -52,18 +56,6 @@ export default async function AdminLayout({
               {item.label}
             </Link>
           ))}
-          <div className="flex items-center justify-between rounded-lg px-3 py-2.5 text-sm text-white/25">
-            <span>Ventas</span>
-            <span className="rounded-full border border-white/10 px-2 py-0.5 text-[9px] uppercase tracking-wider">
-              Pronto
-            </span>
-          </div>
-          <div className="flex items-center justify-between rounded-lg px-3 py-2.5 text-sm text-white/25">
-            <span>Garantías</span>
-            <span className="rounded-full border border-white/10 px-2 py-0.5 text-[9px] uppercase tracking-wider">
-              Pronto
-            </span>
-          </div>
         </nav>
 
         <div className="mt-auto border-t border-white/10 pt-4">
@@ -100,6 +92,18 @@ export default async function AdminLayout({
             </a>
           </div>
         </header>
+
+        <nav className="flex gap-2 overflow-x-auto border-b border-white/10 px-4 py-3 md:hidden">
+          {nav.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="whitespace-nowrap rounded-lg border border-white/10 px-3 py-2 text-[11px] text-white/55"
+            >
+              {item.label}
+            </Link>
+          ))}
+        </nav>
 
         <main className="p-5 md:p-10">{children}</main>
       </div>

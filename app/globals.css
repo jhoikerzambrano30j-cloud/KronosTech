@@ -225,8 +225,8 @@ img {
 .hero-art:before {
   content: "";
   position: absolute;
-  width: 440px;
-  height: 440px;
+  width: 240px;
+  height: 300px;
   border-radius: 50%;
   border: 1px solid rgba(95, 232, 255, 0.12);
   top: 50%;
@@ -236,8 +236,8 @@ img {
 .hero-art:after {
   content: "";
   position: absolute;
-  width: 580px;
-  height: 580px;
+  width: 330px;
+  height: 410px;
   border-radius: 50%;
   border: 1px solid rgba(124, 77, 255, 0.1);
   top: 50%;
@@ -246,8 +246,9 @@ img {
 }
 .hero-art img {
   position: relative;
-  width: min(100%, 520px);
-  filter: drop-shadow(0 0 42px rgba(95, 232, 255, 0.18));
+  width: min(100%, 280px);
+  height: auto;
+  filter: drop-shadow(0 0 38px rgba(95, 232, 255, 0.18));
 }
 
 /* Sections */
@@ -495,6 +496,6 @@ img {
     order: -1;
   }
   .hero-art img {
-    width: min(82%, 420px);
+    width: min(82%, 220px);
   }
 }

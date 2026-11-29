@@ -8,6 +8,7 @@ import { createClient } from "@/lib/supabase/client";
 type FormState = {
   brand: string;
   model: string;
+  category_id: string;
   storage: string;
   color: string;
   condition: string;
@@ -21,6 +22,7 @@ type FormState = {
 const initial: FormState = {
   brand: "",
   model: "",
+  category_id: "",
   storage: "",
   color: "",
   condition: "nuevo",
@@ -37,7 +39,11 @@ const inputClass =
 const labelClass =
   "mb-2 block text-[10px] font-semibold uppercase tracking-[0.22em] text-white/45";
 
-export default function ProductForm() {
+export default function ProductForm({
+  categories,
+}: {
+  categories: { id: string; name: string }[];
+}) {
   const router = useRouter();
   const supabase = useMemo(() => createClient(), []);
   const [form, setForm] = useState<FormState>(initial);
@@ -73,6 +79,7 @@ export default function ProductForm() {
     const { error } = await supabase.from("products").insert({
       brand: form.brand.trim(),
       model: form.model.trim(),
+      category_id: form.category_id || null,
       storage: form.storage.trim() || null,
       color: form.color.trim() || null,
       condition: form.condition,
@@ -145,6 +152,24 @@ export default function ProductForm() {
             placeholder="Titanio natural"
             className={inputClass}
           />
+        </div>
+        <div>
+          <label htmlFor="category" className={labelClass}>
+            Categoría
+          </label>
+          <select
+            id="category"
+            value={form.category_id}
+            onChange={update("category_id")}
+            className={inputClass}
+          >
+            <option value="">Sin categoría</option>
+            {categories.map((category) => (
+              <option key={category.id} value={category.id}>
+                {category.name}
+              </option>
+            ))}
+          </select>
         </div>
         <div>
           <label htmlFor="condition" className={labelClass}>

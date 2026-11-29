@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Michroma, Montserrat } from "next/font/google";
+import { CartProvider } from "@/components/cart-provider";
 import "./globals.css";
 
 const michroma = Michroma({
@@ -36,7 +37,9 @@ export default function RootLayout({
       lang="es"
       className={`${michroma.variable} ${montserrat.variable} ${inter.variable}`}
     >
-      <body>{children}</body>
+      <body>
+        <CartProvider>{children}</CartProvider>
+      </body>
     </html>
   );
 }

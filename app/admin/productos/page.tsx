@@ -15,6 +15,7 @@ type Product = {
   price_usd: number;
   status: string;
   created_at: string;
+  category: { name: string } | null;
 };
 
 const statusStyles: Record<string, string> = {
@@ -28,7 +29,7 @@ export default async function ProductosPage() {
   const supabase = await createClient();
   const { data, error } = await supabase
     .from("products")
-    .select("*")
+    .select("*, category:categories(name)")
     .order("created_at", { ascending: false })
     .limit(100);
 
@@ -102,7 +103,7 @@ export default async function ProductosPage() {
                         {product.brand} {product.model}
                       </p>
                       <p className="mt-1 text-xs text-white/35">
-                        {[product.storage, product.color]
+                        {[product.category?.name, product.storage, product.color]
                           .filter(Boolean)
                           .join(" · ") || "—"}
                       </p>
