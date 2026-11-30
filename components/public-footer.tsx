@@ -56,9 +56,9 @@ export default function PublicFooter() {
           <div className="footer-col">
             <h4>Compra</h4>
             <Link href="/carrito">Carrito</Link>
-            <Link href="/catalogo?categoria=telefonos">Teléfonos</Link>
+            <Link href="/catalogo?categoria=iphone">iPhone</Link>
             <Link href="/catalogo?categoria=cargadores">Cargadores</Link>
-            <Link href="/catalogo?categoria=audio">Audio</Link>
+            <Link href="/catalogo?categoria=accesorios">Accesorios</Link>
           </div>
 
           <div className="footer-col">

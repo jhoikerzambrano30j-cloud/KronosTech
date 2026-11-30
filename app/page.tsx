@@ -19,6 +19,12 @@ const checks = [
   "Factura y garantía por escrito",
 ];
 
+const categoryCopy: Record<string, string> = {
+  iphone: "Equipos verificados, con IMEI y garantía.",
+  cargadores: "Carga rápida y certificada.",
+  accesorios: "Protección y complementos.",
+};
+
 function CheckIcon() {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
@@ -67,8 +73,10 @@ export default async function HomePage() {
                   Tu compra <span>segura</span> en tecnología móvil.
                 </h1>
                 <p className="lead">
-                  Teléfonos, cargadores y accesorios seleccionados. Cada equipo
-                  se entrega con IMEI verificado, factura y garantía real.
+                  Gestión confiable en tecnología de alto nivel.
+                </p>
+                <p className="hero-tags">
+                  iPhone · Cargadores certificados · Accesorios
                 </p>
                 <div className="btns">
                   <Link className="btn primary" href="/catalogo">
@@ -210,7 +218,7 @@ export default async function HomePage() {
                     >
                       <div className="num">0{index + 1}</div>
                       <h3>{category.name}</h3>
-                      <p>Explora lo disponible en esta categoría.</p>
+                      <p>{categoryCopy[category.slug] ?? "Explora lo disponible."}</p>
                       <span className="tag">VER CATEGORÍA</span>
                     </Link>
                   </Reveal>

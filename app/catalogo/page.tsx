@@ -66,8 +66,8 @@ export default async function CatalogoPage({
               Tecnología seleccionada, lista para ti.
             </h1>
             <p className="mt-4 max-w-xl text-sm leading-relaxed text-white/50 md:text-base">
-              Teléfonos, cargadores, audio y accesorios. Cada equipo se entrega
-              con IMEI verificado, factura y garantía real.
+              iPhone, cargadores certificados y accesorios. Cada equipo se
+              entrega con IMEI verificado, factura y garantía real.
             </p>
 
             <form

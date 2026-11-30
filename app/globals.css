@@ -1572,3 +1572,28 @@ h4 {
   width: 100%;
   height: 100%;
 }
+
+/* Ajuste de la nueva frase y tarjetas de categoría */
+.trust-hero .lead {
+  margin-bottom: 10px;
+}
+.hero-tags {
+  font-family: var(--font-montserrat), sans-serif;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #6fc9d8;
+  margin: 0 0 28px;
+}
+.cat {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 240px;
+  padding-bottom: 28px;
+}
+.cat .tag {
+  margin-top: auto;
+  align-self: flex-start;
+}
