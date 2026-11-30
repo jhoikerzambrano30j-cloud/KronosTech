@@ -4,6 +4,7 @@ import PublicFooter from "@/components/public-footer";
 import ProductCard, { type PublicProduct } from "@/components/product-card";
 import AppleMark from "@/components/apple-mark";
 import CatalogFilters from "@/components/catalog-filters";
+import CatalogSearch from "@/components/catalog-search";
 import Reveal from "@/components/reveal";
 import { createClient } from "@/lib/supabase/server";
 import { getPublicCategories, getSiteSettings } from "@/lib/site-settings";
@@ -188,48 +189,16 @@ export default async function CatalogoPage({
               {settings.catalog.subtitle}
             </p>
 
-            <form
-              action="/catalogo"
-              method="get"
-              className="mt-8 flex max-w-xl gap-2"
-            >
-              <input
-                type="search"
-                name="q"
-                defaultValue={search}
-                placeholder="Buscar marca o modelo…"
-                className="w-full rounded-xl border border-white/10 bg-black/50 px-4 py-3 text-sm text-white outline-none transition placeholder:text-white/25 focus:border-[#5FE8FF]/60"
-              />
-              {categoria ? (
-                <input type="hidden" name="categoria" value={categoria} />
-              ) : null}
-              {selected.modelo ? (
-                <input type="hidden" name="modelo" value={selected.modelo} />
-              ) : null}
-              {selected.almacenamiento ? (
-                <input
-                  type="hidden"
-                  name="almacenamiento"
-                  value={selected.almacenamiento}
-                />
-              ) : null}
-              {selected.bateria ? (
-                <input type="hidden" name="bateria" value={selected.bateria} />
-              ) : null}
-              {selected.clase ? (
-                <input type="hidden" name="clase" value={selected.clase} />
-              ) : null}
-              <button
-                type="submit"
-                className="rounded-xl bg-[#5FE8FF] px-5 py-3 text-sm font-semibold text-black transition hover:bg-[#8df0ff]"
-              >
-                Buscar
-              </button>
-            </form>
+            <CatalogSearch
+              defaultValue={search}
+              category={categoria ?? ""}
+              filters={selected}
+            />
 
             <div className="mt-7 flex flex-wrap gap-2">
               <Link
                 href={search ? `/catalogo?q=${encodeURIComponent(search)}` : "/catalogo"}
+                scroll={false}
                 className={`rounded-full border px-4 py-2 text-[11px] uppercase tracking-[0.14em] transition ${
                   !activeCategory
                     ? "border-[#5FE8FF]/50 bg-[#5FE8FF]/10 text-[#5FE8FF]"
@@ -244,6 +213,7 @@ export default async function CatalogoPage({
                   href={`/catalogo?categoria=${category.slug}${
                     search ? `&q=${encodeURIComponent(search)}` : ""
                   }`}
+                  scroll={false}
                   className={`rounded-full border px-4 py-2 text-[11px] uppercase tracking-[0.14em] transition ${
                     activeCategory?.slug === category.slug
                       ? "border-[#5FE8FF]/50 bg-[#5FE8FF]/10 text-[#5FE8FF]"

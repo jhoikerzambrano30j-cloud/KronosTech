@@ -45,21 +45,73 @@ const inputClass =
 const labelClass =
   "mb-2 block text-[10px] font-semibold uppercase tracking-[0.22em] text-white/45";
 
+type ProductInitial = {
+  id: string;
+  brand: string;
+  model: string;
+  category_id: string | null;
+  storage: string | null;
+  color: string | null;
+  condition: string;
+  grade: string | null;
+  face_id: boolean;
+  true_tone: boolean;
+  battery_health: number | null;
+  imei: string | null;
+  price_usd: number;
+  status: string;
+  notes: string | null;
+};
+
 export default function ProductForm({
   categories,
   brands,
+  product,
 }: {
   categories: { id: string; name: string }[];
   brands: { id: string; name: string }[];
+  product?: ProductInitial;
 }) {
   const router = useRouter();
   const supabase = useMemo(() => createClient(), []);
-  const [form, setForm] = useState<FormState>({
-    ...initial,
-    brand: brands[0]?.name ?? "",
-  });
-  const [otherBrand, setOtherBrand] = useState(false);
-  const [customBrand, setCustomBrand] = useState("");
+  const matchedBrand = product
+    ? brands.find(
+        (brand) =>
+          brand.name.trim().toUpperCase() === product.brand.trim().toUpperCase()
+      )
+    : undefined;
+  const [form, setForm] = useState<FormState>(() =>
+    product
+      ? {
+          brand: matchedBrand ? matchedBrand.name.toUpperCase() : "",
+          model: product.model,
+          category_id: product.category_id ?? "",
+          storage: product.storage ?? "",
+          color: product.color ?? "",
+          condition: product.condition,
+          grade: product.grade ?? "A",
+          faceId: product.face_id,
+          trueTone: product.true_tone,
+          battery:
+            product.battery_health !== null
+              ? String(product.battery_health)
+              : "",
+          imei: product.imei ?? "",
+          price: String(product.price_usd ?? ""),
+          status: product.status,
+          notes: product.notes ?? "",
+        }
+      : {
+          ...initial,
+          brand: brands[0]?.name.toUpperCase() ?? "",
+        }
+  );
+  const [otherBrand, setOtherBrand] = useState(
+    Boolean(product && !matchedBrand)
+  );
+  const [customBrand, setCustomBrand] = useState(
+    product && !matchedBrand ? product.brand : ""
+  );
   const [error, setError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
 
@@ -101,7 +153,7 @@ export default function ProductForm({
 
     setSaving(true);
 
-    const { error } = await supabase.from("products").insert({
+    const payload = {
       brand: brandName,
       model: form.model.trim(),
       category_id: form.category_id || null,
@@ -116,12 +168,27 @@ export default function ProductForm({
       price_usd: Number(form.price) || 0,
       status: form.status,
       notes: form.notes.trim() || null,
-    });
+    };
 
-    if (error) {
-      setError(error.message);
-      setSaving(false);
-      return;
+    if (product) {
+      const { error } = await supabase
+        .from("products")
+        .update(payload)
+        .eq("id", product.id);
+
+      if (error) {
+        setError(error.message);
+        setSaving(false);
+        return;
+      }
+    } else {
+      const { error } = await supabase.from("products").insert(payload);
+
+      if (error) {
+        setError(error.message);
+        setSaving(false);
+        return;
+      }
     }
 
     router.push("/admin/productos");
@@ -378,7 +445,11 @@ export default function ProductForm({
           disabled={saving}
           className="rounded-xl bg-[#5FE8FF] px-6 py-3 text-sm font-semibold text-black transition hover:bg-[#8df0ff] disabled:cursor-not-allowed disabled:opacity-60"
         >
-          {saving ? "Guardando…" : "Guardar producto"}
+          {saving
+            ? "Guardando…"
+            : product
+              ? "Guardar cambios"
+              : "Guardar producto"}
         </button>
         <Link
           href="/admin/productos"

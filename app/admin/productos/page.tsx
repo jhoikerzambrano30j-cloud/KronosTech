@@ -126,10 +126,18 @@ export default async function ProductosPage() {
                       ${Number(product.price_usd).toFixed(2)}
                     </p>
                   </div>
-                  <p className="mt-2 text-[10px] uppercase tracking-wider text-white/30">
-                    {product.condition}
-                    {product.grade ? ` · Clase ${product.grade}` : ""}
-                  </p>
+                  <div className="mt-2 flex items-center justify-between gap-3">
+                    <p className="text-[10px] uppercase tracking-wider text-white/30">
+                      {product.condition}
+                      {product.grade ? ` · Clase ${product.grade}` : ""}
+                    </p>
+                    <Link
+                      href={`/admin/productos/${product.id}`}
+                      className="rounded-lg border border-[#5FE8FF]/30 px-3 py-1.5 text-[10px] uppercase tracking-wider text-[#5FE8FF] transition hover:bg-[#5FE8FF]/10"
+                    >
+                      Editar
+                    </Link>
+                  </div>
                 </div>
               ))}
             </div>
@@ -143,6 +151,7 @@ export default async function ProductosPage() {
                     <th className="px-5 py-4 font-medium">Condición</th>
                     <th className="px-5 py-4 font-medium">Precio</th>
                     <th className="px-5 py-4 font-medium">Estado</th>
+                    <th className="px-5 py-4 font-medium">Editar</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-white/[0.06]">
@@ -184,6 +193,14 @@ export default async function ProductosPage() {
                         >
                           {product.status}
                         </span>
+                      </td>
+                      <td className="px-5 py-4">
+                        <Link
+                          href={`/admin/productos/${product.id}`}
+                          className="rounded-lg border border-[#5FE8FF]/30 px-3 py-1.5 text-[10px] uppercase tracking-wider text-[#5FE8FF] transition hover:bg-[#5FE8FF]/10"
+                        >
+                          Editar
+                        </Link>
                       </td>
                     </tr>
                   ))}
