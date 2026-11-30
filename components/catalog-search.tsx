@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 import { useRouter } from "next/navigation";
+import { navigatePreservingScroll } from "@/lib/preserve-scroll";
 
 type Filters = {
   modelo?: string;
@@ -21,7 +22,6 @@ export default function CatalogSearch({
 }) {
   const router = useRouter();
   const inputRef = useRef<HTMLInputElement>(null);
-  const restoreScroll = useRef<number | null>(null);
 
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -36,35 +36,11 @@ export default function CatalogSearch({
     if (filters.bateria) params.set("bateria", filters.bateria);
     if (filters.clase) params.set("clase", filters.clase);
     const search = params.toString();
-    restoreScroll.current = window.scrollY;
-    router.push(search ? `/catalogo?${search}` : "/catalogo", { scroll: false });
+    navigatePreservingScroll(
+      router,
+      search ? `/catalogo?${search}` : "/catalogo"
+    );
   }
-
-  useEffect(() => {
-    if (restoreScroll.current === null) return;
-    const y = restoreScroll.current;
-    restoreScroll.current = null;
-    let cancelled = false;
-    const apply = () => {
-      if (!cancelled) window.scrollTo(0, y);
-    };
-    const frame = requestAnimationFrame(() => {
-      apply();
-      window.setTimeout(apply, 80);
-      window.setTimeout(apply, 220);
-    });
-    return () => {
-      cancelled = true;
-      cancelAnimationFrame(frame);
-    };
-  }, [
-    defaultValue,
-    category,
-    filters.modelo,
-    filters.almacenamiento,
-    filters.bateria,
-    filters.clase,
-  ]);
 
   return (
     <form

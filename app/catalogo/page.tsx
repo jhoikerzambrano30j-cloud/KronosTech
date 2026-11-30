@@ -5,17 +5,12 @@ import ProductCard, { type PublicProduct } from "@/components/product-card";
 import AppleMark from "@/components/apple-mark";
 import CatalogFilters from "@/components/catalog-filters";
 import CatalogSearch from "@/components/catalog-search";
+import CatalogCategoryLinks from "@/components/catalog-category-links";
 import Reveal from "@/components/reveal";
 import { createClient } from "@/lib/supabase/server";
 import { getPublicCategories, getSiteSettings } from "@/lib/site-settings";
 
 export const dynamic = "force-dynamic";
-
-type Category = {
-  id: string;
-  name: string;
-  slug: string;
-};
 
 type FilterOption = { value: string; label: string };
 
@@ -195,35 +190,11 @@ export default async function CatalogoPage({
               filters={selected}
             />
 
-            <div className="mt-7 flex flex-wrap gap-2">
-              <Link
-                href={search ? `/catalogo?q=${encodeURIComponent(search)}` : "/catalogo"}
-                scroll={false}
-                className={`rounded-full border px-4 py-2 text-[11px] uppercase tracking-[0.14em] transition ${
-                  !activeCategory
-                    ? "border-[#5FE8FF]/50 bg-[#5FE8FF]/10 text-[#5FE8FF]"
-                    : "border-white/10 text-white/50 hover:border-white/25"
-                }`}
-              >
-                Todos
-              </Link>
-              {list.map((category) => (
-                <Link
-                  key={category.id}
-                  href={`/catalogo?categoria=${category.slug}${
-                    search ? `&q=${encodeURIComponent(search)}` : ""
-                  }`}
-                  scroll={false}
-                  className={`rounded-full border px-4 py-2 text-[11px] uppercase tracking-[0.14em] transition ${
-                    activeCategory?.slug === category.slug
-                      ? "border-[#5FE8FF]/50 bg-[#5FE8FF]/10 text-[#5FE8FF]"
-                      : "border-white/10 text-white/50 hover:border-white/25"
-                  }`}
-                >
-                  {category.name}
-                </Link>
-              ))}
-            </div>
+            <CatalogCategoryLinks
+              categories={list}
+              search={search}
+              activeSlug={activeCategory?.slug ?? null}
+            />
 
             {!activeCategory || activeCategory.slug === "iphone" ? (
               <CatalogFilters

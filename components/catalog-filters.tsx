@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
+import { navigatePreservingScroll } from "@/lib/preserve-scroll";
 
 type Option = { value: string; label: string };
 
@@ -38,7 +38,6 @@ export default function CatalogFilters({
   category: string;
 }) {
   const router = useRouter();
-  const restoreScroll = useRef<number | null>(null);
 
   function navigate(next: Selected) {
     const params = new URLSearchParams();
@@ -49,35 +48,11 @@ export default function CatalogFilters({
     if (next.bateria) params.set("bateria", next.bateria);
     if (next.clase) params.set("clase", next.clase);
     const search = params.toString();
-    restoreScroll.current = window.scrollY;
-    router.push(search ? `/catalogo?${search}` : "/catalogo", { scroll: false });
+    navigatePreservingScroll(
+      router,
+      search ? `/catalogo?${search}` : "/catalogo"
+    );
   }
-
-  useEffect(() => {
-    if (restoreScroll.current === null) return;
-    const y = restoreScroll.current;
-    restoreScroll.current = null;
-    let cancelled = false;
-    const apply = () => {
-      if (!cancelled) window.scrollTo(0, y);
-    };
-    const frame = requestAnimationFrame(() => {
-      apply();
-      window.setTimeout(apply, 80);
-      window.setTimeout(apply, 220);
-    });
-    return () => {
-      cancelled = true;
-      cancelAnimationFrame(frame);
-    };
-  }, [
-    selected.modelo,
-    selected.almacenamiento,
-    selected.bateria,
-    selected.clase,
-    query,
-    category,
-  ]);
 
   const active =
     Number(Boolean(selected.modelo)) +
