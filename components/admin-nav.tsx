@@ -95,7 +95,7 @@ export default function AdminNav({ mobile = false }: { mobile?: boolean }) {
 
   if (mobile) {
     return (
-      <nav className="flex gap-2 overflow-x-auto px-4 py-3 md:hidden">
+      <nav className="flex flex-wrap gap-2 px-4 py-3 md:hidden">
         {items.map((item) => {
           const active =
             pathname === item.href ||

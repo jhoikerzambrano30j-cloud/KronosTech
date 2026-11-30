@@ -103,7 +103,46 @@ export default async function GarantiasPage() {
         </div>
       ) : (
         <div className="mt-7 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.02]">
-          <div className="overflow-x-auto">
+          <div className="divide-y divide-white/[0.06] md:hidden">
+            {enriched.map(({ row, item, sale, customer, days }) => (
+              <div key={row.id} className="px-4 py-4">
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <p className="font-medium text-white">
+                      {item?.product?.brand} {item?.product?.model}
+                    </p>
+                    <p className="mt-1 font-mono text-[10px] text-white/35">
+                      {item?.imei ?? "—"}
+                    </p>
+                  </div>
+                  <span
+                    className={`shrink-0 text-xs font-medium ${
+                      days <= 0
+                        ? "text-red-300"
+                        : days <= 7
+                          ? "text-amber-300"
+                          : "text-emerald-300"
+                    }`}
+                  >
+                    {days <= 0 ? "VENCIDA" : `${days} DÍAS`}
+                  </span>
+                </div>
+                <div className="mt-3 flex items-center justify-between gap-3 text-xs text-white/50">
+                  <span>{customer?.name ?? "—"}</span>
+                  <span className="font-mono text-[10px]">
+                    {sale?.invoice_number ?? "—"}
+                  </span>
+                </div>
+                <p className="mt-2 text-[10px] uppercase tracking-wider text-white/30">
+                  VENCE{" "}
+                  {new Date(`${row.end_date}T12:00:00`).toLocaleDateString(
+                    "es-VE"
+                  )}
+                </p>
+              </div>
+            ))}
+          </div>
+          <div className="hidden overflow-x-auto md:block">
             <table className="w-full min-w-[820px] text-left text-sm">
               <thead className="border-b border-white/10 bg-black/40 text-[10px] uppercase tracking-[0.16em] text-white/35">
                 <tr>

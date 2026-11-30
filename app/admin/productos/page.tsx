@@ -84,21 +84,12 @@ export default async function ProductosPage() {
             </Link>
           </div>
         ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[760px] text-left text-sm">
-              <thead className="border-b border-white/10 bg-black/40 text-[10px] uppercase tracking-[0.18em] text-white/35">
-                <tr>
-                  <th className="px-5 py-4 font-medium">Equipo</th>
-                  <th className="px-5 py-4 font-medium">IMEI</th>
-                  <th className="px-5 py-4 font-medium">Condición</th>
-                  <th className="px-5 py-4 font-medium">Precio</th>
-                  <th className="px-5 py-4 font-medium">Estado</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-white/[0.06]">
-                {products.map((product) => (
-                  <tr key={product.id} className="hover:bg-white/[0.02]">
-                    <td className="px-5 py-4">
+          <>
+            <div className="divide-y divide-white/[0.06] md:hidden">
+              {products.map((product) => (
+                <div key={product.id} className="px-4 py-4">
+                  <div className="flex items-start justify-between gap-3">
+                    <div>
                       <p className="font-medium text-white">
                         {product.brand} {product.model}
                       </p>
@@ -107,31 +98,84 @@ export default async function ProductosPage() {
                           .filter(Boolean)
                           .join(" · ") || "—"}
                       </p>
-                    </td>
-                    <td className="px-5 py-4 font-mono text-xs text-white/55">
+                    </div>
+                    <span
+                      className={`shrink-0 rounded-full border px-2.5 py-1 text-[10px] uppercase tracking-wider ${
+                        statusStyles[product.status] ??
+                        "border-white/15 bg-white/5 text-white/40"
+                      }`}
+                    >
+                      {product.status}
+                    </span>
+                  </div>
+                  <div className="mt-3 flex items-center justify-between gap-3">
+                    <p className="font-mono text-[11px] text-white/45">
                       {product.imei ?? "—"}
-                    </td>
-                    <td className="px-5 py-4 text-white/60 capitalize">
-                      {product.condition}
-                    </td>
-                    <td className="px-5 py-4 font-medium text-[#5FE8FF]">
+                    </p>
+                    <p className="font-medium text-[#5FE8FF]">
                       ${Number(product.price_usd).toFixed(2)}
-                    </td>
-                    <td className="px-5 py-4">
-                      <span
-                        className={`rounded-full border px-2.5 py-1 text-[10px] uppercase tracking-wider ${
-                          statusStyles[product.status] ??
-                          "border-white/15 bg-white/5 text-white/40"
-                        }`}
-                      >
-                        {product.status}
-                      </span>
-                    </td>
+                    </p>
+                  </div>
+                  <p className="mt-2 text-[10px] uppercase tracking-wider text-white/30">
+                    {product.condition}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            <div className="hidden overflow-x-auto md:block">
+              <table className="w-full min-w-[760px] text-left text-sm">
+                <thead className="border-b border-white/10 bg-black/40 text-[10px] uppercase tracking-[0.18em] text-white/35">
+                  <tr>
+                    <th className="px-5 py-4 font-medium">Equipo</th>
+                    <th className="px-5 py-4 font-medium">IMEI</th>
+                    <th className="px-5 py-4 font-medium">Condición</th>
+                    <th className="px-5 py-4 font-medium">Precio</th>
+                    <th className="px-5 py-4 font-medium">Estado</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                </thead>
+                <tbody className="divide-y divide-white/[0.06]">
+                  {products.map((product) => (
+                    <tr key={product.id} className="hover:bg-white/[0.02]">
+                      <td className="px-5 py-4">
+                        <p className="font-medium text-white">
+                          {product.brand} {product.model}
+                        </p>
+                        <p className="mt-1 text-xs text-white/35">
+                          {[
+                            product.category?.name,
+                            product.storage,
+                            product.color,
+                          ]
+                            .filter(Boolean)
+                            .join(" · ") || "—"}
+                        </p>
+                      </td>
+                      <td className="px-5 py-4 font-mono text-xs text-white/55">
+                        {product.imei ?? "—"}
+                      </td>
+                      <td className="px-5 py-4 text-white/60 capitalize">
+                        {product.condition}
+                      </td>
+                      <td className="px-5 py-4 font-medium text-[#5FE8FF]">
+                        ${Number(product.price_usd).toFixed(2)}
+                      </td>
+                      <td className="px-5 py-4">
+                        <span
+                          className={`rounded-full border px-2.5 py-1 text-[10px] uppercase tracking-wider ${
+                            statusStyles[product.status] ??
+                            "border-white/15 bg-white/5 text-white/40"
+                          }`}
+                        >
+                          {product.status}
+                        </span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </>
         )}
       </div>
     </div>

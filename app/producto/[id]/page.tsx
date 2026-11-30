@@ -120,7 +120,7 @@ export default async function ProductoPage({
                   price: Number(product.price_usd),
                   category: product.category?.name,
                 }}
-                className="!px-6 !py-3.5"
+                className="!px-6 !py-3.5 w-full sm:w-auto"
               />
               <a
                 href={`https://wa.me/580000000000?text=${encodeURIComponent(
@@ -128,7 +128,7 @@ export default async function ProductoPage({
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-xl border border-white/15 px-6 py-3.5 text-xs font-semibold uppercase tracking-wider text-white/80 transition hover:border-[#5FE8FF]/50 hover:text-[#5FE8FF]"
+                className="w-full rounded-xl border border-white/15 px-6 py-3.5 text-center text-xs font-semibold uppercase tracking-wider text-white/80 transition hover:border-[#5FE8FF]/50 hover:text-[#5FE8FF] sm:w-auto"
               >
                 Consultar por WhatsApp
               </a>
