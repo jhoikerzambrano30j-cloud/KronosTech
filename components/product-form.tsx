@@ -41,14 +41,31 @@ const labelClass =
 
 export default function ProductForm({
   categories,
+  brands,
 }: {
   categories: { id: string; name: string }[];
+  brands: { id: string; name: string }[];
 }) {
   const router = useRouter();
   const supabase = useMemo(() => createClient(), []);
-  const [form, setForm] = useState<FormState>(initial);
+  const [form, setForm] = useState<FormState>({
+    ...initial,
+    brand: brands[0]?.name ?? "",
+  });
+  const [otherBrand, setOtherBrand] = useState(false);
+  const [customBrand, setCustomBrand] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
+
+  function handleBrandChange(value: string) {
+    if (value === "__other") {
+      setOtherBrand(true);
+      setForm((prev) => ({ ...prev, brand: "" }));
+      return;
+    }
+    setOtherBrand(false);
+    setForm((prev) => ({ ...prev, brand: value }));
+  }
 
   function update(field: keyof FormState) {
     return (
@@ -64,7 +81,9 @@ export default function ProductForm({
     event.preventDefault();
     setError(null);
 
-    if (!form.brand.trim() || !form.model.trim()) {
+    const brandName = (otherBrand ? customBrand.toUpperCase() : form.brand).trim();
+
+    if (!brandName || !form.model.trim()) {
       setError("Marca y modelo son obligatorios.");
       return;
     }
@@ -77,7 +96,7 @@ export default function ProductForm({
     setSaving(true);
 
     const { error } = await supabase.from("products").insert({
-      brand: form.brand.trim(),
+      brand: brandName,
       model: form.model.trim(),
       category_id: form.category_id || null,
       storage: form.storage.trim() || null,
@@ -107,14 +126,37 @@ export default function ProductForm({
           <label htmlFor="brand" className={labelClass}>
             Marca *
           </label>
-          <input
+          <select
             id="brand"
-            required
-            value={form.brand}
-            onChange={update("brand")}
-            placeholder="Apple, Samsung, Xiaomi…"
+            value={otherBrand ? "__other" : form.brand}
+            onChange={(event) => handleBrandChange(event.target.value)}
             className={inputClass}
-          />
+          >
+            <option value="" disabled>
+              Selecciona una marca
+            </option>
+            {brands.map((brand) => (
+              <option key={brand.id} value={brand.name.toUpperCase()}>
+                {brand.name}
+              </option>
+            ))}
+            <option value="__other">OTRA MARCA…</option>
+          </select>
+          {otherBrand ? (
+            <input
+              required
+              value={customBrand}
+              onChange={(event) => setCustomBrand(event.target.value)}
+              placeholder="Escribe la marca"
+              className={`${inputClass} mt-2`}
+            />
+          ) : null}
+          <Link
+            href="/admin/marcas"
+            className="mt-2 inline-block text-[10px] uppercase tracking-[0.14em] text-[#5FE8FF] hover:text-white"
+          >
+            Gestionar marcas →
+          </Link>
         </div>
         <div>
           <label htmlFor="model" className={labelClass}>
@@ -163,10 +205,10 @@ export default function ProductForm({
             onChange={update("category_id")}
             className={inputClass}
           >
-            <option value="">Sin categoría</option>
+            <option value="">SIN CATEGORÍA</option>
             {categories.map((category) => (
               <option key={category.id} value={category.id}>
-                {category.name}
+                {category.name.toUpperCase()}
               </option>
             ))}
           </select>

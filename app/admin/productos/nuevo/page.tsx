@@ -4,11 +4,18 @@ import { createClient } from "@/lib/supabase/server";
 
 export default async function NuevoProductoPage() {
   const supabase = await createClient();
-  const { data: categories } = await supabase
-    .from("categories")
-    .select("id,name")
-    .eq("active", true)
-    .order("sort_order", { ascending: true });
+  const [{ data: categories }, { data: brands }] = await Promise.all([
+    supabase
+      .from("categories")
+      .select("id,name")
+      .eq("active", true)
+      .order("sort_order", { ascending: true }),
+    supabase
+      .from("brands")
+      .select("id,name")
+      .eq("active", true)
+      .order("sort_order", { ascending: true }),
+  ]);
 
   return (
     <div className="mx-auto max-w-3xl">
@@ -30,7 +37,10 @@ export default async function NuevoProductoPage() {
       </p>
 
       <div className="mt-8 rounded-2xl border border-white/10 bg-white/[0.02] p-6 md:p-8">
-        <ProductForm categories={categories ?? []} />
+        <ProductForm
+          categories={categories ?? []}
+          brands={brands ?? []}
+        />
       </div>
     </div>
   );

@@ -21,7 +21,7 @@ export default async function AdminLayout({
   }
 
   return (
-    <div className="min-h-screen bg-[#030507] text-white">
+    <div className="admin-shell min-h-screen bg-[#030507] text-white">
       <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r border-white/10 bg-black/70 p-6 md:flex">
         <BrandLogo size="md" href="/admin" />
         <p className="mt-2 pl-[52px] text-[9px] uppercase tracking-[0.28em] text-white/35">

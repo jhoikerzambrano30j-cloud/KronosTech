@@ -1610,3 +1610,45 @@ h4 {
   width: 100%;
   height: 100%;
 }
+
+/* Estandarización de mayúsculas */
+h1,
+h2,
+h3,
+h4,
+.btn,
+.nav-link,
+.navcta,
+.slabel,
+.kicker,
+.featured-link,
+.tag,
+.footer-col h4,
+.contact-row span:first-child {
+  text-transform: uppercase;
+}
+.trust-hero .lead {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 500;
+}
+.admin-shell,
+.admin-shell input,
+.admin-shell select,
+.admin-shell textarea,
+.admin-shell button {
+  text-transform: uppercase;
+}
+.admin-shell input::placeholder,
+.admin-shell textarea::placeholder {
+  text-transform: uppercase;
+}
+
+.trust-badge b,
+.float-card b,
+.fc-tx b,
+.trust-float b,
+.cat h3,
+.product-card h3 {
+  text-transform: uppercase;
+}
