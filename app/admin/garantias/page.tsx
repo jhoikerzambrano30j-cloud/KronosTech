@@ -103,7 +103,7 @@ export default async function GarantiasPage() {
         </div>
       ) : (
         <div className="mt-7 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.02]">
-          <div className="divide-y divide-white/[0.06] md:hidden">
+          <div className="divide-y divide-white/[0.06] xl:hidden">
             {enriched.map(({ row, item, sale, customer, days }) => (
               <div key={row.id} className="px-4 py-4">
                 <div className="flex items-start justify-between gap-3">
@@ -142,7 +142,7 @@ export default async function GarantiasPage() {
               </div>
             ))}
           </div>
-          <div className="hidden overflow-x-auto md:block">
+          <div className="hidden overflow-x-auto xl:block">
             <table className="w-full min-w-[820px] text-left text-sm">
               <thead className="border-b border-white/10 bg-black/40 text-[10px] uppercase tracking-[0.16em] text-white/35">
                 <tr>

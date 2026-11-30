@@ -2020,3 +2020,35 @@ body {
 .admin-shell main .rounded-2xl {
   border-color: rgba(155, 120, 255, 0.14);
 }
+
+/* Tablet: 641px a 900px */
+@media (min-width: 641px) and (max-width: 900px) {
+  .catalog {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .features {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .steps {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .trust-badges {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .trust-badge {
+    align-items: flex-start;
+  }
+  .trust-badge span {
+    font-size: 10px;
+    line-height: 1.4;
+  }
+  .hero-visual {
+    min-height: 390px;
+  }
+  .footer-grid {
+    grid-template-columns: 1.4fr 1fr 1fr;
+  }
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+}

@@ -85,7 +85,7 @@ export default async function ProductosPage() {
           </div>
         ) : (
           <>
-            <div className="divide-y divide-white/[0.06] md:hidden">
+            <div className="divide-y divide-white/[0.06] xl:hidden">
               {products.map((product) => (
                 <div key={product.id} className="px-4 py-4">
                   <div className="flex items-start justify-between gap-3">
@@ -123,7 +123,7 @@ export default async function ProductosPage() {
               ))}
             </div>
 
-            <div className="hidden overflow-x-auto md:block">
+            <div className="hidden overflow-x-auto xl:block">
               <table className="w-full min-w-[760px] text-left text-sm">
                 <thead className="border-b border-white/10 bg-black/40 text-[10px] uppercase tracking-[0.18em] text-white/35">
                   <tr>
