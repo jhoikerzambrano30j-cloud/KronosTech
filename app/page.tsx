@@ -83,9 +83,11 @@ export default async function HomePage() {
                   <Link className="btn primary" href="/catalogo">
                     {settings.hero.primaryCta}
                   </Link>
-                  <a className="btn ghost" href="#contacto">
-                    {settings.hero.secondaryCta}
-                  </a>
+                  {settings.home.showContact ? (
+                    <a className="btn ghost" href="#contacto">
+                      {settings.hero.secondaryCta}
+                    </a>
+                  ) : null}
                 </div>
               </div>
 

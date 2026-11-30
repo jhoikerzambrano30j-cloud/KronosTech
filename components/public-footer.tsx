@@ -71,8 +71,12 @@ export default function PublicFooter() {
             <h4>Explorar</h4>
             <Link href="/">Inicio</Link>
             <Link href="/catalogo">Catálogo</Link>
-            <Link href="/#garantia">Garantía</Link>
-            <Link href="/#contacto">Contacto</Link>
+            {settings.home.showAudit ? (
+              <Link href="/#garantia">Garantía</Link>
+            ) : null}
+            {settings.home.showContact ? (
+              <Link href="/#contacto">Contacto</Link>
+            ) : null}
           </div>
 
           <div className="footer-col">

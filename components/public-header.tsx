@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import BrandLogo from "@/components/brand-logo";
 import { useCart } from "@/components/cart-provider";
+import { useSite } from "@/components/site-provider";
 
 const links = [
   { href: "/", label: "Inicio" },
@@ -22,8 +23,15 @@ function isActive(pathname: string, href: string) {
 export default function PublicHeader() {
   const pathname = usePathname();
   const { count, mounted } = useCart();
+  const { settings } = useSite();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+
+  const visibleLinks = links.filter((link) => {
+    if (link.href === "/#garantia") return settings.home.showAudit;
+    if (link.href === "/#contacto") return settings.home.showContact;
+    return true;
+  });
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -49,7 +57,7 @@ export default function PublicHeader() {
         <BrandLogo size="md" priority />
 
         <nav className="links">
-          {links.map((link) => (
+          {visibleLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}
@@ -102,7 +110,7 @@ export default function PublicHeader() {
 
       <div className={`mobile-menu ${menuOpen ? "is-open" : ""}`}>
         <nav className="mobile-menu-links">
-          {links.map((link, index) => (
+          {visibleLinks.map((link, index) => (
             <Link
               key={link.href}
               href={link.href}
