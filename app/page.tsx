@@ -5,7 +5,7 @@ import PublicFooter from "@/components/public-footer";
 import Reveal from "@/components/reveal";
 import ProductCard, { type PublicProduct } from "@/components/product-card";
 import { createClient } from "@/lib/supabase/server";
-import { getSiteSettings } from "@/lib/site-settings";
+import { getPublicCategories, getSiteSettings } from "@/lib/site-settings";
 
 export const dynamic = "force-dynamic";
 
@@ -37,28 +37,22 @@ function CheckIcon() {
 export default async function HomePage() {
   const supabase = await createClient();
 
-  const [{ data: products }, { data: categories }, settings] =
-    await Promise.all([
-      supabase
-        .from("products")
-        .select(
-          "id,brand,model,storage,color,condition,battery_health,price_usd,photos,category:categories(name,slug)"
-        )
-        .eq("is_public", true)
-        .eq("status", "disponible")
-        .order("created_at", { ascending: false })
-        .limit(3),
-      supabase
-        .from("categories")
-        .select("id,name,slug")
-        .eq("active", true)
-        .order("sort_order", { ascending: true })
-        .limit(3),
-      getSiteSettings(),
-    ]);
+  const [{ data: products }, settings, categories] = await Promise.all([
+    supabase
+      .from("products")
+      .select(
+        "id,brand,model,storage,color,condition,battery_health,price_usd,photos,category:categories(name,slug)"
+      )
+      .eq("is_public", true)
+      .eq("status", "disponible")
+      .order("created_at", { ascending: false })
+      .limit(3),
+    getSiteSettings(),
+    getPublicCategories(),
+  ]);
 
   const featured = (products ?? []) as unknown as PublicProduct[];
-  const cats = (categories ?? []) as { id: string; name: string; slug: string }[];
+  const cats = categories.slice(0, 3);
 
   return (
     <>
@@ -204,7 +198,7 @@ export default async function HomePage() {
             {featured.length > 0 ? (
               <div className="catalog">
                 {featured.map((product, index) => (
-                  <Reveal key={product.id} className="h-full" delay={index * 80}>
+                  <Reveal key={product.id} className="h-full" delay={index * 35}>
                     <ProductCard product={product} />
                   </Reveal>
                 ))}
@@ -212,7 +206,7 @@ export default async function HomePage() {
             ) : (
               <div className="catalog">
                 {cats.map((category, index) => (
-                  <Reveal key={category.id} className="h-full" delay={index * 80}>
+                  <Reveal key={category.id} className="h-full" delay={index * 35}>
                     <Link
                       href={`/catalogo?categoria=${category.slug}`}
                       className="cat"

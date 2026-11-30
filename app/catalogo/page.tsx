@@ -4,7 +4,7 @@ import PublicFooter from "@/components/public-footer";
 import ProductCard, { type PublicProduct } from "@/components/product-card";
 import Reveal from "@/components/reveal";
 import { createClient } from "@/lib/supabase/server";
-import { getSiteSettings } from "@/lib/site-settings";
+import { getPublicCategories, getSiteSettings } from "@/lib/site-settings";
 
 export const dynamic = "force-dynamic";
 
@@ -22,14 +22,9 @@ export default async function CatalogoPage({
   const { categoria, q } = await searchParams;
   const supabase = await createClient();
   const settings = await getSiteSettings();
+  const categories = await getPublicCategories();
 
-  const { data: categories } = await supabase
-    .from("categories")
-    .select("id,name,slug")
-    .eq("active", true)
-    .order("sort_order", { ascending: true });
-
-  const list = (categories ?? []) as Category[];
+  const list = categories;
   const activeCategory = list.find((item) => item.slug === categoria);
 
   let query = supabase
@@ -156,7 +151,7 @@ export default async function CatalogoPage({
           ) : (
             <div className="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {items.map((product, index) => (
-                <Reveal key={product.id} className="h-full" delay={index * 55}>
+                <Reveal key={product.id} className="h-full" delay={index * 30}>
                   <ProductCard product={product} />
                 </Reveal>
               ))}

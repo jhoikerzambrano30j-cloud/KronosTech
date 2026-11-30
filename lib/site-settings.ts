@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { createClient } from "@/lib/supabase/server";
 
 export type SiteSettings = {
@@ -107,7 +108,7 @@ export function normalizeSettings(raw: unknown): SiteSettings {
   };
 }
 
-export async function getSiteSettings(): Promise<SiteSettings> {
+export const getSiteSettings = cache(async (): Promise<SiteSettings> => {
   try {
     const supabase = await createClient();
     const { data } = await supabase
@@ -120,9 +121,9 @@ export async function getSiteSettings(): Promise<SiteSettings> {
   } catch {
     return defaultSettings;
   }
-}
+});
 
-export async function getPublicCategories(): Promise<PublicCategory[]> {
+export const getPublicCategories = cache(async (): Promise<PublicCategory[]> => {
   try {
     const supabase = await createClient();
     const { data } = await supabase
@@ -136,4 +137,4 @@ export async function getPublicCategories(): Promise<PublicCategory[]> {
   } catch {
     return [];
   }
-}
+});

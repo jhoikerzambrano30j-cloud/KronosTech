@@ -24,7 +24,7 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
 }
 
 body {
@@ -53,7 +53,6 @@ img {
 .glow {
   position: absolute;
   pointer-events: none;
-  filter: blur(20px);
   opacity: 0.55;
 }
 
@@ -1405,7 +1404,7 @@ textarea:focus-visible {
 }
 
 .animate-in {
-  animation: fade-up 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation: fade-up 0.32s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 .delay-1 {
   animation-delay: 0.08s;
@@ -1418,29 +1417,21 @@ textarea:focus-visible {
 }
 .reveal {
   opacity: 0;
-  transform: translateY(22px);
-  transition: opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
-    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
-  will-change: opacity, transform;
+  transform: translateY(10px);
+  transition: opacity 0.3s ease-out, transform 0.3s ease-out;
 }
 .reveal.is-visible {
   opacity: 1;
   transform: none;
 }
 .page-enter {
-  animation: fade-in 0.45s ease-out both;
-}
-.device.front {
-  animation: float-front 7s ease-in-out infinite;
-}
-.hv-ring.r1 {
-  animation: ring-pulse 6s ease-in-out infinite;
+  animation: fade-in 0.15s ease-out both;
 }
 .float-card.tl {
-  animation: fade-up 0.65s 0.25s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation: fade-up 0.3s ease-out both;
 }
 .float-card.br {
-  animation: fade-up 0.65s 0.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation: fade-up 0.3s 0.08s ease-out both;
 }
 
 .product-card {
@@ -1667,4 +1658,15 @@ option {
 input::placeholder,
 textarea::placeholder {
   text-transform: uppercase;
+}
+
+@media (max-width: 900px) {
+  .site-header {
+    backdrop-filter: none;
+    background: rgba(0, 0, 0, 0.96);
+  }
+  .float-card,
+  .trust-badge {
+    backdrop-filter: none;
+  }
 }
