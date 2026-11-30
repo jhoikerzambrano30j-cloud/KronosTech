@@ -1652,3 +1652,19 @@ h4,
 .product-card h3 {
   text-transform: uppercase;
 }
+
+/* Mayúsculas absolutas en toda la interfaz */
+body {
+  text-transform: uppercase;
+}
+button,
+input,
+select,
+textarea,
+option {
+  text-transform: uppercase;
+}
+input::placeholder,
+textarea::placeholder {
+  text-transform: uppercase;
+}
