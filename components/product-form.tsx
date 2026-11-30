@@ -13,6 +13,8 @@ type FormState = {
   color: string;
   condition: string;
   grade: string;
+  faceId: boolean;
+  trueTone: boolean;
   battery: string;
   imei: string;
   price: string;
@@ -28,6 +30,8 @@ const initial: FormState = {
   color: "",
   condition: "nuevo",
   grade: "A",
+  faceId: false,
+  trueTone: false,
   battery: "",
   imei: "",
   price: "",
@@ -105,6 +109,8 @@ export default function ProductForm({
       color: form.color.trim() || null,
       condition: form.condition,
       grade: form.grade,
+      face_id: form.faceId,
+      true_tone: form.trueTone,
       battery_health: form.battery ? Number(form.battery) : null,
       imei: form.imei.trim() || null,
       price_usd: Number(form.price) || 0,
@@ -309,6 +315,40 @@ export default function ProductForm({
             <option value="vendido">Vendido</option>
             <option value="garantia">En garantía</option>
           </select>
+        </div>
+      </div>
+
+      <div>
+        <p className={labelClass}>Verificaciones del equipo</p>
+        <div className="check-grid">
+          <label className="check-card">
+            <input
+              id="face_id"
+              type="checkbox"
+              checked={form.faceId}
+              onChange={(event) =>
+                setForm((prev) => ({ ...prev, faceId: event.target.checked }))
+              }
+            />
+            <span className="check-copy">
+              <b>Face ID</b>
+              <span>Reconocimiento facial probado</span>
+            </span>
+          </label>
+          <label className="check-card">
+            <input
+              id="true_tone"
+              type="checkbox"
+              checked={form.trueTone}
+              onChange={(event) =>
+                setForm((prev) => ({ ...prev, trueTone: event.target.checked }))
+              }
+            />
+            <span className="check-copy">
+              <b>True Tone</b>
+              <span>Pantalla original y calibrada</span>
+            </span>
+          </label>
         </div>
       </div>
 

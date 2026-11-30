@@ -2321,3 +2321,98 @@ body {
     padding-bottom: 12px;
   }
 }
+
+/* ============================================================
+   VERIFICACIONES DEL EQUIPO · FACE ID / TRUE TONE
+   ============================================================ */
+.check-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.check-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 15px;
+  border: 1px solid rgba(155, 120, 255, 0.22);
+  border-radius: 14px;
+  background: linear-gradient(
+    135deg,
+    rgba(124, 77, 255, 0.1),
+    rgba(5, 4, 10, 0.6)
+  );
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.check-card:hover {
+  border-color: rgba(155, 120, 255, 0.46);
+}
+.check-card:has(input:checked) {
+  border-color: rgba(95, 232, 255, 0.45);
+  background: linear-gradient(
+    135deg,
+    rgba(95, 232, 255, 0.1),
+    rgba(124, 77, 255, 0.16)
+  );
+  box-shadow: 0 8px 26px rgba(124, 77, 255, 0.16);
+}
+.check-card input {
+  appearance: none;
+  flex: 0 0 22px;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  display: grid;
+  place-content: center;
+  border: 1.5px solid rgba(155, 120, 255, 0.55);
+  border-radius: 7px;
+  background: rgba(5, 4, 10, 0.85);
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.check-card input::after {
+  content: "";
+  width: 10px;
+  height: 5px;
+  margin-top: -2px;
+  border-left: 2.2px solid #07050c;
+  border-bottom: 2.2px solid #07050c;
+  transform: rotate(-45deg) scale(0);
+  transition: transform 0.15s ease;
+}
+.check-card input:checked {
+  border-color: #9fe7f0;
+  background: linear-gradient(135deg, #5fe8ff, #a78bfa);
+  box-shadow: 0 0 16px rgba(95, 232, 255, 0.28);
+}
+.check-card input:checked::after {
+  transform: rotate(-45deg) scale(1);
+}
+.check-card input:focus-visible {
+  outline: 2px solid rgba(95, 232, 255, 0.6);
+  outline-offset: 3px;
+}
+.check-copy b {
+  display: block;
+  font-family: var(--font-montserrat), sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #f1ecff;
+}
+.check-copy span {
+  display: block;
+  margin-top: 2px;
+  font-size: 10px;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.38);
+}
+
+@media (max-width: 520px) {
+  .check-grid {
+    grid-template-columns: 1fr;
+  }
+}

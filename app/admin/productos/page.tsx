@@ -11,6 +11,8 @@ type Product = {
   color: string | null;
   condition: string;
   grade: string | null;
+  face_id: boolean;
+  true_tone: boolean;
   battery_health: number | null;
   imei: string | null;
   price_usd: number;
@@ -100,6 +102,8 @@ export default async function ProductosPage() {
                           product.storage,
                           product.color,
                           product.grade ? `Clase ${product.grade}` : null,
+                          product.face_id ? "Face ID" : null,
+                          product.true_tone ? "True Tone" : null,
                         ]
                           .filter(Boolean)
                           .join(" · ") || "—"}
@@ -153,6 +157,9 @@ export default async function ProductosPage() {
                             product.category?.name,
                             product.storage,
                             product.color,
+                            product.grade ? `Clase ${product.grade}` : null,
+                            product.face_id ? "Face ID" : null,
+                            product.true_tone ? "True Tone" : null,
                           ]
                             .filter(Boolean)
                             .join(" · ") || "—"}

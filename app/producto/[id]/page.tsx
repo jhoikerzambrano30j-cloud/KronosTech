@@ -17,6 +17,8 @@ type Product = {
   color: string | null;
   condition: string;
   grade: string | null;
+  face_id: boolean;
+  true_tone: boolean;
   battery_health: number | null;
   price_usd: number;
   notes: string | null;
@@ -39,7 +41,7 @@ export default async function ProductoPage({
   const { data, error } = await supabase
     .from("products")
     .select(
-      "id,brand,model,storage,color,condition,grade,battery_health,price_usd,notes,photos,category:categories(name,slug)"
+      "id,brand,model,storage,color,condition,grade,face_id,true_tone,battery_health,price_usd,notes,photos,category:categories(name,slug)"
     )
     .eq("id", id)
     .eq("is_public", true)
@@ -52,6 +54,7 @@ export default async function ProductoPage({
 
   const product = data as unknown as Product;
   const title = `${product.brand} ${product.model}`;
+  const isIphone = product.category?.slug === "iphone";
   const specs = [
     ["Almacenamiento", product.storage],
     ["Color", product.color],
@@ -63,6 +66,11 @@ export default async function ProductoPage({
         : null,
     ],
     ["Batería", product.battery_health ? `${product.battery_health}%` : null],
+    ["Face ID", isIphone ? (product.face_id ? "Verificado" : "No disponible") : null],
+    [
+      "True Tone",
+      isIphone ? (product.true_tone ? "Verificado" : "No disponible") : null,
+    ],
     ["Categoría", product.category?.name],
   ].filter(([, value]) => Boolean(value)) as [string, string][];
 
