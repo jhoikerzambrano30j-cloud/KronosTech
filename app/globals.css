@@ -1772,3 +1772,251 @@ a {
     box-shadow: none;
   }
 }
+
+/* ============================================================
+   TEMA DEGRADADO · RAMA feat/tema-degradado
+   Negro profundo con auroras violeta/cian. No afecta a main.
+   ============================================================ */
+:root {
+  --bg: #07050c;
+  --card: #0b0714;
+  --line: rgba(155, 120, 255, 0.16);
+}
+
+body {
+  background:
+    radial-gradient(1200px 800px at 8% -10%, rgba(124, 77, 255, 0.28), transparent 62%),
+    radial-gradient(900px 650px at 100% 0%, rgba(95, 232, 255, 0.12), transparent 62%),
+    radial-gradient(1000px 900px at 50% 110%, rgba(124, 77, 255, 0.16), transparent 65%),
+    var(--bg);
+}
+
+.site-header {
+  background: rgba(7, 5, 12, 0.82);
+  border-bottom-color: rgba(155, 120, 255, 0.18);
+}
+.site-header.is-scrolled {
+  background: rgba(7, 5, 12, 0.95);
+  box-shadow: 0 12px 44px rgba(48, 20, 90, 0.45);
+  border-color: rgba(155, 120, 255, 0.22);
+}
+
+.trust-hero {
+  background:
+    radial-gradient(900px 560px at 18% 18%, rgba(124, 77, 255, 0.28), transparent 65%),
+    radial-gradient(650px 480px at 88% 12%, rgba(95, 232, 255, 0.14), transparent 65%),
+    linear-gradient(180deg, rgba(124, 77, 255, 0.08), transparent 72%);
+  border-bottom-color: rgba(155, 120, 255, 0.18);
+}
+.trust-hero .glow.a {
+  background: radial-gradient(circle, rgba(124, 77, 255, 0.35), transparent 68%);
+}
+.trust-hero .glow.b {
+  background: radial-gradient(circle, rgba(95, 232, 255, 0.22), transparent 68%);
+}
+.trust-hero h1 span {
+  background: linear-gradient(90deg, #5fe8ff 0%, #b18cff 48%, #7c4dff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+.trust-hero .lead {
+  color: #cdc3e5;
+}
+.hero-tags,
+.kicker,
+.slabel {
+  color: #b9a6ff;
+}
+.featured-link {
+  color: #9fe7f0;
+}
+
+.btn.primary {
+  background: linear-gradient(135deg, #5fe8ff 0%, #8be9f5 25%, #a78bfa 70%, #8b5cf6 100%);
+  color: #07050c;
+  box-shadow: 0 0 34px rgba(124, 77, 255, 0.35), 0 0 16px rgba(95, 232, 255, 0.18);
+}
+.btn.primary:hover {
+  filter: brightness(1.08);
+  box-shadow: 0 0 50px rgba(124, 77, 255, 0.45);
+}
+.btn.ghost {
+  border-color: rgba(155, 120, 255, 0.35);
+  background: rgba(124, 77, 255, 0.08);
+  color: #e7e0ff;
+}
+.btn.ghost:hover {
+  border-color: #9f8bff;
+  color: #fff;
+  background: rgba(124, 77, 255, 0.16);
+}
+.navcta {
+  border-color: rgba(155, 120, 255, 0.5);
+  color: #d7ccff;
+  background: rgba(124, 77, 255, 0.08);
+}
+.navcta:hover {
+  background: rgba(124, 77, 255, 0.18);
+  color: #fff;
+}
+.nav-link.is-active {
+  color: #c7b6ff;
+}
+.nav-link:after {
+  background: linear-gradient(90deg, #5fe8ff, #a78bfa);
+}
+.cart-link:hover {
+  border-color: rgba(155, 120, 255, 0.5);
+  color: #c7b6ff;
+  background: rgba(124, 77, 255, 0.08);
+}
+.cart-badge {
+  background: linear-gradient(135deg, #5fe8ff, #a78bfa);
+  color: #07050c;
+}
+
+.trust-badge {
+  background: linear-gradient(135deg, rgba(124, 77, 255, 0.16), rgba(7, 5, 12, 0.78));
+  border-color: rgba(155, 120, 255, 0.26);
+}
+.tb-ic,
+.fc-ic {
+  background: linear-gradient(135deg, rgba(95, 232, 255, 0.12), rgba(124, 77, 255, 0.2));
+  border-color: rgba(155, 120, 255, 0.42);
+  color: #9fe7f0;
+}
+.float-card {
+  background: linear-gradient(135deg, rgba(124, 77, 255, 0.18), rgba(7, 5, 12, 0.84));
+  border-color: rgba(155, 120, 255, 0.3);
+}
+.float-card .fc-tx b {
+  color: #f1ecff;
+}
+
+.device {
+  border-color: rgba(155, 120, 255, 0.38);
+  box-shadow: 0 24px 60px rgba(30, 10, 60, 0.6), 0 0 50px rgba(124, 77, 255, 0.16);
+}
+.device .screen {
+  background:
+    radial-gradient(circle at 50% 35%, rgba(124, 77, 255, 0.3), transparent 60%),
+    radial-gradient(circle at 70% 70%, rgba(95, 232, 255, 0.12), transparent 60%),
+    #030205;
+}
+.hv-ring.r1 {
+  border-color: rgba(155, 120, 255, 0.2);
+}
+.hv-ring.r2 {
+  border-color: rgba(95, 232, 255, 0.14);
+}
+
+.cat,
+.feat,
+.product-card,
+.contact-card {
+  background: linear-gradient(
+    145deg,
+    rgba(124, 77, 255, 0.14),
+    rgba(7, 5, 12, 0.74) 55%,
+    rgba(95, 232, 255, 0.05)
+  );
+  border-color: rgba(155, 120, 255, 0.18);
+}
+.cat:hover,
+.feat:hover,
+.product-card:hover {
+  border-color: rgba(155, 120, 255, 0.5);
+  box-shadow: 0 18px 50px rgba(40, 15, 80, 0.45), 0 0 26px rgba(124, 77, 255, 0.16);
+}
+.cat:after {
+  border-color: rgba(155, 120, 255, 0.18);
+}
+.cat .tag {
+  color: #c7b6ff;
+  border-color: rgba(155, 120, 255, 0.35);
+}
+.product-card button:not(:disabled) {
+  background: linear-gradient(135deg, #5fe8ff, #a78bfa);
+  color: #07050c;
+}
+.product-card button:not(:disabled):hover {
+  filter: brightness(1.08);
+}
+
+.audit {
+  background:
+    radial-gradient(850px 500px at 85% 10%, rgba(124, 77, 255, 0.2), transparent 65%),
+    linear-gradient(180deg, rgba(95, 232, 255, 0.04), transparent);
+}
+.audit-note {
+  background: linear-gradient(135deg, rgba(124, 77, 255, 0.16), rgba(95, 232, 255, 0.06));
+  border-color: rgba(155, 120, 255, 0.35);
+}
+.check-ic {
+  background: rgba(124, 77, 255, 0.14);
+  border-color: rgba(155, 120, 255, 0.38);
+  color: #c7b6ff;
+}
+
+.contact {
+  background:
+    radial-gradient(850px 450px at 18% 0%, rgba(124, 77, 255, 0.22), transparent 65%),
+    radial-gradient(700px 450px at 92% 100%, rgba(95, 232, 255, 0.1), transparent 65%);
+  border-color: rgba(155, 120, 255, 0.18);
+}
+.contact-card {
+  background: linear-gradient(145deg, rgba(124, 77, 255, 0.16), rgba(7, 5, 12, 0.84));
+}
+.contact-row {
+  border-bottom-color: rgba(155, 120, 255, 0.12);
+}
+.contact-row span:first-child,
+.footer-col h4 {
+  color: #b9a6ff;
+}
+
+.site-footer {
+  background:
+    radial-gradient(800px 420px at 15% 100%, rgba(124, 77, 255, 0.16), transparent 65%),
+    radial-gradient(600px 350px at 90% 0%, rgba(95, 232, 255, 0.07), transparent 65%);
+  border-top-color: rgba(155, 120, 255, 0.2);
+}
+.site-footer .foot {
+  border-top-color: rgba(155, 120, 255, 0.18);
+}
+.footer-social a:hover {
+  border-color: #9f8bff;
+  color: #c7b6ff;
+}
+.footer-col a:hover {
+  color: #f1ecff;
+}
+
+.product-visual {
+  background:
+    radial-gradient(130% 120% at 15% 0%, rgba(124, 77, 255, 0.24), transparent 55%),
+    radial-gradient(100% 100% at 100% 100%, rgba(95, 232, 255, 0.14), transparent 55%),
+    #080510;
+  border-color: rgba(155, 120, 255, 0.2);
+}
+
+.mobile-menu.is-open {
+  background: rgba(7, 5, 12, 0.98);
+}
+
+.admin-shell {
+  background:
+    radial-gradient(900px 500px at 100% 0%, rgba(124, 77, 255, 0.14), transparent 65%),
+    #07050c;
+}
+.admin-shell aside {
+  background: linear-gradient(180deg, rgba(124, 77, 255, 0.12), rgba(7, 5, 12, 0.92));
+  border-color: rgba(155, 120, 255, 0.16);
+}
+.admin-shell header {
+  background: rgba(7, 5, 12, 0.7);
+  border-color: rgba(155, 120, 255, 0.14);
+}
+.admin-shell main .rounded-2xl {
+  border-color: rgba(155, 120, 255, 0.14);
+}
