@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import PublicHeader from "@/components/public-header";
 import PublicFooter from "@/components/public-footer";
+import AppleMark from "@/components/apple-mark";
 import Reveal from "@/components/reveal";
 import ProductCard, { type PublicProduct } from "@/components/product-card";
 import { createClient } from "@/lib/supabase/server";
@@ -72,7 +73,10 @@ export default async function HomePage() {
                   {settings.hero.titleAfter}
                 </h1>
                 <p className="lead">{settings.hero.lead}</p>
-                <p className="hero-tags">{settings.hero.tags}</p>
+                <p className="hero-tags flex items-center gap-2">
+                  <AppleMark className="h-3.5 w-3.5 shrink-0" />
+                  <span>{settings.hero.tags}</span>
+                </p>
                 <div className="btns">
                   <Link className="btn primary" href="/catalogo">
                     {settings.hero.primaryCta}
@@ -86,6 +90,7 @@ export default async function HomePage() {
               </div>
 
               <div className="hero-visual">
+                <AppleMark className="apple-watermark" />
                 <div className="hv-ring r1" />
                 <div className="hv-ring r2" />
                 <div className="device back">
@@ -211,6 +216,9 @@ export default async function HomePage() {
                       href={`/catalogo?categoria=${category.slug}`}
                       className="cat"
                     >
+                      {category.slug === "iphone" ? (
+                        <AppleMark className="cat-apple" />
+                      ) : null}
                       <div className="num">0{index + 1}</div>
                       <h3>{category.name}</h3>
                       <p>{categoryCopy[category.slug] ?? "Explora lo disponible."}</p>
@@ -229,7 +237,12 @@ export default async function HomePage() {
           <div className="wrap">
             <Reveal className="audit-grid">
             <div>
-              <span className="slabel">Compra informada</span>
+              <div className="flex items-center gap-3">
+                <span className="apple-seal">
+                  <AppleMark className="h-4 w-4" />
+                </span>
+                <span className="slabel">Compra informada · iPhone</span>
+              </div>
               <h2>iPhone revisado. Sin piezas desconocidas.</h2>
               <p className="sub">
                 No trabajamos con equipos de procedencia dudosa ni con

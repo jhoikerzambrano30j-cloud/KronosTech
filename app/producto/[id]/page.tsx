@@ -4,6 +4,7 @@ import PublicHeader from "@/components/public-header";
 import PublicFooter from "@/components/public-footer";
 import ProductVisual from "@/components/product-visual";
 import AddToCart from "@/components/add-to-cart";
+import AppleMark from "@/components/apple-mark";
 import { createClient } from "@/lib/supabase/server";
 
 export const dynamic = "force-dynamic";
@@ -80,23 +81,57 @@ export default async function ProductoPage({
               className="!aspect-square"
             />
             <div className="mt-4 grid grid-cols-2 gap-3">
-              <div className="rounded-xl border border-white/10 bg-white/[0.02] px-4 py-3">
-                <p className="text-[10px] uppercase tracking-[0.18em] text-[#5FE8FF]">
-                  IMEI
-                </p>
-                <p className="mt-1 text-xs text-white/55">Verificado</p>
+              <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.02] px-3 py-3.5">
+                <span className="spec-seal">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.7"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M12 2.5l7.5 3.2v6.1c0 4.5-3 8-7.5 9.7-4.5-1.7-7.5-5.2-7.5-9.7V5.7L12 2.5z" />
+                    <path d="M8.8 12.1l2.2 2.2 4.3-4.4" />
+                  </svg>
+                </span>
+                <div>
+                  <p className="text-[10px] uppercase tracking-[0.18em] text-[#9FE7F0]">
+                    IMEI
+                  </p>
+                  <p className="mt-1 text-xs text-white/60">Verificado</p>
+                </div>
               </div>
-              <div className="rounded-xl border border-white/10 bg-white/[0.02] px-4 py-3">
-                <p className="text-[10px] uppercase tracking-[0.18em] text-[#5FE8FF]">
-                  Garantía
-                </p>
-                <p className="mt-1 text-xs text-white/55">30 días</p>
+              <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.02] px-3 py-3.5">
+                <span className="spec-seal">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.7"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <circle cx="12" cy="9.5" r="5.5" />
+                    <path d="M9 14.3L7.5 21l4.5-2.4L16.5 21 15 14.3" />
+                    <path d="M10.2 9.4l1.3 1.3 2.4-2.4" />
+                  </svg>
+                </span>
+                <div>
+                  <p className="text-[10px] uppercase tracking-[0.18em] text-[#9FE7F0]">
+                    Garantía
+                  </p>
+                  <p className="mt-1 text-xs text-white/60">30 días</p>
+                </div>
               </div>
             </div>
           </div>
 
           <div>
-            <p className="text-[10px] uppercase tracking-[0.24em] text-[#5FE8FF]">
+            <p className="flex items-center gap-2 text-[10px] uppercase tracking-[0.24em] text-[#5FE8FF]">
+              {product.category?.slug === "iphone" ? (
+                <AppleMark className="h-4 w-4 shrink-0" />
+              ) : null}
               {product.category?.name ?? "Tecnología"}
             </p>
             <h1 className="mt-3 font-heading text-3xl font-semibold leading-tight md:text-4xl">

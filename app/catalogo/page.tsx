@@ -2,6 +2,7 @@ import Link from "next/link";
 import PublicHeader from "@/components/public-header";
 import PublicFooter from "@/components/public-footer";
 import ProductCard, { type PublicProduct } from "@/components/product-card";
+import AppleMark from "@/components/apple-mark";
 import Reveal from "@/components/reveal";
 import { createClient } from "@/lib/supabase/server";
 import { getPublicCategories, getSiteSettings } from "@/lib/site-settings";
@@ -59,8 +60,16 @@ export default async function CatalogoPage({
             <p className="text-[10px] font-semibold uppercase tracking-[0.32em] text-[#5FE8FF]">
               Catálogo
             </p>
+            {activeCategory?.slug === "iphone" ? (
+              <p className="mt-3 flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-white/45">
+                <AppleMark className="h-4 w-4" />
+                iPhone verificado
+              </p>
+            ) : null}
             <h1 className="mt-4 max-w-3xl font-heading text-4xl font-semibold leading-tight md:text-5xl">
-              {settings.catalog.title}
+              {activeCategory?.slug === "iphone"
+                ? "iPhone certificados"
+                : settings.catalog.title}
             </h1>
             <p className="mt-4 max-w-xl text-sm leading-relaxed text-white/50 md:text-base">
               {settings.catalog.subtitle}

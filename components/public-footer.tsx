@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import BrandLogo from "@/components/brand-logo";
+import AppleMark from "@/components/apple-mark";
 import { useSite } from "@/components/site-provider";
 
 export default function PublicFooter() {
@@ -34,6 +35,10 @@ export default function PublicFooter() {
           <div className="footer-brand">
             <BrandLogo size="sm" href="/" />
             <p>{footer.tagline}</p>
+            <span className="footer-apple">
+              <AppleMark className="h-3.5 w-3.5" />
+              iPhone certificado
+            </span>
             <div className="footer-social">
               <a
                 href={contact.whatsappUrl}

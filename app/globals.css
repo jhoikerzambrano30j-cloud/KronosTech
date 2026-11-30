@@ -2052,3 +2052,128 @@ body {
     grid-column: 1 / -1;
   }
 }
+
+/* ============================================================
+   ICONOS DESTACADOS Y MARCA APPLE
+   ============================================================ */
+.tb-ic {
+  flex: 0 0 46px;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 8px 22px rgba(124, 77, 255, 0.22);
+}
+.tb-ic svg {
+  width: 26px;
+  height: 26px;
+  stroke-width: 1.65;
+}
+.fc-ic {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  border-radius: 12px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 8px 20px rgba(124, 77, 255, 0.22);
+}
+.fc-ic svg {
+  width: 21px;
+  height: 21px;
+  stroke-width: 1.65;
+}
+
+.spec-seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  flex: 0 0 46px;
+  border-radius: 14px;
+  border: 1px solid rgba(155, 120, 255, 0.45);
+  background: linear-gradient(
+    135deg,
+    rgba(95, 232, 255, 0.16),
+    rgba(124, 77, 255, 0.26)
+  );
+  color: #a9edf7;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 10px 24px rgba(124, 77, 255, 0.24);
+}
+.spec-seal svg {
+  width: 24px;
+  height: 24px;
+}
+
+.apple-seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid rgba(155, 120, 255, 0.4);
+  background: linear-gradient(
+    135deg,
+    rgba(95, 232, 255, 0.14),
+    rgba(124, 77, 255, 0.22)
+  );
+  color: #e8e2ff;
+  box-shadow: 0 8px 20px rgba(124, 77, 255, 0.2);
+}
+
+.apple-watermark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 230px;
+  height: 230px;
+  transform: translate(-50%, -50%);
+  color: rgba(199, 182, 255, 0.07);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.cat-apple {
+  position: absolute;
+  top: 22px;
+  right: 24px;
+  width: 34px;
+  height: 34px;
+  color: rgba(199, 182, 255, 0.24);
+  transition: color 0.25s ease;
+}
+.cat:hover .cat-apple {
+  color: rgba(199, 182, 255, 0.55);
+}
+
+.footer-apple {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 14px;
+  padding: 6px 10px;
+  border: 1px solid rgba(155, 120, 255, 0.3);
+  border-radius: 999px;
+  background: rgba(124, 77, 255, 0.1);
+  color: #d6cbff;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+}
+
+@media (max-width: 640px) {
+  .apple-watermark {
+    width: 170px;
+    height: 170px;
+  }
+  .spec-seal {
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+  }
+  .spec-seal svg {
+    width: 22px;
+    height: 22px;
+  }
+}

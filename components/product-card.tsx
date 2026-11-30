@@ -1,4 +1,5 @@
 import Link from "next/link";
+import AppleMark from "@/components/apple-mark";
 import ProductVisual from "@/components/product-visual";
 import AddToCart from "@/components/add-to-cart";
 
@@ -31,7 +32,10 @@ export default function ProductCard({ product }: { product: PublicProduct }) {
       <div className="flex flex-1 flex-col px-2 pb-1 pt-4">
         <div className="flex items-start justify-between gap-3">
           <div>
-            <p className="text-[10px] uppercase tracking-[0.18em] text-white/40">
+            <p className="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.18em] text-white/40">
+              {product.category?.slug === "iphone" ? (
+                <AppleMark className="h-3 w-3 shrink-0" />
+              ) : null}
               {product.category?.name ?? "Tecnología"}
             </p>
             <h3 className="mt-1 font-heading text-base font-semibold leading-tight">
