@@ -1,162 +1,274 @@
 import Image from "next/image";
+import Link from "next/link";
 import PublicHeader from "@/components/public-header";
 import PublicFooter from "@/components/public-footer";
+import ProductCard, { type PublicProduct } from "@/components/product-card";
+import { createClient } from "@/lib/supabase/server";
 
-export default function HomePage() {
+export const dynamic = "force-dynamic";
+
+const checks = [
+  "IMEI limpio y verificable",
+  "Batería real, sin engaños",
+  "Pantalla y táctil originales",
+  "Cámaras, Face ID y audio",
+  "Carga, puerto y batería",
+  "Software y activación",
+  "Sin piezas desconocidas",
+  "Factura y garantía por escrito",
+];
+
+function CheckIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+      <path d="M20 6L9 17l-5-5" />
+    </svg>
+  );
+}
+
+export default async function HomePage() {
+  const supabase = await createClient();
+
+  const [{ data: products }, { data: categories }] = await Promise.all([
+    supabase
+      .from("products")
+      .select(
+        "id,brand,model,storage,color,condition,battery_health,price_usd,photos,category:categories(name,slug)"
+      )
+      .eq("is_public", true)
+      .eq("status", "disponible")
+      .order("created_at", { ascending: false })
+      .limit(3),
+    supabase
+      .from("categories")
+      .select("id,name,slug")
+      .eq("active", true)
+      .order("sort_order", { ascending: true })
+      .limit(3),
+  ]);
+
+  const featured = (products ?? []) as unknown as PublicProduct[];
+  const cats = (categories ?? []) as { id: string; name: string; slug: string }[];
+
   return (
     <>
       <PublicHeader />
 
       <main>
-        <section className="hero" id="inicio">
+        <section className="trust-hero">
           <div className="glow a" />
           <div className="glow b" />
-          <div className="wrap hero-grid">
-            <div>
-              <span className="kicker">Tecnología premium</span>
-              <h1>
-                Tecnología que <span>trasciende</span>.
-              </h1>
-              <p className="lead">
-                Teléfonos, cargadores y accesorios seleccionados. Cada equipo se
-                entrega con IMEI verificado, factura y garantía real.
-              </p>
-              <div className="btns">
-                <a className="btn primary" href="#catalogo">
-                  Ver catálogo
-                </a>
-                <a className="btn ghost" href="#contacto">
-                  Hablar con nosotros
-                </a>
+          <div className="wrap">
+            <div className="trust-grid">
+              <div>
+                <span className="kicker">KRONOSTECH · TECNOLOGÍA PREMIUM</span>
+                <h1>
+                  Tu compra <span>segura</span> en tecnología móvil.
+                </h1>
+                <p className="lead">
+                  Teléfonos, cargadores y accesorios seleccionados. Cada equipo
+                  se entrega con IMEI verificado, factura y garantía real.
+                </p>
+                <div className="btns">
+                  <Link className="btn primary" href="/catalogo">
+                    Ver catálogo
+                  </Link>
+                  <a className="btn ghost" href="#contacto">
+                    Hablar con nosotros
+                  </a>
+                </div>
+              </div>
+
+              <div className="hero-visual">
+                <div className="hv-ring r1" />
+                <div className="hv-ring r2" />
+                <div className="device back">
+                  <div className="screen">
+                    <Image
+                      src="/brand/isotipo-1024.png"
+                      alt=""
+                      width={120}
+                      height={120}
+                    />
+                  </div>
+                </div>
+                <div className="device front">
+                  <div className="notch" />
+                  <div className="screen">
+                    <Image
+                      src="/brand/isotipo.png"
+                      alt=""
+                      width={150}
+                      height={225}
+                    />
+                  </div>
+                </div>
+                <div className="charger">
+                  <span />
+                </div>
+                <div className="shield">
+                  <svg viewBox="0 0 64 72" fill="none" stroke="currentColor" strokeWidth="2">
+                    <path d="M32 3l26 10v22c0 16-11 27-26 34C17 62 6 51 6 35V13L32 3z" />
+                    <path d="M21 36l8 8 15-16" />
+                  </svg>
+                  <b>GARANTÍA</b>
+                  <span>30 días</span>
+                </div>
+                <div className="secure">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+                    <rect x="5" y="10" width="14" height="10" rx="2" />
+                    <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+                  </svg>
+                  Compra protegida
+                </div>
+                <div className="stars">
+                  <b>★★★★★</b>
+                  <small>Confianza real</small>
+                </div>
               </div>
             </div>
-            <div className="hero-art">
-              <Image
-                src="/brand/isotipo.png"
-                alt="Símbolo KRONOSTECH"
-                width={683}
-                height={1024}
-                priority
-                sizes="(max-width: 900px) 220px, 280px"
-              />
+
+            <div className="trust-badges">
+              <div className="trust-badge">
+                <div className="tb-ic">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7">
+                    <path d="M12 3l7 3v6c0 4.2-2.8 7.4-7 9-4.2-1.6-7-4.8-7-9V6l7-3z" />
+                    <path d="M9 12l2 2 4-4" />
+                  </svg>
+                </div>
+                <div>
+                  <b>IMEI verificado</b>
+                  <span>100% legal y libre de reportes.</span>
+                </div>
+              </div>
+              <div className="trust-badge">
+                <div className="tb-ic">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7">
+                    <path d="M6 3h9l3 3v15H6z" />
+                    <path d="M9 11h6M9 15h6M9 7h3" />
+                  </svg>
+                </div>
+                <div>
+                  <b>Factura legal</b>
+                  <span>Garantizamos tu compra.</span>
+                </div>
+              </div>
+              <div className="trust-badge">
+                <div className="tb-ic">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7">
+                    <circle cx="12" cy="10" r="6" />
+                    <path d="M8.5 15.5L7 22l5-2 5 2-1.5-6.5" />
+                    <path d="M9.5 10l1.7 1.7L14.5 8" />
+                  </svg>
+                </div>
+                <div>
+                  <b>Garantía real</b>
+                  <span>Soporte y respaldo directo.</span>
+                </div>
+              </div>
             </div>
           </div>
         </section>
 
         <section className="section" id="catalogo">
           <div className="wrap">
-            <span className="slabel">Catálogo</span>
-            <h2>Equipos y accesorios con respaldo.</h2>
-            <p className="sub">
-              Seleccionamos cada producto antes de publicarlo. Si buscas un
-              modelo específico, escríbenos y lo conseguimos.
-            </p>
-            <div className="catalog">
-              <article className="cat">
-                <div className="num">01</div>
-                <h3>Teléfonos</h3>
-                <p>
-                  Nuevos y usados certificados. IMEI verificado, batería
-                  revisada y factura.
+            <div className="featured-head">
+              <div>
+                <span className="slabel">Catálogo</span>
+                <h2>Disponibles ahora.</h2>
+                <p className="sub">
+                  Equipos y accesorios verificados, listos para entregar con
+                  factura y garantía.
                 </p>
-                <span className="tag">DISPONIBILIDAD POR WHATSAPP</span>
-              </article>
-              <article className="cat">
-                <div className="num">02</div>
-                <h3>Cargadores y energía</h3>
-                <p>
-                  Carga rápida, cables reforzados y power banks para tu día
-                  completo.
-                </p>
-                <span className="tag">ORIGINALES Y CERTIFICADOS</span>
-              </article>
-              <article className="cat">
-                <div className="num">03</div>
-                <h3>Audio y accesorios</h3>
-                <p>
-                  Audífonos, cases y protección premium para acompañar tu
-                  equipo.
-                </p>
-                <span className="tag">SELECCIÓN PREMIUM</span>
-              </article>
+              </div>
+              <Link href="/catalogo" className="featured-link">
+                Ver todo el catálogo →
+              </Link>
+            </div>
+
+            {featured.length > 0 ? (
+              <div className="catalog">
+                {featured.map((product) => (
+                  <ProductCard key={product.id} product={product} />
+                ))}
+              </div>
+            ) : (
+              <div className="catalog">
+                {cats.map((category, index) => (
+                  <Link
+                    key={category.id}
+                    href={`/catalogo?categoria=${category.slug}`}
+                    className="cat"
+                  >
+                    <div className="num">0{index + 1}</div>
+                    <h3>{category.name}</h3>
+                    <p>Explora lo disponible en esta categoría.</p>
+                    <span className="tag">VER CATEGORÍA</span>
+                  </Link>
+                ))}
+              </div>
+            )}
+          </div>
+        </section>
+
+        <section className="section audit" id="garantia">
+          <div className="wrap audit-grid">
+            <div>
+              <span className="slabel">Compra informada</span>
+              <h2>iPhone revisado. Sin piezas desconocidas.</h2>
+              <p className="sub">
+                No trabajamos con equipos de procedencia dudosa ni con
+                reparaciones improvisadas. Cada iPhone pasa por una revisión
+                técnica y se entrega con su historial claro, factura y garantía.
+              </p>
+              <div className="audit-note">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+                  <path d="M12 3l7 3v6c0 4.2-2.8 7.4-7 9-4.2-1.6-7-4.8-7-9V6l7-3z" />
+                  <path d="M9 12l2 2 4-4" />
+                </svg>
+                <span>
+                  Si un equipo no pasa la revisión, no se publica. Así de simple.
+                </span>
+              </div>
+            </div>
+
+            <div className="check-grid">
+              {checks.map((item) => (
+                <div className="check-item" key={item}>
+                  <span className="check-ic">
+                    <CheckIcon />
+                  </span>
+                  {item}
+                </div>
+              ))}
             </div>
           </div>
         </section>
 
         <section className="section" style={{ paddingTop: 0 }}>
           <div className="wrap">
-            <span className="slabel">Por qué KRONOSTECH</span>
-            <h2>Menos dudas, más confianza.</h2>
-            <div className="features">
-              <article className="feat">
-                <div className="ico">
-                  <svg viewBox="0 0 24 24">
-                    <path d="M12 3l7 3v6c0 4.2-2.8 7.4-7 9-4.2-1.6-7-4.8-7-9V6l7-3z" />
-                    <path d="M9 12l2 2 4-4" />
-                  </svg>
-                </div>
-                <h3>IMEI verificado</h3>
-                <p>
-                  Revisamos el IMEI de 15 dígitos antes de cada venta. El equipo
-                  queda registrado en tu factura.
-                </p>
-              </article>
-              <article className="feat">
-                <div className="ico">
-                  <svg viewBox="0 0 24 24">
-                    <path d="M4 7h16v10H4z" />
-                    <path d="M8 7V5h8v2" />
-                    <path d="M8 17v2h8v-2" />
-                  </svg>
-                </div>
-                <h3>Garantía real</h3>
-                <p>
-                  30 días por fallas de fábrica, con condiciones claras y soporte
-                  directo. Sin letra pequeña.
-                </p>
-              </article>
-              <article className="feat">
-                <div className="ico">
-                  <svg viewBox="0 0 24 24">
-                    <path d="M12 3v18" />
-                    <path d="M5 8l7-5 7 5" />
-                    <path d="M5 16l7 5 7-5" />
-                  </svg>
-                </div>
-                <h3>Atención personal</h3>
-                <p>
-                  Te acompañamos antes y después de la compra. Configuración,
-                  dudas y seguimiento real.
-                </p>
-              </article>
-            </div>
-          </div>
-        </section>
-
-        <section className="section" id="garantia" style={{ paddingTop: 0 }}>
-          <div className="wrap">
-            <span className="slabel">Garantía</span>
-            <h2>Así de simple.</h2>
+            <span className="slabel">Cómo comprar</span>
+            <h2>Tres pasos, cero sorpresas.</h2>
             <div className="steps">
               <div className="step">
-                <h3>Compra</h3>
+                <h3>Eliges</h3>
                 <p>
-                  Recibes tu factura con modelo, IMEI, precio y fecha de inicio
-                  de garantía.
+                  Revisa el catálogo o escríbenos con el modelo que buscas. Te
+                  confirmamos disponibilidad y condición.
                 </p>
               </div>
               <div className="step">
-                <h3>Prueba</h3>
+                <h3>Verificamos</h3>
                 <p>
-                  Revisas el equipo con nosotros: pantalla, batería, cámaras,
-                  carga y llamadas.
+                  Probamos IMEI, batería, pantalla, cámaras, Face ID y carga
+                  antes de entregar.
                 </p>
               </div>
               <div className="step">
-                <h3>Respaldo</h3>
+                <h3>Recibes</h3>
                 <p>
-                  Si aparece una falla de fábrica dentro del plazo, la evaluamos
-                  y resolvemos.
+                  Te entregamos el equipo con factura, IMEI registrado y
+                  garantía por escrito.
                 </p>
               </div>
             </div>
@@ -170,7 +282,8 @@ export default function HomePage() {
               <h2>Hablemos de tu próximo equipo.</h2>
               <p className="sub">
                 Escríbenos con el modelo que buscas. Te confirmamos
-                disponibilidad, condición y precio.
+                disponibilidad, condición y precio. Atención directa, sin
+                intermediarios.
               </p>
               <div className="btns" style={{ marginTop: 26 }}>
                 <a
