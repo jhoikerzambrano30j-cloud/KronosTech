@@ -103,27 +103,54 @@ export default async function HomePage() {
                     />
                   </div>
                 </div>
-                <div className="charger">
-                  <span />
-                </div>
                 <div className="shield">
-                  <svg viewBox="0 0 64 72" fill="none" stroke="currentColor" strokeWidth="2">
-                    <path d="M32 3l26 10v22c0 16-11 27-26 34C17 62 6 51 6 35V13L32 3z" />
-                    <path d="M21 36l8 8 15-16" />
+                  <svg viewBox="0 0 72 82" fill="none">
+                    <defs>
+                      <linearGradient id="shieldStroke" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0" stopColor="#EAFBFF" />
+                        <stop offset="0.5" stopColor="#5FE8FF" />
+                        <stop offset="1" stopColor="#2F8C9C" />
+                      </linearGradient>
+                    </defs>
+                    <path
+                      d="M36 4l28 11v24c0 18-12 30-28 38C20 69 8 57 8 39V15L36 4z"
+                      fill="rgba(5,7,8,0.88)"
+                      stroke="url(#shieldStroke)"
+                      strokeWidth="2.5"
+                    />
+                    <path
+                      d="M23 40l9 9 17-18"
+                      stroke="#5FE8FF"
+                      strokeWidth="3.2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
                   </svg>
-                  <b>GARANTÍA</b>
-                  <span>30 días</span>
+                  <div className="shield-label">
+                    <b>GARANTÍA</b>
+                    <span>30 DÍAS</span>
+                  </div>
                 </div>
-                <div className="secure">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-                    <rect x="5" y="10" width="14" height="10" rx="2" />
-                    <path d="M8 10V7a4 4 0 0 1 8 0v3" />
-                  </svg>
-                  Compra protegida
+
+                <div className="trust-float">
+                  <div className="tf-ic">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+                      <rect x="5" y="10" width="14" height="10" rx="2" />
+                      <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+                    </svg>
+                  </div>
+                  <div>
+                    <b>Compra protegida</b>
+                    <span>Factura · IMEI · Garantía</span>
+                  </div>
                 </div>
-                <div className="stars">
-                  <b>★★★★★</b>
-                  <small>Confianza real</small>
+
+                <div className="seal">
+                  <div className="seal-ring">
+                    <b>30</b>
+                    <span>DÍAS</span>
+                  </div>
+                  <small>GARANTÍA REAL</small>
                 </div>
               </div>
             </div>
