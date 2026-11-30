@@ -12,6 +12,7 @@ type FormState = {
   storage: string;
   color: string;
   condition: string;
+  grade: string;
   battery: string;
   imei: string;
   price: string;
@@ -26,6 +27,7 @@ const initial: FormState = {
   storage: "",
   color: "",
   condition: "nuevo",
+  grade: "A",
   battery: "",
   imei: "",
   price: "",
@@ -102,6 +104,7 @@ export default function ProductForm({
       storage: form.storage.trim() || null,
       color: form.color.trim() || null,
       condition: form.condition,
+      grade: form.grade,
       battery_health: form.battery ? Number(form.battery) : null,
       imei: form.imei.trim() || null,
       price_usd: Number(form.price) || 0,
@@ -226,6 +229,25 @@ export default function ProductForm({
             <option value="nuevo">Nuevo</option>
             <option value="usado">Usado certificado</option>
           </select>
+        </div>
+        <div>
+          <label htmlFor="grade" className={labelClass}>
+            Clase física
+          </label>
+          <select
+            id="grade"
+            value={form.grade}
+            onChange={update("grade")}
+            className={inputClass}
+          >
+            <option value="A">Clase A · mejor estado</option>
+            <option value="B">Clase B · detalles leves</option>
+            <option value="C">Clase C · detalles notables</option>
+          </select>
+          <p className="mt-2 text-[10px] leading-relaxed text-white/30">
+            A: impecable · B: detalles leves · C: detalles notables y mejor
+            precio.
+          </p>
         </div>
         <div>
           <label htmlFor="battery" className={labelClass}>

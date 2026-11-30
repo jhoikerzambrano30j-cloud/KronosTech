@@ -16,6 +16,7 @@ type Product = {
   storage: string | null;
   color: string | null;
   condition: string;
+  grade: string | null;
   battery_health: number | null;
   price_usd: number;
   notes: string | null;
@@ -38,7 +39,7 @@ export default async function ProductoPage({
   const { data, error } = await supabase
     .from("products")
     .select(
-      "id,brand,model,storage,color,condition,battery_health,price_usd,notes,photos,category:categories(name,slug)"
+      "id,brand,model,storage,color,condition,grade,battery_health,price_usd,notes,photos,category:categories(name,slug)"
     )
     .eq("id", id)
     .eq("is_public", true)
@@ -55,6 +56,12 @@ export default async function ProductoPage({
     ["Almacenamiento", product.storage],
     ["Color", product.color],
     ["Condición", product.condition === "nuevo" ? "Nuevo" : "Usado certificado"],
+    [
+      "Clase física",
+      product.condition === "usado" && product.grade
+        ? `Clase ${product.grade}`
+        : null,
+    ],
     ["Batería", product.battery_health ? `${product.battery_health}%` : null],
     ["Categoría", product.category?.name],
   ].filter(([, value]) => Boolean(value)) as [string, string][];

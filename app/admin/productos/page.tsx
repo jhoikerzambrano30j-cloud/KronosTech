@@ -10,6 +10,7 @@ type Product = {
   storage: string | null;
   color: string | null;
   condition: string;
+  grade: string | null;
   battery_health: number | null;
   imei: string | null;
   price_usd: number;
@@ -94,7 +95,12 @@ export default async function ProductosPage() {
                         {product.brand} {product.model}
                       </p>
                       <p className="mt-1 text-xs text-white/35">
-                        {[product.category?.name, product.storage, product.color]
+                        {[
+                          product.category?.name,
+                          product.storage,
+                          product.color,
+                          product.grade ? `Clase ${product.grade}` : null,
+                        ]
                           .filter(Boolean)
                           .join(" · ") || "—"}
                       </p>
@@ -118,6 +124,7 @@ export default async function ProductosPage() {
                   </div>
                   <p className="mt-2 text-[10px] uppercase tracking-wider text-white/30">
                     {product.condition}
+                    {product.grade ? ` · Clase ${product.grade}` : ""}
                   </p>
                 </div>
               ))}
@@ -156,6 +163,7 @@ export default async function ProductosPage() {
                       </td>
                       <td className="px-5 py-4 text-white/60 capitalize">
                         {product.condition}
+                        {product.grade ? ` · Clase ${product.grade}` : ""}
                       </td>
                       <td className="px-5 py-4 font-medium text-[#5FE8FF]">
                         ${Number(product.price_usd).toFixed(2)}

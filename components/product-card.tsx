@@ -10,6 +10,7 @@ export type PublicProduct = {
   storage: string | null;
   color: string | null;
   condition: string;
+  grade: string | null;
   battery_health: number | null;
   price_usd: number;
   photos: string[] | null;
@@ -43,13 +44,22 @@ export default function ProductCard({ product }: { product: PublicProduct }) {
             </h3>
           </div>
           <span className="rounded-full border border-white/10 px-2 py-1 text-[9px] uppercase tracking-wider text-white/45">
-            {product.condition === "nuevo" ? "Nuevo" : "Usado"}
+            {product.condition === "nuevo"
+              ? "Nuevo"
+              : product.grade
+                ? `Clase ${product.grade}`
+                : "Usado"}
           </span>
         </div>
 
         <p className="mt-2 text-xs text-white/35">
-          {[product.storage, product.color].filter(Boolean).join(" · ") ||
-            "Ver detalles"}
+          {[
+            product.storage,
+            product.battery_health ? `${product.battery_health}%` : null,
+            product.color,
+          ]
+            .filter(Boolean)
+            .join(" · ") || "Ver detalles"}
         </p>
 
         <div className="mt-auto flex items-end justify-between gap-3 pt-5">

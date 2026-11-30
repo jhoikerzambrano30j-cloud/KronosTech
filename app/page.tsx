@@ -42,7 +42,7 @@ export default async function HomePage() {
     supabase
       .from("products")
       .select(
-        "id,brand,model,storage,color,condition,battery_health,price_usd,photos,category:categories(name,slug)"
+        "id,brand,model,storage,color,condition,grade,battery_health,price_usd,photos,category:categories(name,slug)"
       )
       .eq("is_public", true)
       .eq("status", "disponible")
