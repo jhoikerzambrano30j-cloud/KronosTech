@@ -1,11 +1,13 @@
 import Link from "next/link";
 import SaleForm from "@/components/sale-form";
 import { createClient } from "@/lib/supabase/server";
+import { getSiteSettings } from "@/lib/site-settings";
 
 export const dynamic = "force-dynamic";
 
 export default async function NuevaVentaPage() {
   const supabase = await createClient();
+  const settings = await getSiteSettings();
   const { data: products } = await supabase
     .from("products")
     .select("id,brand,model,price_usd,imei,status,category:categories(name)")
@@ -31,6 +33,7 @@ export default async function NuevaVentaPage() {
 
       <div className="mt-8 rounded-2xl border border-white/10 bg-white/[0.02] p-6 md:p-8">
         <SaleForm
+          defaultWarrantyDays={settings.store.defaultWarrantyDays}
           products={(products ?? []) as unknown as {
             id: string;
             brand: string;

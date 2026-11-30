@@ -5,6 +5,7 @@ import PublicFooter from "@/components/public-footer";
 import Reveal from "@/components/reveal";
 import ProductCard, { type PublicProduct } from "@/components/product-card";
 import { createClient } from "@/lib/supabase/server";
+import { getSiteSettings } from "@/lib/site-settings";
 
 export const dynamic = "force-dynamic";
 
@@ -36,23 +37,25 @@ function CheckIcon() {
 export default async function HomePage() {
   const supabase = await createClient();
 
-  const [{ data: products }, { data: categories }] = await Promise.all([
-    supabase
-      .from("products")
-      .select(
-        "id,brand,model,storage,color,condition,battery_health,price_usd,photos,category:categories(name,slug)"
-      )
-      .eq("is_public", true)
-      .eq("status", "disponible")
-      .order("created_at", { ascending: false })
-      .limit(3),
-    supabase
-      .from("categories")
-      .select("id,name,slug")
-      .eq("active", true)
-      .order("sort_order", { ascending: true })
-      .limit(3),
-  ]);
+  const [{ data: products }, { data: categories }, settings] =
+    await Promise.all([
+      supabase
+        .from("products")
+        .select(
+          "id,brand,model,storage,color,condition,battery_health,price_usd,photos,category:categories(name,slug)"
+        )
+        .eq("is_public", true)
+        .eq("status", "disponible")
+        .order("created_at", { ascending: false })
+        .limit(3),
+      supabase
+        .from("categories")
+        .select("id,name,slug")
+        .eq("active", true)
+        .order("sort_order", { ascending: true })
+        .limit(3),
+      getSiteSettings(),
+    ]);
 
   const featured = (products ?? []) as unknown as PublicProduct[];
   const cats = (categories ?? []) as { id: string; name: string; slug: string }[];
@@ -68,22 +71,20 @@ export default async function HomePage() {
           <div className="wrap">
             <div className="trust-grid">
               <div className="animate-in">
-                <span className="kicker">KRONOSTECH · TECNOLOGÍA PREMIUM</span>
+                <span className="kicker">{settings.hero.kicker}</span>
                 <h1>
-                  Tu compra <span>segura</span> en tecnología móvil.
+                  {settings.hero.titleBefore}{" "}
+                  <span>{settings.hero.highlight}</span>{" "}
+                  {settings.hero.titleAfter}
                 </h1>
-                <p className="lead">
-                  Gestión confiable en tecnología de alto nivel.
-                </p>
-                <p className="hero-tags">
-                  iPhone · Cargadores certificados · Accesorios
-                </p>
+                <p className="lead">{settings.hero.lead}</p>
+                <p className="hero-tags">{settings.hero.tags}</p>
                 <div className="btns">
                   <Link className="btn primary" href="/catalogo">
-                    Ver catálogo
+                    {settings.hero.primaryCta}
                   </Link>
                   <a className="btn ghost" href="#contacto">
-                    Hablar con nosotros
+                    {settings.hero.secondaryCta}
                   </a>
                 </div>
               </div>
@@ -184,16 +185,14 @@ export default async function HomePage() {
           </div>
         </section>
 
+        {settings.home.showFeatured ? (
         <section className="section" id="catalogo">
           <div className="wrap">
             <div className="featured-head animate-in">
               <div>
                 <span className="slabel">Catálogo</span>
-                <h2>Disponibles ahora.</h2>
-                <p className="sub">
-                  Equipos y accesorios verificados, listos para entregar con
-                  factura y garantía.
-                </p>
+                <h2>{settings.home.featuredTitle}</h2>
+                <p className="sub">{settings.home.featuredSubtitle}</p>
               </div>
               <Link href="/catalogo" className="featured-link">
                 Ver todo el catálogo →
@@ -227,7 +226,9 @@ export default async function HomePage() {
             )}
           </div>
         </section>
+        ) : null}
 
+        {settings.home.showAudit ? (
         <section className="section audit" id="garantia">
           <div className="wrap">
             <Reveal className="audit-grid">
@@ -263,7 +264,9 @@ export default async function HomePage() {
             </Reveal>
           </div>
         </section>
+        ) : null}
 
+        {settings.home.showProcess ? (
         <section className="section" style={{ paddingTop: 0 }}>
           <div className="wrap">
             <span className="slabel">Cómo comprar</span>
@@ -295,7 +298,9 @@ export default async function HomePage() {
             </Reveal>
           </div>
         </section>
+        ) : null}
 
+        {settings.home.showContact ? (
         <section className="section contact" id="contacto">
           <div className="wrap">
             <Reveal className="contact-grid">
@@ -310,13 +315,16 @@ export default async function HomePage() {
               <div className="btns" style={{ marginTop: 26 }}>
                 <a
                   className="btn primary"
-                  href="https://wa.me/580000000000"
+                  href={settings.contact.whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
                   WhatsApp
                 </a>
-                <a className="btn ghost" href="mailto:hola@kronostech.store">
+                <a
+                  className="btn ghost"
+                  href={`mailto:${settings.contact.email}`}
+                >
                   Correo
                 </a>
               </div>
@@ -324,28 +332,29 @@ export default async function HomePage() {
             <div className="contact-card">
               <div className="contact-row">
                 <span>WHATSAPP</span>
-                <span className="placeholder">[+58 000-0000000]</span>
+                <span>{settings.contact.whatsapp}</span>
               </div>
               <div className="contact-row">
                 <span>CORREO</span>
-                <span>hola@kronostech.store</span>
+                <span>{settings.contact.email}</span>
               </div>
               <div className="contact-row">
                 <span>INSTAGRAM</span>
-                <span className="placeholder">[@kronostech]</span>
+                <span>{settings.contact.instagram}</span>
               </div>
               <div className="contact-row">
                 <span>CIUDAD</span>
-                <span className="placeholder">[Ciudad, Venezuela]</span>
+                <span>{settings.contact.city}</span>
               </div>
               <div className="contact-row">
                 <span>HORARIO</span>
-                <span>Lun–Sáb · 9:00–18:00</span>
+                <span>{settings.contact.hours}</span>
               </div>
             </div>
             </Reveal>
           </div>
         </section>
+        ) : null}
       </main>
 
       <PublicFooter />

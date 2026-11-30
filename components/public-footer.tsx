@@ -1,20 +1,42 @@
+"use client";
+
 import Link from "next/link";
 import BrandLogo from "@/components/brand-logo";
+import { useSite } from "@/components/site-provider";
 
 export default function PublicFooter() {
+  const { settings, categories } = useSite();
+  const contact = settings.contact;
+  const footer = settings.footer;
+  const instagramUrl = `https://instagram.com/${contact.instagram.replace(/^@/, "")}`;
+  const categoryLinks =
+    categories.length > 0
+      ? categories.slice(0, 3).map((category) => ({
+          name: category.name,
+          href: `/catalogo?categoria=${category.slug}`,
+        }))
+      : [
+          { name: "iPhone", href: "/catalogo?categoria=iphone" },
+          {
+            name: "Cargadores",
+            href: "/catalogo?categoria=cargadores",
+          },
+          {
+            name: "Accesorios",
+            href: "/catalogo?categoria=accesorios",
+          },
+        ];
+
   return (
     <footer className="site-footer">
       <div className="wrap">
         <div className="footer-grid">
           <div className="footer-brand">
             <BrandLogo size="sm" href="/" />
-            <p>
-              Tecnología premium con respaldo real. Equipos verificados, factura
-              y garantía en cada compra.
-            </p>
+            <p>{footer.tagline}</p>
             <div className="footer-social">
               <a
-                href="https://wa.me/580000000000"
+                href={contact.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="WhatsApp"
@@ -25,7 +47,7 @@ export default function PublicFooter() {
                 </svg>
               </a>
               <a
-                href="https://instagram.com"
+                href={instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram"
@@ -36,7 +58,7 @@ export default function PublicFooter() {
                   <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
                 </svg>
               </a>
-              <a href="mailto:hola@kronostech.store" aria-label="Correo">
+              <a href={`mailto:${contact.email}`} aria-label="Correo">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7">
                   <rect x="3" y="5" width="18" height="14" rx="2" />
                   <path d="M4 7l8 6 8-6" />
@@ -56,17 +78,19 @@ export default function PublicFooter() {
           <div className="footer-col">
             <h4>Compra</h4>
             <Link href="/carrito">Carrito</Link>
-            <Link href="/catalogo?categoria=iphone">iPhone</Link>
-            <Link href="/catalogo?categoria=cargadores">Cargadores</Link>
-            <Link href="/catalogo?categoria=accesorios">Accesorios</Link>
+            {categoryLinks.map((category) => (
+              <Link key={category.href} href={category.href}>
+                {category.name}
+              </Link>
+            ))}
           </div>
 
           <div className="footer-col">
             <h4>Contacto</h4>
-            <span>[+58 000-0000000]</span>
-            <a href="mailto:hola@kronostech.store">hola@kronostech.store</a>
-            <span>[@kronostech]</span>
-            <span>Lun–Sáb · 9:00–18:00</span>
+            <span>{contact.whatsapp}</span>
+            <a href={`mailto:${contact.email}`}>{contact.email}</a>
+            <span>{contact.instagram}</span>
+            <span>{contact.hours}</span>
           </div>
         </div>
 
@@ -74,7 +98,7 @@ export default function PublicFooter() {
           <span>© 2026 KRONOSTECH · TECNOLOGÍA QUE TRASCIENDE</span>
           <span className="flex flex-wrap gap-4">
             <Link href="/login">Acceso privado</Link>
-            <span>Hecho con precisión.</span>
+            <span>{footer.note}</span>
           </span>
         </div>
       </div>

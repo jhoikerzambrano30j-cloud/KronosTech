@@ -4,6 +4,7 @@ import PublicFooter from "@/components/public-footer";
 import ProductCard, { type PublicProduct } from "@/components/product-card";
 import Reveal from "@/components/reveal";
 import { createClient } from "@/lib/supabase/server";
+import { getSiteSettings } from "@/lib/site-settings";
 
 export const dynamic = "force-dynamic";
 
@@ -20,6 +21,7 @@ export default async function CatalogoPage({
 }) {
   const { categoria, q } = await searchParams;
   const supabase = await createClient();
+  const settings = await getSiteSettings();
 
   const { data: categories } = await supabase
     .from("categories")
@@ -63,11 +65,10 @@ export default async function CatalogoPage({
               Catálogo
             </p>
             <h1 className="mt-4 max-w-3xl font-heading text-4xl font-semibold leading-tight md:text-5xl">
-              Tecnología seleccionada, lista para ti.
+              {settings.catalog.title}
             </h1>
             <p className="mt-4 max-w-xl text-sm leading-relaxed text-white/50 md:text-base">
-              iPhone, cargadores certificados y accesorios. Cada equipo se
-              entrega con IMEI verificado, factura y garantía real.
+              {settings.catalog.subtitle}
             </p>
 
             <form

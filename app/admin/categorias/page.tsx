@@ -1,4 +1,5 @@
 import CategoryForm from "@/components/category-form";
+import CategoryEditor from "@/components/category-editor";
 import { createClient } from "@/lib/supabase/server";
 
 export const dynamic = "force-dynamic";
@@ -11,14 +12,15 @@ export default async function CategoriasPage() {
     .order("sort_order", { ascending: true });
 
   return (
-    <div className="mx-auto max-w-4xl">
+    <div className="mx-auto max-w-5xl">
       <p className="text-[10px] font-semibold uppercase tracking-[0.3em] text-[#5FE8FF]">
         Catálogo
       </p>
       <h1 className="mt-3 font-heading text-3xl font-semibold">Categorías</h1>
-      <p className="mt-2 text-sm text-white/45">
-        Organiza el catálogo público: teléfonos, cargadores, audio, accesorios y
-        más.
+      <p className="mt-2 max-w-2xl text-sm text-white/45">
+        iPhone, cargadores certificados y accesorios. Cambia el nombre, el
+        orden o desactiva las que no quieras mostrar. Las categorías activas
+        aparecen en el catálogo y en la portada.
       </p>
 
       {error ? (
@@ -31,26 +33,15 @@ export default async function CategoriasPage() {
         <CategoryForm />
       </div>
 
-      <div className="mt-6 grid gap-3 sm:grid-cols-2">
-        {(categories ?? []).map((category) => (
-          <div
-            key={category.id}
-            className="rounded-xl border border-white/10 bg-white/[0.02] px-5 py-4"
-          >
-            <div className="flex items-center justify-between gap-3">
-              <p className="font-medium text-white">{category.name}</p>
-              <span className="rounded-full border border-white/10 px-2 py-0.5 text-[9px] uppercase tracking-wider text-white/35">
-                /{category.slug}
-              </span>
-            </div>
-            {category.description ? (
-              <p className="mt-2 text-xs text-white/35">
-                {category.description}
-              </p>
-            ) : null}
-          </div>
-        ))}
-      </div>
+      <CategoryEditor
+        categories={(categories ?? []) as unknown as {
+          id: string;
+          name: string;
+          slug: string;
+          sort_order: number;
+          active: boolean;
+        }[]}
+      />
     </div>
   );
 }

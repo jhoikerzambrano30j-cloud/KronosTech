@@ -20,7 +20,13 @@ const inputClass =
 const labelClass =
   "mb-2 block text-[10px] font-semibold uppercase tracking-[0.22em] text-white/45";
 
-export default function SaleForm({ products }: { products: Product[] }) {
+export default function SaleForm({
+  products,
+  defaultWarrantyDays = 30,
+}: {
+  products: Product[];
+  defaultWarrantyDays?: number;
+}) {
   const router = useRouter();
   const [productId, setProductId] = useState(products[0]?.id ?? "");
   const [price, setPrice] = useState(
@@ -29,7 +35,9 @@ export default function SaleForm({ products }: { products: Product[] }) {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [documentId, setDocumentId] = useState("");
-  const [warrantyDays, setWarrantyDays] = useState("30");
+  const [warrantyDays, setWarrantyDays] = useState(
+    String(defaultWarrantyDays ?? 30)
+  );
   const [paymentMethod, setPaymentMethod] = useState("Pago móvil");
   const [error, setError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);

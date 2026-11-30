@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Inter, Michroma, Montserrat } from "next/font/google";
 import { CartProvider } from "@/components/cart-provider";
+import SiteProvider from "@/components/site-provider";
+import { getPublicCategories, getSiteSettings } from "@/lib/site-settings";
 import "./globals.css";
 
 const michroma = Michroma({
@@ -29,16 +31,23 @@ export const metadata: Metadata = {
   icons: { icon: "/brand/isotipo-1024.png" },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
+  const [settings, categories] = await Promise.all([
+    getSiteSettings(),
+    getPublicCategories(),
+  ]);
+
   return (
     <html
       lang="es"
       className={`${michroma.variable} ${montserrat.variable} ${inter.variable}`}
     >
       <body>
-        <CartProvider>{children}</CartProvider>
+        <SiteProvider settings={settings} categories={categories}>
+          <CartProvider>{children}</CartProvider>
+        </SiteProvider>
       </body>
     </html>
   );
