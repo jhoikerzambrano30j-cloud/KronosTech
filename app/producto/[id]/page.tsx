@@ -62,7 +62,7 @@ export default async function ProductoPage({
     <>
       <PublicHeader />
 
-      <main className="mx-auto w-[min(1180px,92vw)] py-10 md:py-16">
+      <main className="page-enter mx-auto w-[min(1180px,92vw)] py-10 md:py-16">
         <Link
           href="/catalogo"
           className="text-xs text-white/40 transition hover:text-[#5FE8FF]"

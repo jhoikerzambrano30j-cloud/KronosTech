@@ -17,7 +17,7 @@ export type PublicProduct = {
 
 export default function ProductCard({ product }: { product: PublicProduct }) {
   return (
-    <article className="group flex flex-col rounded-2xl border border-white/10 bg-white/[0.02] p-3 transition hover:border-[#5FE8FF]/30">
+    <article className="product-card group flex flex-col rounded-2xl border border-white/10 bg-white/[0.02] p-3 transition hover:border-[#5FE8FF]/30">
       <Link href={`/producto/${product.id}`}>
         <ProductVisual
           brand={product.brand}

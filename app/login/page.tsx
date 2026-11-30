@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
+import BrandLogo from "@/components/brand-logo";
 import { createClient } from "@/lib/supabase/client";
 
 export default function LoginPage() {
@@ -38,19 +39,11 @@ export default function LoginPage() {
       <div className="pointer-events-none absolute -right-40 bottom-0 h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle,rgba(124,77,255,0.16),transparent_68%)] blur-2xl" />
 
       <div className="relative w-full max-w-md">
-        <a href="/" className="mb-8 flex items-center justify-center gap-3">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/brand/isotipo-1024.png"
-            alt="KRONOSTECH"
-            className="h-14 w-14 drop-shadow-[0_0_18px_rgba(95,232,255,0.35)]"
-          />
-          <span className="font-display text-xl tracking-[0.08em] text-white">
-            KRONOSTECH
-          </span>
-        </a>
+        <div className="mb-8 flex justify-center">
+          <BrandLogo size="lg" href="/" />
+        </div>
 
-        <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-8 shadow-[0_0_80px_rgba(95,232,255,0.08)] backdrop-blur">
+        <div className="animate-in rounded-2xl border border-white/10 bg-white/[0.03] p-8 shadow-[0_0_80px_rgba(95,232,255,0.08)] backdrop-blur">
           <p className="text-[10px] font-semibold uppercase tracking-[0.32em] text-[#5FE8FF]">
             Acceso privado
           </p>

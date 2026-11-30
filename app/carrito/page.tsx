@@ -62,7 +62,7 @@ export default function CarritoPage() {
     <>
       <PublicHeader />
 
-      <main className="mx-auto w-[min(1180px,92vw)] py-10 md:py-16">
+      <main className="page-enter mx-auto w-[min(1180px,92vw)] py-10 md:py-16">
         <p className="text-[10px] font-semibold uppercase tracking-[0.32em] text-[#5FE8FF]">
           Carrito
         </p>

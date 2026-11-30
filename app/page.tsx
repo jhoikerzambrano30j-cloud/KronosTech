@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import PublicHeader from "@/components/public-header";
 import PublicFooter from "@/components/public-footer";
+import Reveal from "@/components/reveal";
 import ProductCard, { type PublicProduct } from "@/components/product-card";
 import { createClient } from "@/lib/supabase/server";
 
@@ -60,7 +61,7 @@ export default async function HomePage() {
           <div className="glow b" />
           <div className="wrap">
             <div className="trust-grid">
-              <div>
+              <div className="animate-in">
                 <span className="kicker">KRONOSTECH · TECNOLOGÍA PREMIUM</span>
                 <h1>
                   Tu compra <span>segura</span> en tecnología móvil.
@@ -89,6 +90,7 @@ export default async function HomePage() {
                       alt=""
                       width={120}
                       height={120}
+                      quality={95}
                     />
                   </div>
                 </div>
@@ -100,6 +102,7 @@ export default async function HomePage() {
                       alt=""
                       width={150}
                       height={225}
+                      quality={95}
                     />
                   </div>
                 </div>
@@ -131,7 +134,7 @@ export default async function HomePage() {
               </div>
             </div>
 
-            <div className="trust-badges">
+            <div className="trust-badges animate-in delay-2">
               <div className="trust-badge">
                 <div className="tb-ic">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7">
@@ -175,7 +178,7 @@ export default async function HomePage() {
 
         <section className="section" id="catalogo">
           <div className="wrap">
-            <div className="featured-head">
+            <div className="featured-head animate-in">
               <div>
                 <span className="slabel">Catálogo</span>
                 <h2>Disponibles ahora.</h2>
@@ -191,23 +194,26 @@ export default async function HomePage() {
 
             {featured.length > 0 ? (
               <div className="catalog">
-                {featured.map((product) => (
-                  <ProductCard key={product.id} product={product} />
+                {featured.map((product, index) => (
+                  <Reveal key={product.id} className="h-full" delay={index * 80}>
+                    <ProductCard product={product} />
+                  </Reveal>
                 ))}
               </div>
             ) : (
               <div className="catalog">
                 {cats.map((category, index) => (
-                  <Link
-                    key={category.id}
-                    href={`/catalogo?categoria=${category.slug}`}
-                    className="cat"
-                  >
-                    <div className="num">0{index + 1}</div>
-                    <h3>{category.name}</h3>
-                    <p>Explora lo disponible en esta categoría.</p>
-                    <span className="tag">VER CATEGORÍA</span>
-                  </Link>
+                  <Reveal key={category.id} className="h-full" delay={index * 80}>
+                    <Link
+                      href={`/catalogo?categoria=${category.slug}`}
+                      className="cat"
+                    >
+                      <div className="num">0{index + 1}</div>
+                      <h3>{category.name}</h3>
+                      <p>Explora lo disponible en esta categoría.</p>
+                      <span className="tag">VER CATEGORÍA</span>
+                    </Link>
+                  </Reveal>
                 ))}
               </div>
             )}
@@ -215,7 +221,8 @@ export default async function HomePage() {
         </section>
 
         <section className="section audit" id="garantia">
-          <div className="wrap audit-grid">
+          <div className="wrap">
+            <Reveal className="audit-grid">
             <div>
               <span className="slabel">Compra informada</span>
               <h2>iPhone revisado. Sin piezas desconocidas.</h2>
@@ -245,6 +252,7 @@ export default async function HomePage() {
                 </div>
               ))}
             </div>
+            </Reveal>
           </div>
         </section>
 
@@ -252,7 +260,8 @@ export default async function HomePage() {
           <div className="wrap">
             <span className="slabel">Cómo comprar</span>
             <h2>Tres pasos, cero sorpresas.</h2>
-            <div className="steps">
+            <Reveal>
+              <div className="steps">
               <div className="step">
                 <h3>Eliges</h3>
                 <p>
@@ -275,11 +284,13 @@ export default async function HomePage() {
                 </p>
               </div>
             </div>
+            </Reveal>
           </div>
         </section>
 
         <section className="section contact" id="contacto">
-          <div className="wrap contact-grid">
+          <div className="wrap">
+            <Reveal className="contact-grid">
             <div>
               <span className="slabel">Contacto</span>
               <h2>Hablemos de tu próximo equipo.</h2>
@@ -324,6 +335,7 @@ export default async function HomePage() {
                 <span>Lun–Sáb · 9:00–18:00</span>
               </div>
             </div>
+            </Reveal>
           </div>
         </section>
       </main>

@@ -2,6 +2,7 @@ import Link from "next/link";
 import PublicHeader from "@/components/public-header";
 import PublicFooter from "@/components/public-footer";
 import ProductCard, { type PublicProduct } from "@/components/product-card";
+import Reveal from "@/components/reveal";
 import { createClient } from "@/lib/supabase/server";
 
 export const dynamic = "force-dynamic";
@@ -55,7 +56,7 @@ export default async function CatalogoPage({
     <>
       <PublicHeader />
 
-      <main className="min-h-screen">
+      <main className="page-enter min-h-screen">
         <section className="border-b border-white/10 bg-[radial-gradient(900px_420px_at_20%_0%,rgba(95,232,255,0.12),transparent_65%)]">
           <div className="mx-auto w-[min(1180px,92vw)] py-14 md:py-20">
             <p className="text-[10px] font-semibold uppercase tracking-[0.32em] text-[#5FE8FF]">
@@ -153,8 +154,10 @@ export default async function CatalogoPage({
             </div>
           ) : (
             <div className="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {items.map((product) => (
-                <ProductCard key={product.id} product={product} />
+              {items.map((product, index) => (
+                <Reveal key={product.id} className="h-full" delay={index * 55}>
+                  <ProductCard product={product} />
+                </Reveal>
               ))}
             </div>
           )}

@@ -1,38 +1,67 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
+import BrandLogo from "@/components/brand-logo";
 import { useCart } from "@/components/cart-provider";
 
+const links = [
+  { href: "/", label: "Inicio" },
+  { href: "/catalogo", label: "Catálogo" },
+  { href: "/#garantia", label: "Garantía" },
+  { href: "/#contacto", label: "Contacto" },
+];
+
+function isActive(pathname: string, href: string) {
+  if (href === "/") return pathname === "/";
+  if (href.startsWith("/#")) return false;
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
+
 export default function PublicHeader() {
+  const pathname = usePathname();
   const { count, mounted } = useCart();
+  const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    document.body.style.overflow = menuOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [menuOpen]);
 
   return (
-    <header className="site-header">
+    <header className={`site-header ${scrolled ? "is-scrolled" : ""}`}>
       <div className="wrap nav">
-        <Link href="/" className="brand">
-          <Image
-            src="/brand/isotipo-1024.png"
-            alt="KRONOSTECH"
-            width={40}
-            height={40}
-            className="h-10 w-10 object-contain"
-          />
-          <span>KRONOSTECH</span>
-        </Link>
+        <BrandLogo size="md" priority />
 
         <nav className="links">
-          <Link href="/catalogo">Catálogo</Link>
-          <Link href="/#garantia">Garantía</Link>
-          <Link href="/#contacto">Contacto</Link>
+          {links.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className={`nav-link ${isActive(pathname, link.href) ? "is-active" : ""}`}
+            >
+              {link.label}
+            </Link>
+          ))}
         </nav>
 
-        <div className="flex items-center gap-3">
-          <Link
-            href="/carrito"
-            className="relative flex items-center gap-2 rounded-full border border-white/10 px-3 py-2 text-[11px] uppercase tracking-[0.14em] text-white/70 transition hover:border-[#5FE8FF]/40 hover:text-[#5FE8FF]"
-            aria-label="Carrito"
-          >
+        <div className="header-actions">
+          <Link href="/carrito" className="cart-link" aria-label="Carrito">
             <svg
               width="16"
               height="16"
@@ -45,18 +74,67 @@ export default function PublicHeader() {
               <circle cx="10" cy="20" r="1" />
               <circle cx="18" cy="20" r="1" />
             </svg>
-            <span className="hidden sm:inline">Carrito</span>
+            <span className="cart-label">Carrito</span>
             {mounted && count > 0 ? (
-              <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-[#5FE8FF] px-1 text-[10px] font-bold text-black">
+              <span key={count} className="cart-badge">
                 {count}
               </span>
             ) : null}
           </Link>
 
-          <Link href="/catalogo" className="navcta hidden sm:inline-block">
+          <Link href="/catalogo" className="navcta">
             Comprar
           </Link>
+
+          <button
+            type="button"
+            className={`menu-toggle ${menuOpen ? "is-open" : ""}`}
+            aria-label={menuOpen ? "Cerrar menú" : "Abrir menú"}
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            <span />
+            <span />
+            <span />
+          </button>
         </div>
+      </div>
+
+      <div className={`mobile-menu ${menuOpen ? "is-open" : ""}`}>
+        <nav className="mobile-menu-links">
+          {links.map((link, index) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              style={{ animationDelay: `${index * 55}ms` }}
+              className={`mobile-link ${isActive(pathname, link.href) ? "is-active" : ""}`}
+              onClick={() => setMenuOpen(false)}
+            >
+              {link.label}
+              <span>→</span>
+            </Link>
+          ))}
+          <Link className="mobile-link" href="/carrito" onClick={() => setMenuOpen(false)}>
+            Carrito
+            <span>{mounted && count > 0 ? `(${count})` : "→"}</span>
+          </Link>
+          <Link
+            className="mobile-link muted-link"
+            href="/login"
+            onClick={() => setMenuOpen(false)}
+          >
+            Acceso privado
+            <span>→</span>
+          </Link>
+        </nav>
+
+        <Link
+          href="/catalogo"
+          className="btn primary mobile-cta"
+          onClick={() => setMenuOpen(false)}
+        >
+          Ver catálogo
+        </Link>
       </div>
     </header>
   );
