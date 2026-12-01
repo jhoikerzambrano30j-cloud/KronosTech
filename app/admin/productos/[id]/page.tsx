@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import ProductForm from "@/components/product-form";
+import ProductPublish from "@/components/product-publish";
 import { createClient } from "@/lib/supabase/server";
 
 export const dynamic = "force-dynamic";
@@ -54,6 +55,10 @@ export default async function EditarProductoPage({
         Actualiza precio, estado, IMEI, clase física y verificaciones del
         equipo.
       </p>
+
+      <div className="mt-6">
+        <ProductPublish product={product} />
+      </div>
 
       <div className="mt-8 rounded-2xl border border-white/10 bg-white/[0.02] p-6 md:p-8">
         <ProductForm

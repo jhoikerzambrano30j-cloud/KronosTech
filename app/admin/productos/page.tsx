@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
+import { buildProductMessage, whatsappShareUrl } from "@/lib/share-message";
 
 export const dynamic = "force-dynamic";
 
@@ -27,6 +28,10 @@ const statusStyles: Record<string, string> = {
   vendido: "border-white/15 bg-white/5 text-white/40",
   garantia: "border-violet-400/25 bg-violet-400/10 text-violet-300",
 };
+
+function publishHref(product: Product) {
+  return whatsappShareUrl(buildProductMessage(product));
+}
 
 export default async function ProductosPage() {
   const supabase = await createClient();
@@ -138,6 +143,14 @@ export default async function ProductosPage() {
                       Editar
                     </Link>
                   </div>
+                  <a
+                    href={publishHref(product)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-2 inline-flex items-center gap-1.5 text-[10px] uppercase tracking-wider text-emerald-300 transition hover:text-emerald-200"
+                  >
+                    Publicar en WhatsApp
+                  </a>
                 </div>
               ))}
             </div>
@@ -151,7 +164,7 @@ export default async function ProductosPage() {
                     <th className="px-5 py-4 font-medium">Condición</th>
                     <th className="px-5 py-4 font-medium">Precio</th>
                     <th className="px-5 py-4 font-medium">Estado</th>
-                    <th className="px-5 py-4 font-medium">Editar</th>
+                    <th className="px-5 py-4 font-medium">Acciones</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-white/[0.06]">
@@ -195,12 +208,22 @@ export default async function ProductosPage() {
                         </span>
                       </td>
                       <td className="px-5 py-4">
-                        <Link
-                          href={`/admin/productos/${product.id}`}
-                          className="rounded-lg border border-[#5FE8FF]/30 px-3 py-1.5 text-[10px] uppercase tracking-wider text-[#5FE8FF] transition hover:bg-[#5FE8FF]/10"
-                        >
-                          Editar
-                        </Link>
+                        <div className="flex items-center gap-2">
+                          <a
+                            href={publishHref(product)}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="rounded-lg border border-emerald-400/30 px-3 py-1.5 text-[10px] uppercase tracking-wider text-emerald-300 transition hover:bg-emerald-400/10"
+                          >
+                            Publicar
+                          </a>
+                          <Link
+                            href={`/admin/productos/${product.id}`}
+                            className="rounded-lg border border-[#5FE8FF]/30 px-3 py-1.5 text-[10px] uppercase tracking-wider text-[#5FE8FF] transition hover:bg-[#5FE8FF]/10"
+                          >
+                            Editar
+                          </Link>
+                        </div>
                       </td>
                     </tr>
                   ))}
