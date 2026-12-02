@@ -27,7 +27,7 @@ const inter = Inter({
 export const metadata: Metadata = {
   title: "KRONOSTECH — Tecnología que trasciende",
   description:
-    "Teléfonos, cargadores y accesorios con IMEI verificado, garantía real y atención personal.",
+    "Teléfonos, cargadores y accesorios certificados con calidad premium, garantía real y atención personal.",
   icons: { icon: "/brand/isotipo-1024.png" },
 };
 

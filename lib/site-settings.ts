@@ -78,7 +78,7 @@ export const defaultSettings: SiteSettings = {
   catalog: {
     title: "Tecnología seleccionada, lista para ti.",
     subtitle:
-      "iPhone, cargadores certificados y accesorios. Cada equipo se entrega con IMEI verificado, factura y garantía real.",
+      "iPhone, cargadores certificados y accesorios. Calidad premium 100% certificada, factura y garantía real.",
   },
   footer: {
     tagline:

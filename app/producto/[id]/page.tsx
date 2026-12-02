@@ -119,9 +119,9 @@ export default async function ProductoPage({
                 </span>
                 <div>
                   <p className="text-[10px] uppercase tracking-[0.18em] text-[#9FE7F0]">
-                    IMEI
+                    Certificación
                   </p>
-                  <p className="mt-1 text-xs text-white/60">Verificado</p>
+                  <p className="mt-1 text-xs text-white/60">100% premium</p>
                 </div>
               </div>
               <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.02] px-3 py-3.5">
@@ -161,7 +161,7 @@ export default async function ProductoPage({
             </h1>
             <p className="mt-3 text-sm leading-relaxed text-white/50">
               {product.notes ||
-                "Equipo revisado y probado. Se entrega con factura, IMEI verificado y garantía real."}
+                "Producto certificado KRONOSTECH. Calidad premium, revisado y probado. Se entrega con factura y garantía real."}
             </p>
 
             <p className="mt-7 font-heading text-4xl font-semibold text-[#5FE8FF]">
@@ -213,8 +213,9 @@ export default async function ProductoPage({
             </div>
 
             <p className="mt-5 text-[11px] leading-relaxed text-white/30">
-              El IMEI completo se entrega en la factura al confirmar la compra.
-              La disponibilidad se reserva al enviar el pedido.
+              Producto certificado 100% por KRONOSTECH. Calidad premium y
+              garantía real en cada compra. La disponibilidad se reserva al
+              enviar el pedido.
             </p>
           </div>
         </div>

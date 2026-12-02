@@ -11,20 +11,20 @@ import { getPublicCategories, getSiteSettings } from "@/lib/site-settings";
 export const dynamic = "force-dynamic";
 
 const checks = [
-  "IMEI limpio y verificable",
+  "Certificación de calidad 100%",
   "Batería real, sin engaños",
-  "Pantalla y táctil originales",
+  "Pantalla y táctil de calidad",
   "Cámaras, Face ID y audio",
   "Carga, puerto y batería",
   "Software y activación",
-  "Sin piezas desconocidas",
+  "Revisión premium completa",
   "Factura y garantía por escrito",
 ];
 
 const categoryCopy: Record<string, string> = {
-  iphone: "Equipos verificados, con IMEI y garantía.",
+  iphone: "Equipos certificados, calidad premium y garantía.",
   cargadores: "Carga rápida y certificada.",
-  accesorios: "Protección y complementos.",
+  accesorios: "Protección y complementos premium.",
 };
 
 function CheckIcon() {
@@ -126,8 +126,8 @@ export default async function HomePage() {
                     </svg>
                   </div>
                   <div className="fc-tx">
-                    <b>IMEI verificado</b>
-                    <span>100% legal y libre de reportes</span>
+                    <b>Producto certificado</b>
+                    <span>Calidad premium 100% garantizada</span>
                   </div>
                 </div>
 
@@ -155,8 +155,8 @@ export default async function HomePage() {
                   </svg>
                 </div>
                 <div>
-                  <b>IMEI verificado</b>
-                  <span>100% legal y libre de reportes.</span>
+                  <b>Certificado 100%</b>
+                  <span>Calidad premium en cada producto.</span>
                 </div>
               </div>
               <div className="trust-badge">
@@ -294,15 +294,15 @@ export default async function HomePage() {
               <div className="step">
                 <h3>Verificamos</h3>
                 <p>
-                  Probamos IMEI, batería, pantalla, cámaras, Face ID y carga
-                  antes de entregar.
+                  Revisamos cada detalle: batería, pantalla, cámaras, Face ID y
+                  carga antes de entregar.
                 </p>
               </div>
               <div className="step">
                 <h3>Recibes</h3>
                 <p>
-                  Te entregamos el equipo con factura, IMEI registrado y
-                  garantía por escrito.
+                  Te entregamos el equipo con factura, garantía por escrito y
+                  la calidad certificada KRONOSTECH.
                 </p>
               </div>
             </div>

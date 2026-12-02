@@ -21,6 +21,7 @@ type PosterProduct = {
 
 const WIDTH = 1080;
 const HEIGHT = 1350;
+const EXPORT_SCALE = 2;
 
 function formatStorage(storage: string | null) {
   if (!storage) return null;
@@ -155,6 +156,7 @@ async function renderPoster(
       : Promise.resolve(null),
   ]);
 
+  ctx.setTransform(EXPORT_SCALE, 0, 0, EXPORT_SCALE, 0, 0);
   ctx.clearRect(0, 0, WIDTH, HEIGHT);
 
   // Fondo
@@ -325,13 +327,10 @@ async function renderPoster(
     cursorY += 36;
   }
 
-  const isIphone = /iphone/i.test(product.model);
   ctx.fillStyle = "rgba(199,182,255,0.7)";
   ctx.font = `600 14px ${family}`;
   ctx.fillText(
-    isIphone
-      ? "IMEI VERIFICADO · FACTURA · GARANTÍA REAL"
-      : "PRODUCTO VERIFICADO · FACTURA · GARANTÍA REAL",
+    "CALIDAD PREMIUM · PRODUCTO CERTIFICADO 100% · GARANTÍA REAL",
     72,
     cursorY + 10
   );
@@ -440,11 +439,14 @@ export default function ProductPoster({ product }: { product: PosterProduct }) {
     };
   }, [product]);
 
-  async function downloadBlob(blob: Blob, extension: "png" | "webp") {
+  async function downloadBlob(
+    blob: Blob,
+    extension: "png" | "webp" | "pdf"
+  ) {
     const url = URL.createObjectURL(blob);
     const anchor = document.createElement("a");
     anchor.href = url;
-    anchor.download = `${fileBase(product)}.${extension}`;
+    anchor.download = `${fileBase(product)}-HD.${extension}`;
     document.body.appendChild(anchor);
     anchor.click();
     anchor.remove();
@@ -467,7 +469,7 @@ export default function ProductPoster({ product }: { product: PosterProduct }) {
   async function shareImage() {
     const blob = blobRef.current;
     if (!blob) return;
-    const file = new File([blob], `${fileBase(product)}.png`, {
+    const file = new File([blob], `${fileBase(product)}-HD.png`, {
       type: "image/png",
     });
     const data = {
@@ -485,6 +487,45 @@ export default function ProductPoster({ product }: { product: PosterProduct }) {
       }
     }
     await downloadPng();
+  }
+
+  async function createPdfBlob() {
+    const blob = blobRef.current;
+    if (!blob) return null;
+    const { PDFDocument } = await import("pdf-lib");
+    const pdf = await PDFDocument.create();
+    const image = await pdf.embedPng(await blob.arrayBuffer());
+    const page = pdf.addPage([WIDTH, HEIGHT]);
+    page.drawImage(image, { x: 0, y: 0, width: WIDTH, height: HEIGHT });
+    const bytes = await pdf.save();
+    return new Blob([bytes as BlobPart], { type: "application/pdf" });
+  }
+
+  async function downloadPdf() {
+    const pdfBlob = await createPdfBlob();
+    if (pdfBlob) void downloadBlob(pdfBlob, "pdf");
+  }
+
+  async function shareDocument() {
+    const pdfBlob = await createPdfBlob();
+    if (!pdfBlob) return;
+    const file = new File([pdfBlob], `${fileBase(product)}-HD.pdf`, {
+      type: "application/pdf",
+    });
+    const data = {
+      files: [file],
+      title: `KRONOSTECH · ${product.brand} ${product.model}`,
+      text: `${product.brand} ${product.model} disponible en KRONOSTECH.`,
+    };
+    if (navigator.canShare?.({ files: [file] })) {
+      try {
+        await navigator.share(data);
+        return;
+      } catch {
+        return;
+      }
+    }
+    void downloadBlob(pdfBlob, "pdf");
   }
 
   async function copyImage() {
@@ -508,11 +549,11 @@ export default function ProductPoster({ product }: { product: PosterProduct }) {
           <p className="poster-kicker">Publicidad</p>
           <h2 className="poster-title">Imagen para redes y WhatsApp</h2>
         </div>
-        <span className="poster-format">1080 × 1350</span>
+        <span className="poster-format">2160 × 2700 · HD</span>
       </div>
 
       <p className="poster-help">
-        Tu logo, foto, modelo, precio y stock en una imagen lista para
+        Tu logo, foto, modelo, precio y stock en una imagen HD lista para
         Instagram, Facebook, estados de WhatsApp o Marketplace. Usa la portada
         guardada: si cambias fotos, precio o stock, guarda primero.
       </p>
@@ -521,8 +562,8 @@ export default function ProductPoster({ product }: { product: PosterProduct }) {
         <div className="poster-preview">
           <canvas
             ref={canvasRef}
-            width={WIDTH}
-            height={HEIGHT}
+            width={WIDTH * EXPORT_SCALE}
+            height={HEIGHT * EXPORT_SCALE}
             aria-label="Vista previa de la publicación"
           />
           {status === "loading" ? (
@@ -545,7 +586,7 @@ export default function ProductPoster({ product }: { product: PosterProduct }) {
             disabled={status !== "ready"}
             className="poster-download"
           >
-            Descargar PNG
+            Descargar PNG HD
           </button>
           <button
             type="button"
@@ -553,7 +594,23 @@ export default function ProductPoster({ product }: { product: PosterProduct }) {
             disabled={status !== "ready"}
             className="poster-secondary"
           >
-            Descargar WebP
+            Descargar WebP HD
+          </button>
+          <button
+            type="button"
+            onClick={downloadPdf}
+            disabled={status !== "ready"}
+            className="poster-secondary"
+          >
+            Descargar PDF HD
+          </button>
+          <button
+            type="button"
+            onClick={shareDocument}
+            disabled={status !== "ready"}
+            className="poster-secondary"
+          >
+            Compartir HD (PDF)
           </button>
           <button
             type="button"
@@ -573,8 +630,9 @@ export default function ProductPoster({ product }: { product: PosterProduct }) {
           </button>
 
           <p className="poster-hint">
-            En el teléfono, “Compartir imagen” abre WhatsApp, Instagram y las
-            demás apps.
+            WhatsApp comprime las fotos compartidas como imagen. Para conservar
+            la máxima calidad, usa “Compartir HD (PDF)” o envía el PNG HD como
+            documento.
           </p>
           {error ? <p className="poster-error">{error}</p> : null}
         </div>

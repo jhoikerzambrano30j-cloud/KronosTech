@@ -45,7 +45,6 @@ export function productDisplayName(product: ShareProduct) {
 export function buildProductMessage(product: ShareProduct) {
   const title = productDisplayName(product);
   const storage = formatStorage(product.storage);
-  const isIphone = /iphone/i.test(product.model);
   const lines: string[] = [];
 
   lines.push(`📱 ${title}${storage ? ` | ${storage}` : ""}`);
@@ -58,23 +57,9 @@ export function buildProductMessage(product: ShareProduct) {
     lines.push(`✨ Clase ${product.grade} · Usado certificado`);
   }
 
-  if (isIphone) {
-    const checks: string[] = [];
-    if (product.face_id) checks.push("Face ID");
-    if (product.true_tone) checks.push("True Tone");
-
-    if (checks.length === 2) {
-      lines.push("✅ Todo al 100%: Face ID, True Tone y funciones operativas");
-    } else if (checks.length === 1) {
-      lines.push(`✅ ${checks[0]} verificado y funciones operativas`);
-    } else {
-      lines.push("✅ Funciones operativas verificadas");
-    }
-  } else {
-    lines.push("✅ Equipo probado y funcionando");
-  }
-
-  lines.push("🔒 Sin piezas cambiadas");
+  lines.push("✅ Producto certificado 100% por KRONOSTECH");
+  lines.push("💎 Calidad premium: revisado y probado");
+  lines.push("🛡️ Garantía real y respaldo directo");
   lines.push("🎁 Incluye: vidrio templado, forro y cargador en su caja");
   lines.push("¡Escríbeme al DM si te interesa! 📩");
 
