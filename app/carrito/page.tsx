@@ -8,7 +8,7 @@ import { useCart } from "@/components/cart-provider";
 import { createClient } from "@/lib/supabase/client";
 
 export default function CarritoPage() {
-  const { items, total, remove, clear, mounted } = useCart();
+  const { items, total, setQty, remove, clear, mounted } = useCart();
   const supabase = useMemo(() => createClient(), []);
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
@@ -36,7 +36,10 @@ export default function CarritoPage() {
       p_phone: phone,
       p_email: email || null,
       p_notes: notes || null,
-      p_items: items.map((item) => ({ product_id: item.id })),
+      p_items: items.map((item) => ({
+      product_id: item.id,
+      qty: item.qty,
+    })),
     });
 
     if (error) {
@@ -125,20 +128,17 @@ export default function CarritoPage() {
               {items.map((item) => (
                 <div
                   key={item.id}
-                  className="flex items-center justify-between gap-4 rounded-2xl border border-white/10 bg-white/[0.02] px-5 py-4"
+                  className="rounded-2xl border border-white/10 bg-white/[0.02] px-5 py-4"
                 >
-                  <div>
-                    <p className="text-[10px] uppercase tracking-[0.18em] text-white/35">
-                      {item.category ?? "Tecnología"}
-                    </p>
-                    <p className="mt-1 font-medium text-white">
-                      {item.brand} {item.model}
-                    </p>
-                  </div>
-                  <div className="flex items-center gap-5">
-                    <p className="font-heading text-lg text-[#5FE8FF]">
-                      ${Number(item.price).toFixed(2)}
-                    </p>
+                  <div className="flex items-start justify-between gap-4">
+                    <div>
+                      <p className="text-[10px] uppercase tracking-[0.18em] text-white/35">
+                        {item.category ?? "Tecnología"}
+                      </p>
+                      <p className="mt-1 font-medium text-white">
+                        {item.brand} {item.model}
+                      </p>
+                    </div>
                     <button
                       type="button"
                       onClick={() => remove(item.id)}
@@ -146,6 +146,46 @@ export default function CarritoPage() {
                     >
                       Quitar
                     </button>
+                  </div>
+
+                  <div className="mt-4 flex flex-wrap items-center justify-between gap-4">
+                    <div className="flex items-center gap-3">
+                      <div className="inline-flex items-center overflow-hidden rounded-lg border border-white/10">
+                        <button
+                          type="button"
+                          onClick={() => setQty(item.id, item.qty - 1)}
+                          disabled={item.qty <= 1}
+                          className="h-9 w-9 text-base text-white/60 transition hover:bg-white/[0.06] disabled:cursor-not-allowed disabled:opacity-30"
+                          aria-label="Quitar una unidad"
+                        >
+                          −
+                        </button>
+                        <span className="min-w-9 text-center text-sm text-white">
+                          {item.qty}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => setQty(item.id, item.qty + 1)}
+                          disabled={item.qty >= item.stock}
+                          className="h-9 w-9 text-base text-white/60 transition hover:bg-white/[0.06] disabled:cursor-not-allowed disabled:opacity-30"
+                          aria-label="Agregar una unidad"
+                        >
+                          +
+                        </button>
+                      </div>
+                      <span className="text-[9px] uppercase tracking-wider text-white/30">
+                        Máx. {item.stock}
+                      </span>
+                    </div>
+
+                    <div className="text-right">
+                      <p className="text-[10px] uppercase tracking-wider text-white/30">
+                        ${Number(item.price).toFixed(2)} c/u
+                      </p>
+                      <p className="font-heading text-lg text-[#5FE8FF]">
+                        ${(Number(item.price) * item.qty).toFixed(2)}
+                      </p>
+                    </div>
                   </div>
                 </div>
               ))}

@@ -10,7 +10,7 @@ export default async function NuevaVentaPage() {
   const settings = await getSiteSettings();
   const { data: products } = await supabase
     .from("products")
-    .select("id,brand,model,price_usd,imei,status,category:categories(name)")
+    .select("id,brand,model,price_usd,imei,status,stock,category:categories(name)")
     .in("status", ["disponible", "reservado"])
     .order("brand", { ascending: true });
 
@@ -27,8 +27,8 @@ export default async function NuevaVentaPage() {
       </p>
       <h1 className="mt-3 font-heading text-3xl font-semibold">Nueva venta</h1>
       <p className="mt-2 text-sm text-white/45">
-        Al generar la factura, el producto se marca como vendido y se crea la
-        garantía automáticamente.
+        Al generar la factura se descuenta el inventario y se crea la garantía
+        automáticamente.
       </p>
 
       <div className="mt-8 rounded-2xl border border-white/10 bg-white/[0.02] p-6 md:p-8">
@@ -41,6 +41,7 @@ export default async function NuevaVentaPage() {
             price_usd: number;
             imei: string | null;
             status: string;
+            stock: number;
             category: { name: string } | null;
           }[]}
         />

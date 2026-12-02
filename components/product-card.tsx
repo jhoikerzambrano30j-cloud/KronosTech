@@ -13,6 +13,7 @@ export type PublicProduct = {
   grade: string | null;
   battery_health: number | null;
   price_usd: number;
+  stock: number;
   photos: string[] | null;
   category: { name: string; slug: string } | null;
 };
@@ -63,15 +64,25 @@ export default function ProductCard({ product }: { product: PublicProduct }) {
         </p>
 
         <div className="mt-auto flex items-end justify-between gap-3 pt-5">
-          <p className="font-heading text-xl font-semibold text-[#5FE8FF]">
-            ${Number(product.price_usd).toFixed(2)}
-          </p>
+          <div>
+            <p className="font-heading text-xl font-semibold text-[#5FE8FF]">
+              ${Number(product.price_usd).toFixed(2)}
+            </p>
+            <p className="mt-1 text-[9px] uppercase tracking-wider text-white/30">
+              {product.stock > 1
+                ? `${product.stock} disponibles`
+                : "Última unidad"}
+            </p>
+          </div>
           <AddToCart
             item={{
               id: product.id,
               brand: product.brand,
               model: product.model,
               price: Number(product.price_usd),
+              stock:
+                product.category?.slug === "iphone" ? 1 : product.stock,
+              qty: 1,
               category: product.category?.name,
             }}
             className="!px-3 !py-2.5"

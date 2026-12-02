@@ -91,6 +91,7 @@ export default async function CatalogoPage({
     .select("model,storage")
     .eq("is_public", true)
     .eq("status", "disponible")
+    .gt("stock", 0)
     .ilike("brand", "apple")
     .ilike("model", "iphone%")
     .limit(300);
@@ -127,10 +128,11 @@ export default async function CatalogoPage({
   let query = supabase
     .from("products")
     .select(
-      "id,brand,model,storage,color,condition,grade,battery_health,price_usd,photos,category:categories(name,slug)"
+      "id,brand,model,storage,color,condition,grade,battery_health,price_usd,stock,photos,category:categories(name,slug)"
     )
     .eq("is_public", true)
     .eq("status", "disponible")
+    .gt("stock", 0)
     .order("created_at", { ascending: false })
     .limit(60);
 

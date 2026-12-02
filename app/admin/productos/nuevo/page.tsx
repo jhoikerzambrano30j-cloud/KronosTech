@@ -7,7 +7,7 @@ export default async function NuevoProductoPage() {
   const [{ data: categories }, { data: brands }] = await Promise.all([
     supabase
       .from("categories")
-      .select("id,name")
+      .select("id,name,slug")
       .eq("active", true)
       .order("sort_order", { ascending: true }),
     supabase

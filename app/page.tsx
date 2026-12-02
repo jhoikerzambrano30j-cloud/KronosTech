@@ -42,10 +42,11 @@ export default async function HomePage() {
     supabase
       .from("products")
       .select(
-        "id,brand,model,storage,color,condition,grade,battery_health,price_usd,photos,category:categories(name,slug)"
+        "id,brand,model,storage,color,condition,grade,battery_health,price_usd,stock,photos,category:categories(name,slug)"
       )
       .eq("is_public", true)
       .eq("status", "disponible")
+      .gt("stock", 0)
       .order("created_at", { ascending: false })
       .limit(3),
     getSiteSettings(),

@@ -11,6 +11,7 @@ type Product = {
   price_usd: number;
   imei: string | null;
   status: string;
+  stock: number;
   category: { name: string } | null;
 };
 
@@ -32,6 +33,7 @@ export default function SaleForm({
   const [price, setPrice] = useState(
     products[0] ? String(products[0].price_usd) : ""
   );
+  const [qty, setQty] = useState("1");
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [documentId, setDocumentId] = useState("");
@@ -50,11 +52,17 @@ export default function SaleForm({
     () => products.find((product) => product.id === productId) ?? null,
     [products, productId]
   );
+  const uniqueDevice =
+    Boolean(selected?.imei) ||
+    /iphone|telefono|teléfono/i.test(selected?.category?.name ?? "");
 
   function handleProductChange(value: string) {
     setProductId(value);
     const product = products.find((item) => item.id === value);
-    if (product) setPrice(String(product.price_usd));
+    if (product) {
+      setPrice(String(product.price_usd));
+      setQty("1");
+    }
   }
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
@@ -63,6 +71,22 @@ export default function SaleForm({
 
     if (!selected) {
       setError("Selecciona un producto.");
+      return;
+    }
+
+    const quantity = Number(qty);
+    if (!Number.isInteger(quantity) || quantity < 1) {
+      setError("La cantidad debe ser un número entero mayor a 0.");
+      return;
+    }
+
+    if (quantity > selected.stock) {
+      setError(`Solo hay ${selected.stock} unidades disponibles.`);
+      return;
+    }
+
+    if (uniqueDevice && quantity !== 1) {
+      setError("Los equipos con IMEI se venden de una unidad a la vez.");
       return;
     }
 
@@ -77,6 +101,7 @@ export default function SaleForm({
         customerPhone: phone,
         customerDocument: documentId,
         price: Number(price),
+        qty: Number(qty),
         warrantyDays: Number(warrantyDays),
         paymentMethod,
       }),
@@ -123,7 +148,7 @@ export default function SaleForm({
           {result.invoiceNumber}
         </h2>
         <p className="mt-3 text-sm leading-relaxed text-white/55">
-          El producto quedó marcado como vendido y la garantía fue creada. Ya
+          El inventario se descontó automáticamente y la garantía fue creada. Ya
           puedes descargar la factura en PDF.
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
@@ -167,7 +192,7 @@ export default function SaleForm({
           {products.map((product) => (
             <option key={product.id} value={product.id}>
               {product.brand} {product.model} — $
-              {Number(product.price_usd).toFixed(2)}
+              {Number(product.price_usd).toFixed(2)} · {product.stock} en stock
               {product.status === "reservado" ? " (reservado)" : ""}
             </option>
           ))}
@@ -219,8 +244,32 @@ export default function SaleForm({
           />
         </div>
         <div>
+          <label htmlFor="qty" className={labelClass}>
+            Cantidad *
+          </label>
+          <input
+            id="qty"
+            type="number"
+            min={1}
+            max={uniqueDevice ? 1 : selected?.stock ?? 1}
+            step="1"
+            required
+            value={uniqueDevice ? "1" : qty}
+            onChange={(event) => setQty(event.target.value)}
+            className={`${inputClass} disabled:cursor-not-allowed disabled:opacity-50`}
+            disabled={uniqueDevice}
+          />
+          {selected ? (
+            <p className="mt-2 text-[10px] text-white/30">
+              {uniqueDevice
+                ? "Equipo único por IMEI"
+                : `${selected.stock} disponibles`}
+            </p>
+          ) : null}
+        </div>
+        <div>
           <label htmlFor="price" className={labelClass}>
-            Precio final (USD) *
+            Precio unitario (USD) *
           </label>
           <input
             id="price"
@@ -266,6 +315,15 @@ export default function SaleForm({
         </div>
       </div>
 
+      <div className="flex items-center justify-between rounded-xl border border-[#5FE8FF]/20 bg-[#5FE8FF]/[0.04] px-4 py-3">
+        <span className="text-[10px] uppercase tracking-[0.18em] text-white/45">
+          Total a facturar
+        </span>
+        <span className="font-heading text-xl text-[#5FE8FF]">
+          ${((Number(price) || 0) * (Number(qty) || 0)).toFixed(2)}
+        </span>
+      </div>
+
       {error ? (
         <p className="rounded-xl border border-red-500/20 bg-red-500/10 px-4 py-3 text-sm text-red-300">
           {error}
@@ -278,7 +336,7 @@ export default function SaleForm({
           disabled={saving}
           className="rounded-xl bg-[#5FE8FF] px-6 py-3 text-sm font-semibold text-black transition hover:bg-[#8df0ff] disabled:opacity-60"
         >
-          {saving ? "Generando factura…" : "Generar factura y marcar vendido"}
+          {saving ? "Generando factura…" : "Generar factura y descontar stock"}
         </button>
         <Link
           href="/admin/ventas"

@@ -6,6 +6,7 @@ export const dynamic = "force-dynamic";
 type SaleItem = {
   id: string;
   description: string;
+  qty: number;
   unit_price_usd: number;
   warranty:
     | { end_date: string; status: string }
@@ -37,7 +38,7 @@ export default async function VentasPage() {
       id,invoice_number,total_usd,sold_at,payment_method,
       customer:customers(name,phone),
       sale_items(
-        id,description,unit_price_usd,
+        id,description,qty,unit_price_usd,
         warranty:warranties(end_date,status)
       )
     `
@@ -108,6 +109,7 @@ export default async function VentasPage() {
                     </p>
                     <p className="text-xs text-white/40">
                       {item?.description ?? "—"}
+                      {item && item.qty > 1 ? ` × ${item.qty}` : ""}
                     </p>
                   </div>
                   <div className="text-right">

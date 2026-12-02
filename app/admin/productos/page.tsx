@@ -17,9 +17,10 @@ type Product = {
   battery_health: number | null;
   imei: string | null;
   price_usd: number;
+  stock: number;
   status: string;
   created_at: string;
-  category: { name: string } | null;
+  category: { name: string; slug: string } | null;
 };
 
 const statusStyles: Record<string, string> = {
@@ -33,15 +34,58 @@ function publishHref(product: Product) {
   return whatsappShareUrl(buildProductMessage(product));
 }
 
+function stockStyles(stock: number) {
+  if (stock <= 0) return "border-red-400/25 bg-red-400/10 text-red-300";
+  if (stock <= 3) return "border-amber-400/25 bg-amber-400/10 text-amber-300";
+  return "border-emerald-400/25 bg-emerald-400/10 text-emerald-300";
+}
+
+function isUniqueProduct(product: Product) {
+  return (
+    Boolean(product.imei) ||
+    /iphone|telefono|teléfono/i.test(
+      `${product.category?.slug ?? ""} ${product.category?.name ?? ""}`
+    )
+  );
+}
+
+function productStockLabel(product: Product) {
+  if (product.stock <= 0) return "Agotado";
+  if (isUniqueProduct(product)) return "Equipo único";
+  if (product.stock <= 3) return `${product.stock} por agotarse`;
+  return `${product.stock} en stock`;
+}
+
+function productStockStyles(product: Product) {
+  if (product.stock <= 0) return stockStyles(0);
+  if (isUniqueProduct(product)) return "border-[#5FE8FF]/25 bg-[#5FE8FF]/10 text-[#9FE7F0]";
+  return stockStyles(product.stock);
+}
+
 export default async function ProductosPage() {
   const supabase = await createClient();
   const { data, error } = await supabase
     .from("products")
-    .select("*, category:categories(name)")
+    .select("*, category:categories(name,slug)")
     .order("created_at", { ascending: false })
     .limit(100);
 
   const products = (data ?? []) as Product[];
+  const totalUnits = products.reduce(
+    (sum, product) => sum + Number(product.stock || 0),
+    0
+  );
+  const lowStock = products.filter(
+    (product) =>
+      product.stock > 0 &&
+      product.stock <= 3 &&
+      !isUniqueProduct(product)
+  ).length;
+  const outOfStock = products.filter((product) => product.stock <= 0).length;
+  const inventoryValue = products.reduce(
+    (sum, product) => sum + Number(product.price_usd) * product.stock,
+    0
+  );
 
   return (
     <div className="mx-auto max-w-6xl">
@@ -71,6 +115,43 @@ export default async function ProductosPage() {
           {error.code === "PGRST205"
             ? "Falta aplicar el esquema SQL en Supabase."
             : error.message}
+        </div>
+      ) : null}
+
+      {products.length > 0 ? (
+        <div className="mt-7 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+          <div className="rounded-2xl border border-white/10 bg-white/[0.02] px-5 py-4">
+            <p className="text-[10px] uppercase tracking-[0.2em] text-white/35">
+              Unidades en inventario
+            </p>
+            <p className="mt-2 font-heading text-2xl text-white">
+              {totalUnits}
+            </p>
+          </div>
+          <div className="rounded-2xl border border-[#5FE8FF]/20 bg-[#5FE8FF]/[0.04] px-5 py-4">
+            <p className="text-[10px] uppercase tracking-[0.2em] text-white/35">
+              Valor del inventario
+            </p>
+            <p className="mt-2 font-heading text-2xl text-[#5FE8FF]">
+              ${inventoryValue.toFixed(2)}
+            </p>
+          </div>
+          <div className="rounded-2xl border border-amber-400/20 bg-amber-400/[0.05] px-5 py-4">
+            <p className="text-[10px] uppercase tracking-[0.2em] text-white/35">
+              Stock bajo
+            </p>
+            <p className="mt-2 font-heading text-2xl text-amber-300">
+              {lowStock}
+            </p>
+          </div>
+          <div className="rounded-2xl border border-red-400/20 bg-red-400/[0.05] px-5 py-4">
+            <p className="text-[10px] uppercase tracking-[0.2em] text-white/35">
+              Agotados
+            </p>
+            <p className="mt-2 font-heading text-2xl text-red-300">
+              {outOfStock}
+            </p>
+          </div>
         </div>
       ) : null}
 
@@ -134,7 +215,8 @@ export default async function ProductosPage() {
                   <div className="mt-2 flex items-center justify-between gap-3">
                     <p className="text-[10px] uppercase tracking-wider text-white/30">
                       {product.condition}
-                      {product.grade ? ` · Clase ${product.grade}` : ""}
+                      {product.grade ? ` · Clase ${product.grade}` : ""} ·{" "}
+                      {productStockLabel(product)}
                     </p>
                     <Link
                       href={`/admin/productos/${product.id}`}
@@ -162,6 +244,7 @@ export default async function ProductosPage() {
                     <th className="px-5 py-4 font-medium">Equipo</th>
                     <th className="px-5 py-4 font-medium">IMEI</th>
                     <th className="px-5 py-4 font-medium">Condición</th>
+                    <th className="px-5 py-4 font-medium">Stock</th>
                     <th className="px-5 py-4 font-medium">Precio</th>
                     <th className="px-5 py-4 font-medium">Estado</th>
                     <th className="px-5 py-4 font-medium">Acciones</th>
@@ -193,6 +276,15 @@ export default async function ProductosPage() {
                       <td className="px-5 py-4 text-white/60 capitalize">
                         {product.condition}
                         {product.grade ? ` · Clase ${product.grade}` : ""}
+                      </td>
+                      <td className="px-5 py-4">
+                        <span
+                          className={`whitespace-nowrap rounded-full border px-2.5 py-1 text-[10px] uppercase tracking-wider ${productStockStyles(
+                            product
+                          )}`}
+                        >
+                          {productStockLabel(product)}
+                        </span>
                       </td>
                       <td className="px-5 py-4 font-medium text-[#5FE8FF]">
                         ${Number(product.price_usd).toFixed(2)}

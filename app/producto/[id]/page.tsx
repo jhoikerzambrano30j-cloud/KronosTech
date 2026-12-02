@@ -21,6 +21,7 @@ type Product = {
   true_tone: boolean;
   battery_health: number | null;
   price_usd: number;
+  stock: number;
   notes: string | null;
   photos: string[] | null;
   category: { name: string; slug: string } | null;
@@ -41,11 +42,12 @@ export default async function ProductoPage({
   const { data, error } = await supabase
     .from("products")
     .select(
-      "id,brand,model,storage,color,condition,grade,face_id,true_tone,battery_health,price_usd,notes,photos,category:categories(name,slug)"
+      "id,brand,model,storage,color,condition,grade,face_id,true_tone,battery_health,price_usd,stock,notes,photos,category:categories(name,slug)"
     )
     .eq("id", id)
     .eq("is_public", true)
     .eq("status", "disponible")
+    .gt("stock", 0)
     .single();
 
   if (error || !data) {
@@ -66,6 +68,10 @@ export default async function ProductoPage({
         : null,
     ],
     ["Batería", product.battery_health ? `${product.battery_health}%` : null],
+    [
+      "Disponibilidad",
+      product.stock > 1 ? `${product.stock} unidades` : "Última unidad",
+    ],
     ["Face ID", isIphone ? (product.face_id ? "Verificado" : "No disponible") : null],
     [
       "True Tone",
@@ -160,6 +166,11 @@ export default async function ProductoPage({
             <p className="mt-7 font-heading text-4xl font-semibold text-[#5FE8FF]">
               ${Number(product.price_usd).toFixed(2)}
             </p>
+            <p className="mt-1 text-[10px] uppercase tracking-wider text-white/35">
+              {product.stock > 1
+                ? `${product.stock} disponibles`
+                : "Última unidad"}
+            </p>
 
             <div className="mt-6 flex flex-wrap gap-3">
               <AddToCart
@@ -168,6 +179,8 @@ export default async function ProductoPage({
                   brand: product.brand,
                   model: product.model,
                   price: Number(product.price_usd),
+                  stock: isIphone ? 1 : product.stock,
+                  qty: 1,
                   category: product.category?.name,
                 }}
                 className="!px-6 !py-3.5 w-full sm:w-auto"

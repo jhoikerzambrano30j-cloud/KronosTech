@@ -9,6 +9,7 @@ type Body = {
   customerPhone?: string;
   customerDocument?: string;
   price?: number;
+  qty?: number;
   warrantyDays?: number;
   paymentMethod?: string;
 };
@@ -33,10 +34,15 @@ export async function POST(request: Request) {
   }
 
   const price = Number(body.price);
+  const qty = Number(body.qty ?? 1);
   const warrantyDays = Number(body.warrantyDays ?? 30);
 
   if (!Number.isFinite(price) || price < 0) {
     return NextResponse.json({ error: "Precio inválido" }, { status: 400 });
+  }
+
+  if (!Number.isInteger(qty) || qty < 1 || qty > 1000) {
+    return NextResponse.json({ error: "Cantidad inválida" }, { status: 400 });
   }
 
   if (!Number.isInteger(warrantyDays) || warrantyDays < 0 || warrantyDays > 365) {
@@ -52,6 +58,7 @@ export async function POST(request: Request) {
     p_customer_phone: body.customerPhone ?? null,
     p_customer_document: body.customerDocument ?? null,
     p_price_usd: price,
+    p_qty: qty,
     p_warranty_days: warrantyDays,
     p_payment_method: body.paymentMethod ?? null,
   });

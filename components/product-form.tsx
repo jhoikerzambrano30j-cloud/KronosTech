@@ -18,6 +18,7 @@ type FormState = {
   battery: string;
   imei: string;
   price: string;
+  stock: string;
   status: string;
   notes: string;
 };
@@ -35,6 +36,7 @@ const initial: FormState = {
   battery: "",
   imei: "",
   price: "",
+  stock: "1",
   status: "disponible",
   notes: "",
 };
@@ -59,6 +61,7 @@ type ProductInitial = {
   battery_health: number | null;
   imei: string | null;
   price_usd: number;
+  stock: number;
   status: string;
   notes: string | null;
 };
@@ -68,7 +71,7 @@ export default function ProductForm({
   brands,
   product,
 }: {
-  categories: { id: string; name: string }[];
+  categories: { id: string; name: string; slug?: string }[];
   brands: { id: string; name: string }[];
   product?: ProductInitial;
 }) {
@@ -98,6 +101,7 @@ export default function ProductForm({
               : "",
           imei: product.imei ?? "",
           price: String(product.price_usd ?? ""),
+          stock: String(product.stock ?? 1),
           status: product.status,
           notes: product.notes ?? "",
         }
@@ -114,6 +118,15 @@ export default function ProductForm({
   );
   const [error, setError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
+
+  const selectedCategory = categories.find(
+    (category) => category.id === form.category_id
+  );
+  const uniqueDevice =
+    Boolean(form.imei.trim()) ||
+    /iphone|telefono|teléfono/i.test(
+      `${selectedCategory?.slug ?? ""} ${selectedCategory?.name ?? ""}`
+    );
 
   function handleBrandChange(value: string) {
     if (value === "__other") {
@@ -151,6 +164,12 @@ export default function ProductForm({
       return;
     }
 
+    const stock = uniqueDevice ? 1 : Number(form.stock);
+    if (!uniqueDevice && (!Number.isInteger(stock) || stock < 0)) {
+      setError("La cantidad en inventario debe ser un número entero mayor o igual a 0.");
+      return;
+    }
+
     setSaving(true);
 
     const payload = {
@@ -166,6 +185,7 @@ export default function ProductForm({
       battery_health: form.battery ? Number(form.battery) : null,
       imei: form.imei.trim() || null,
       price_usd: Number(form.price) || 0,
+      stock,
       status: form.status,
       notes: form.notes.trim() || null,
     };
@@ -366,6 +386,28 @@ export default function ProductForm({
             placeholder="0.00"
             className={inputClass}
           />
+        </div>
+        <div>
+          <label htmlFor="stock" className={labelClass}>
+            Cantidad en inventario *
+          </label>
+          <input
+            id="stock"
+            type="number"
+            min={0}
+            step="1"
+            required
+            disabled={uniqueDevice}
+            value={uniqueDevice ? "1" : form.stock}
+            onChange={update("stock")}
+            placeholder="1"
+            className={`${inputClass} disabled:cursor-not-allowed disabled:opacity-50`}
+          />
+          <p className="mt-2 text-[10px] leading-relaxed text-white/30">
+            {uniqueDevice
+              ? "Equipo único por IMEI: se controla de una unidad a la vez."
+              : "Usa la cantidad real para cargadores, audífonos y accesorios."}
+          </p>
         </div>
         <div>
           <label htmlFor="status" className={labelClass}>

@@ -90,7 +90,8 @@ export default async function PedidosPage() {
                     key={item.id}
                     className="rounded-lg border border-white/[0.07] px-3 py-1.5 text-xs text-white/50"
                   >
-                    {item.description} · ${Number(item.unit_price_usd).toFixed(2)}
+                    {item.description} × {item.qty} · $
+                    {(Number(item.unit_price_usd) * item.qty).toFixed(2)}
                   </span>
                 ))}
               </div>
