@@ -180,6 +180,8 @@ export default function ProductForm({
       return;
     }
 
+    const finalStock = form.status === "vendido" ? 0 : stock;
+
     setSaving(true);
 
     const payload = {
@@ -196,7 +198,7 @@ export default function ProductForm({
       imei: form.imei.trim() || null,
       imei_2: form.imei2.trim() || null,
       price_usd: Number(form.price) || 0,
-      stock,
+      stock: finalStock,
       status: form.status,
       notes: form.notes.trim() || null,
     };
@@ -452,6 +454,10 @@ export default function ProductForm({
             <option value="vendido">Vendido</option>
             <option value="garantia">En garantía</option>
           </select>
+          <p className="mt-2 text-[10px] leading-relaxed text-white/30">
+            Si marcas vendido, el stock queda en 0 y se guarda el movimiento.
+            Para vender solo algunas unidades usa Ventas.
+          </p>
         </div>
       </div>
 

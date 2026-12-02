@@ -47,6 +47,7 @@ export default async function HomePage() {
       .eq("is_public", true)
       .eq("status", "disponible")
       .gt("stock", 0)
+      .is("archived_at", null)
       .order("created_at", { ascending: false })
       .limit(3),
     getSiteSettings(),

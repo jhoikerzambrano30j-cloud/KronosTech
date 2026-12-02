@@ -92,6 +92,7 @@ export default async function CatalogoPage({
     .eq("is_public", true)
     .eq("status", "disponible")
     .gt("stock", 0)
+    .is("archived_at", null)
     .ilike("brand", "apple")
     .ilike("model", "iphone%")
     .limit(300);
@@ -133,6 +134,7 @@ export default async function CatalogoPage({
     .eq("is_public", true)
     .eq("status", "disponible")
     .gt("stock", 0)
+    .is("archived_at", null)
     .order("created_at", { ascending: false })
     .limit(60);
 

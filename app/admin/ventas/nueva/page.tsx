@@ -12,6 +12,7 @@ export default async function NuevaVentaPage() {
     .from("products")
     .select("id,brand,model,price_usd,imei,imei_2,status,stock,category:categories(name)")
     .in("status", ["disponible", "reservado"])
+    .is("archived_at", null)
     .order("brand", { ascending: true });
 
   return (

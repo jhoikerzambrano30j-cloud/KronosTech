@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import ProductForm from "@/components/product-form";
 import ProductPublish from "@/components/product-publish";
+import ProductActions from "@/components/product-actions";
 import { createClient } from "@/lib/supabase/server";
 
 export const dynamic = "force-dynamic";
@@ -51,14 +52,21 @@ export default async function EditarProductoPage({
       <h1 className="mt-3 font-heading text-3xl font-semibold">
         Editar producto
       </h1>
+      {product.archived_at ? (
+        <span className="mt-3 inline-block rounded-full border border-amber-400/30 bg-amber-400/10 px-3 py-1 text-[10px] uppercase tracking-wider text-amber-300">
+          Archivado · no visible en el catálogo
+        </span>
+      ) : null}
       <p className="mt-2 text-sm text-white/45">
         Actualiza precio, estado, IMEI, clase física y verificaciones del
         equipo.
       </p>
 
-      <div className="mt-6">
-        <ProductPublish product={product} />
-      </div>
+      {!product.archived_at ? (
+        <div className="mt-6">
+          <ProductPublish product={product} />
+        </div>
+      ) : null}
 
       <div className="mt-8 rounded-2xl border border-white/10 bg-white/[0.02] p-6 md:p-8">
         <ProductForm
@@ -67,6 +75,13 @@ export default async function EditarProductoPage({
           product={product}
         />
       </div>
+
+      <ProductActions
+        productId={product.id}
+        productName={`${product.brand} ${product.model}`}
+        status={product.status}
+        archived={Boolean(product.archived_at)}
+      />
     </div>
   );
 }

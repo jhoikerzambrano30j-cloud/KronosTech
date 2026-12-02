@@ -7,11 +7,15 @@ export default async function AdminDashboard() {
   const supabase = await createClient();
 
   const [products, available, sales] = await Promise.all([
-    supabase.from("products").select("*", { count: "exact", head: true }),
     supabase
       .from("products")
       .select("*", { count: "exact", head: true })
-      .eq("status", "disponible"),
+      .is("archived_at", null),
+    supabase
+      .from("products")
+      .select("*", { count: "exact", head: true })
+      .eq("status", "disponible")
+      .is("archived_at", null),
     supabase.from("sales").select("*", { count: "exact", head: true }),
   ]);
 

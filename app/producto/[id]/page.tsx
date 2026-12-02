@@ -49,6 +49,7 @@ export default async function ProductoPage({
     .eq("is_public", true)
     .eq("status", "disponible")
     .gt("stock", 0)
+    .is("archived_at", null)
     .single();
 
   if (error || !data) {

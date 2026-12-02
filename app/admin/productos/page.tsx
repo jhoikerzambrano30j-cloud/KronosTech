@@ -21,6 +21,7 @@ type Product = {
   stock: number;
   status: string;
   created_at: string;
+  archived_at: string | null;
   category: { name: string; slug: string } | null;
 };
 
@@ -63,13 +64,25 @@ function productStockStyles(product: Product) {
   return stockStyles(product.stock);
 }
 
-export default async function ProductosPage() {
+export default async function ProductosPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ archivo?: string }>;
+}) {
+  const { archivo } = await searchParams;
+  const showArchived = archivo === "1";
   const supabase = await createClient();
-  const { data, error } = await supabase
+  let query = supabase
     .from("products")
     .select("*, category:categories(name,slug)")
     .order("created_at", { ascending: false })
     .limit(100);
+
+  query = showArchived
+    ? query.not("archived_at", "is", null)
+    : query.is("archived_at", null);
+
+  const { data, error } = await query;
 
   const products = (data ?? []) as Product[];
   const totalUnits = products.reduce(
@@ -110,6 +123,29 @@ export default async function ProductosPage() {
         </Link>
       </div>
 
+      <div className="mt-6 flex gap-2">
+        <Link
+          href="/admin/productos"
+          className={`rounded-full border px-4 py-2 text-[11px] uppercase tracking-[0.14em] transition ${
+            !showArchived
+              ? "border-[#5FE8FF]/50 bg-[#5FE8FF]/10 text-[#5FE8FF]"
+              : "border-white/10 text-white/50 hover:border-white/25"
+          }`}
+        >
+          Activos
+        </Link>
+        <Link
+          href="/admin/productos?archivo=1"
+          className={`rounded-full border px-4 py-2 text-[11px] uppercase tracking-[0.14em] transition ${
+            showArchived
+              ? "border-amber-400/50 bg-amber-400/10 text-amber-300"
+              : "border-white/10 text-white/50 hover:border-white/25"
+          }`}
+        >
+          Archivados
+        </Link>
+      </div>
+
       {error ? (
         <div className="mt-7 rounded-xl border border-amber-400/25 bg-amber-400/10 px-4 py-3 text-sm text-amber-200">
           No se pudo leer la tabla de productos.{" "}
@@ -119,7 +155,7 @@ export default async function ProductosPage() {
         </div>
       ) : null}
 
-      {products.length > 0 ? (
+      {products.length > 0 && !showArchived ? (
         <div className="mt-7 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
           <div className="rounded-2xl border border-white/10 bg-white/[0.02] px-5 py-4">
             <p className="text-[10px] uppercase tracking-[0.2em] text-white/35">
@@ -156,22 +192,33 @@ export default async function ProductosPage() {
         </div>
       ) : null}
 
+      {showArchived ? (
+        <div className="mt-7 rounded-xl border border-amber-400/20 bg-amber-400/[0.05] px-4 py-3 text-xs leading-relaxed text-amber-200/80">
+          Estos productos ya no aparecen en el catálogo ni en el inventario
+          activo. Su registro e historial se conservan. Usa Editar para
+          restaurarlos.
+        </div>
+      ) : null}
+
       <div className="mt-7 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.02]">
         {products.length === 0 && !error ? (
           <div className="px-6 py-16 text-center">
             <p className="font-heading text-lg font-semibold">
-              Todavía no hay productos
+              {showArchived ? "No hay productos archivados" : "Todavía no hay productos"}
             </p>
             <p className="mx-auto mt-2 max-w-sm text-sm text-white/40">
-              Carga tu primer equipo para empezar a controlar inventario, IMEI y
-              precios.
+              {showArchived
+                ? "Los productos que elimines aparecerán aquí con su registro completo."
+                : "Carga tu primer equipo para empezar a controlar inventario, IMEI y precios."}
             </p>
-            <Link
-              href="/admin/productos/nuevo"
-              className="mt-6 inline-block rounded-xl border border-[#5FE8FF]/40 px-5 py-3 text-sm text-[#5FE8FF] transition hover:bg-[#5FE8FF]/10"
-            >
-              Cargar el primero
-            </Link>
+            {!showArchived ? (
+              <Link
+                href="/admin/productos/nuevo"
+                className="mt-6 inline-block rounded-xl border border-[#5FE8FF]/40 px-5 py-3 text-sm text-[#5FE8FF] transition hover:bg-[#5FE8FF]/10"
+              >
+                Cargar el primero
+              </Link>
+            ) : null}
           </div>
         ) : (
           <>
@@ -231,14 +278,16 @@ export default async function ProductosPage() {
                       Editar
                     </Link>
                   </div>
-                  <a
-                    href={publishHref(product)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-2 inline-flex items-center gap-1.5 text-[10px] uppercase tracking-wider text-emerald-300 transition hover:text-emerald-200"
-                  >
-                    Publicar en WhatsApp
-                  </a>
+                  {!product.archived_at ? (
+                    <a
+                      href={publishHref(product)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-2 inline-flex items-center gap-1.5 text-[10px] uppercase tracking-wider text-emerald-300 transition hover:text-emerald-200"
+                    >
+                      Publicar en WhatsApp
+                    </a>
+                  ) : null}
                 </div>
               ))}
             </div>
@@ -312,14 +361,16 @@ export default async function ProductosPage() {
                       </td>
                       <td className="px-5 py-4">
                         <div className="flex items-center gap-2">
-                          <a
-                            href={publishHref(product)}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="rounded-lg border border-emerald-400/30 px-3 py-1.5 text-[10px] uppercase tracking-wider text-emerald-300 transition hover:bg-emerald-400/10"
-                          >
-                            Publicar
-                          </a>
+                          {!product.archived_at ? (
+                            <a
+                              href={publishHref(product)}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="rounded-lg border border-emerald-400/30 px-3 py-1.5 text-[10px] uppercase tracking-wider text-emerald-300 transition hover:bg-emerald-400/10"
+                            >
+                              Publicar
+                            </a>
+                          ) : null}
                           <Link
                             href={`/admin/productos/${product.id}`}
                             className="rounded-lg border border-[#5FE8FF]/30 px-3 py-1.5 text-[10px] uppercase tracking-wider text-[#5FE8FF] transition hover:bg-[#5FE8FF]/10"
