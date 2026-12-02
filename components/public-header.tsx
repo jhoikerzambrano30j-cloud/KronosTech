@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import BrandLogo from "@/components/brand-logo";
 import { useCart } from "@/components/cart-provider";
 import { useSite } from "@/components/site-provider";
+import PwaInstall from "@/components/pwa-install";
 
 const links = [
   { href: "/", label: "Inicio" },
@@ -154,6 +155,8 @@ export default function PublicHeader() {
           Ver catálogo
         </Link>
       </div>
+
+      <PwaInstall />
     </header>
   );
 }
