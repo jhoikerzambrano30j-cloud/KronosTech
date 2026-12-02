@@ -513,7 +513,8 @@ export default function ProductPoster({ product }: { product: PosterProduct }) {
 
       <p className="poster-help">
         Tu logo, foto, modelo, precio y stock en una imagen lista para
-        Instagram, Facebook, estados de WhatsApp o Marketplace.
+        Instagram, Facebook, estados de WhatsApp o Marketplace. Usa la portada
+        guardada: si cambias fotos, precio o stock, guarda primero.
       </p>
 
       <div className="poster-layout">
