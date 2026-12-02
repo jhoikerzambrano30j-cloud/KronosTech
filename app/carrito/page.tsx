@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import PublicHeader from "@/components/public-header";
 import PublicFooter from "@/components/public-footer";
+import { WHATSAPP_NUMBER } from "@/lib/share-message";
 import { useCart } from "@/components/cart-provider";
 import { createClient } from "@/lib/supabase/client";
 
@@ -96,7 +97,7 @@ export default function CarritoPage() {
                 Seguir viendo
               </Link>
               <a
-                href="https://wa.me/580000000000"
+                href={`https://wa.me/${WHATSAPP_NUMBER}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="rounded-xl border border-white/15 px-5 py-3 text-sm text-white/75"

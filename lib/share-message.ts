@@ -1,5 +1,5 @@
-export const WHATSAPP_NUMBER = "58424168129";
-export const WHATSAPP_DISPLAY = "+58 424-168129";
+export const WHATSAPP_NUMBER = "584241681296";
+export const WHATSAPP_DISPLAY = "+58 424-1681296";
 
 export type ShareProduct = {
   brand: string;

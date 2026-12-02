@@ -5,6 +5,7 @@ import PublicFooter from "@/components/public-footer";
 import ProductVisual from "@/components/product-visual";
 import AddToCart from "@/components/add-to-cart";
 import AppleMark from "@/components/apple-mark";
+import { WHATSAPP_NUMBER } from "@/lib/share-message";
 import { createClient } from "@/lib/supabase/server";
 
 export const dynamic = "force-dynamic";
@@ -186,7 +187,7 @@ export default async function ProductoPage({
                 className="!px-6 !py-3.5 w-full sm:w-auto"
               />
               <a
-                href={`https://wa.me/580000000000?text=${encodeURIComponent(
+                href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
                   `Hola, me interesa el ${title}`
                 )}`}
                 target="_blank"

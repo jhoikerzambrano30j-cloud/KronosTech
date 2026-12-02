@@ -59,8 +59,8 @@ export const defaultSettings: SiteSettings = {
     secondaryCta: "Hablar con nosotros",
   },
   contact: {
-    whatsapp: "+58 000-0000000",
-    whatsappUrl: "https://wa.me/580000000000",
+    whatsapp: "+58 424-1681296",
+    whatsappUrl: "https://wa.me/584241681296",
     email: "hola@kronostech.store",
     instagram: "@kronostech",
     city: "[Ciudad, Venezuela]",
