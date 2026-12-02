@@ -10,7 +10,7 @@ export default async function NuevaVentaPage() {
   const settings = await getSiteSettings();
   const { data: products } = await supabase
     .from("products")
-    .select("id,brand,model,price_usd,imei,status,stock,category:categories(name)")
+    .select("id,brand,model,price_usd,imei,imei_2,status,stock,category:categories(name)")
     .in("status", ["disponible", "reservado"])
     .order("brand", { ascending: true });
 
@@ -40,6 +40,7 @@ export default async function NuevaVentaPage() {
             model: string;
             price_usd: number;
             imei: string | null;
+            imei_2: string | null;
             status: string;
             stock: number;
             category: { name: string } | null;

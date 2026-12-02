@@ -16,6 +16,7 @@ type Product = {
   true_tone: boolean;
   battery_health: number | null;
   imei: string | null;
+  imei_2: string | null;
   price_usd: number;
   stock: number;
   status: string;
@@ -42,7 +43,7 @@ function stockStyles(stock: number) {
 
 function isUniqueProduct(product: Product) {
   return (
-    Boolean(product.imei) ||
+    Boolean(product.imei || product.imei_2) ||
     /iphone|telefono|teléfono/i.test(
       `${product.category?.slug ?? ""} ${product.category?.name ?? ""}`
     )
@@ -207,6 +208,11 @@ export default async function ProductosPage() {
                   <div className="mt-3 flex items-center justify-between gap-3">
                     <p className="font-mono text-[11px] text-white/45">
                       {product.imei ?? "—"}
+                      {product.imei_2 ? (
+                        <span className="block text-white/30">
+                          {product.imei_2}
+                        </span>
+                      ) : null}
                     </p>
                     <p className="font-medium text-[#5FE8FF]">
                       ${Number(product.price_usd).toFixed(2)}
@@ -272,6 +278,11 @@ export default async function ProductosPage() {
                       </td>
                       <td className="px-5 py-4 font-mono text-xs text-white/55">
                         {product.imei ?? "—"}
+                        {product.imei_2 ? (
+                          <span className="block text-white/35">
+                            {product.imei_2}
+                          </span>
+                        ) : null}
                       </td>
                       <td className="px-5 py-4 text-white/60 capitalize">
                         {product.condition}

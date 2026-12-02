@@ -17,6 +17,7 @@ type FormState = {
   trueTone: boolean;
   battery: string;
   imei: string;
+  imei2: string;
   price: string;
   stock: string;
   status: string;
@@ -35,6 +36,7 @@ const initial: FormState = {
   trueTone: false,
   battery: "",
   imei: "",
+  imei2: "",
   price: "",
   stock: "1",
   status: "disponible",
@@ -60,6 +62,7 @@ type ProductInitial = {
   true_tone: boolean;
   battery_health: number | null;
   imei: string | null;
+  imei_2: string | null;
   price_usd: number;
   stock: number;
   status: string;
@@ -100,6 +103,7 @@ export default function ProductForm({
               ? String(product.battery_health)
               : "",
           imei: product.imei ?? "",
+          imei2: product.imei_2 ?? "",
           price: String(product.price_usd ?? ""),
           stock: String(product.stock ?? 1),
           status: product.status,
@@ -123,7 +127,7 @@ export default function ProductForm({
     (category) => category.id === form.category_id
   );
   const uniqueDevice =
-    Boolean(form.imei.trim()) ||
+    Boolean(form.imei.trim() || form.imei2.trim()) ||
     /iphone|telefono|teléfono/i.test(
       `${selectedCategory?.slug ?? ""} ${selectedCategory?.name ?? ""}`
     );
@@ -159,8 +163,14 @@ export default function ProductForm({
       return;
     }
 
-    if (form.imei && !/^\d{15}$/.test(form.imei.trim())) {
-      setError("El IMEI debe tener exactamente 15 dígitos.");
+    const imeis = [form.imei.trim(), form.imei2.trim()].filter(Boolean);
+    if (imeis.some((imei) => !/^\d{15}$/.test(imei))) {
+      setError("Cada IMEI debe tener exactamente 15 dígitos.");
+      return;
+    }
+
+    if (imeis.length === 2 && imeis[0] === imeis[1]) {
+      setError("El IMEI 1 y el IMEI 2 deben ser diferentes.");
       return;
     }
 
@@ -184,6 +194,7 @@ export default function ProductForm({
       true_tone: form.trueTone,
       battery_health: form.battery ? Number(form.battery) : null,
       imei: form.imei.trim() || null,
+      imei_2: form.imei2.trim() || null,
       price_usd: Number(form.price) || 0,
       stock,
       status: form.status,
@@ -359,7 +370,7 @@ export default function ProductForm({
         </div>
         <div>
           <label htmlFor="imei" className={labelClass}>
-            IMEI
+            IMEI 1
           </label>
           <input
             id="imei"
@@ -370,6 +381,23 @@ export default function ProductForm({
             placeholder="15 dígitos"
             className={`${inputClass} font-mono tracking-wider`}
           />
+        </div>
+        <div>
+          <label htmlFor="imei2" className={labelClass}>
+            IMEI 2 (opcional)
+          </label>
+          <input
+            id="imei2"
+            inputMode="numeric"
+            maxLength={15}
+            value={form.imei2}
+            onChange={update("imei2")}
+            placeholder="15 dígitos"
+            className={`${inputClass} font-mono tracking-wider`}
+          />
+          <p className="mt-2 text-[10px] leading-relaxed text-white/30">
+            Hasta 2 IMEI por equipo (dual SIM).
+          </p>
         </div>
         <div>
           <label htmlFor="price" className={labelClass}>

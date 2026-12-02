@@ -11,6 +11,7 @@ type Row = {
     id: string;
     description: string;
     imei: string | null;
+    imei_2: string | null;
     product?: { brand: string; model: string } | null;
     sale?: {
       invoice_number: string | null;
@@ -27,7 +28,7 @@ export default async function GarantiasPage() {
       `
       id,start_date,end_date,status,
       sale_item:sale_items(
-        id,description,imei,
+        id,description,imei,imei_2,
         product:products(brand,model),
         sale:sales(
           invoice_number,
@@ -113,6 +114,11 @@ export default async function GarantiasPage() {
                     </p>
                     <p className="mt-1 font-mono text-[10px] text-white/35">
                       {item?.imei ?? "—"}
+                      {item?.imei_2 ? (
+                        <span className="block text-white/25">
+                          {item.imei_2}
+                        </span>
+                      ) : null}
                     </p>
                   </div>
                   <span
@@ -163,6 +169,11 @@ export default async function GarantiasPage() {
                       </p>
                       <p className="mt-1 font-mono text-[10px] text-white/35">
                         {item?.imei ?? "—"}
+                        {item?.imei_2 ? (
+                          <span className="block text-white/25">
+                            {item.imei_2}
+                          </span>
+                        ) : null}
                       </p>
                     </td>
                     <td className="px-5 py-4 text-white/65">

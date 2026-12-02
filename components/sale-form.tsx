@@ -10,6 +10,7 @@ type Product = {
   model: string;
   price_usd: number;
   imei: string | null;
+  imei_2: string | null;
   status: string;
   stock: number;
   category: { name: string } | null;
@@ -53,7 +54,7 @@ export default function SaleForm({
     [products, productId]
   );
   const uniqueDevice =
-    Boolean(selected?.imei) ||
+    Boolean(selected?.imei || selected?.imei_2) ||
     /iphone|telefono|teléfono/i.test(selected?.category?.name ?? "");
 
   function handleProductChange(value: string) {
@@ -201,6 +202,7 @@ export default function SaleForm({
           <p className="mt-2 text-[11px] text-white/35">
             {selected.category?.name ?? "Tecnología"} · IMEI{" "}
             {selected.imei ?? "sin registrar"}
+            {selected.imei_2 ? ` / ${selected.imei_2}` : ""}
           </p>
         ) : null}
       </div>
