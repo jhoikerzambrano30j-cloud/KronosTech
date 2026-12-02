@@ -2576,3 +2576,190 @@ body {
 .publish-panel .publish-textarea {
   text-transform: none;
 }
+
+/* ============================================================
+   FOTOS DE PRODUCTO · CONVERSIÓN A WEBP
+   ============================================================ */
+.photo-uploader {
+  padding: 16px;
+  border: 1px solid rgba(155, 120, 255, 0.22);
+  border-radius: 16px;
+  background: linear-gradient(
+    135deg,
+    rgba(124, 77, 255, 0.08),
+    rgba(5, 4, 10, 0.45)
+  );
+}
+.photo-uploader-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.photo-uploader-title {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: rgba(255, 255, 255, 0.45);
+}
+.photo-uploader-help {
+  margin-top: 6px;
+  max-width: 460px;
+  font-size: 10px;
+  line-height: 1.6;
+  letter-spacing: 0.05em;
+  color: rgba(255, 255, 255, 0.32);
+}
+.photo-add {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 0 15px;
+  border: 1px solid rgba(95, 232, 255, 0.35);
+  border-radius: 10px;
+  background: rgba(95, 232, 255, 0.08);
+  color: #c9f7fd;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+.photo-add:hover {
+  background: rgba(95, 232, 255, 0.16);
+}
+.photo-add.is-busy,
+.photo-add[aria-disabled="true"] {
+  opacity: 0.6;
+  cursor: wait;
+}
+.photo-add input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.photo-add[aria-disabled="true"] input {
+  cursor: wait;
+}
+.photo-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 150px;
+  margin-top: 14px;
+  padding: 20px;
+  border: 1px dashed rgba(155, 120, 255, 0.35);
+  border-radius: 13px;
+  background: rgba(5, 4, 10, 0.35);
+  color: rgba(255, 255, 255, 0.55);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+.photo-empty:hover {
+  border-color: rgba(95, 232, 255, 0.45);
+  background: rgba(95, 232, 255, 0.04);
+}
+.photo-empty svg {
+  width: 30px;
+  height: 30px;
+  color: #9fe7f0;
+}
+.photo-empty span {
+  margin-top: 8px;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+.photo-empty small {
+  margin-top: 4px;
+  font-size: 9px;
+  letter-spacing: 0.05em;
+  color: rgba(255, 255, 255, 0.28);
+}
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+.photo-tile {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 1px solid rgba(155, 120, 255, 0.24);
+  border-radius: 12px;
+  background: #05040a;
+}
+.photo-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.photo-cover {
+  position: absolute;
+  left: 7px;
+  top: 7px;
+  padding: 3px 7px;
+  border: 1px solid rgba(95, 232, 255, 0.45);
+  border-radius: 999px;
+  background: rgba(5, 4, 10, 0.82);
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: #b9f4fb;
+}
+.photo-tile-actions {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  gap: 5px;
+  padding: 18px 7px 7px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.82));
+}
+.photo-tile-actions button {
+  flex: 1;
+  padding: 4px 5px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 7px;
+  background: rgba(5, 4, 10, 0.65);
+  font-size: 8px;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.72);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.photo-tile-actions button:hover {
+  background: rgba(95, 232, 255, 0.16);
+  color: #fff;
+}
+.photo-tile-actions .photo-remove {
+  border-color: rgba(248, 113, 113, 0.3);
+  color: #fca5a5;
+}
+.photo-tile-actions .photo-remove:hover {
+  background: rgba(248, 113, 113, 0.15);
+}
+.photo-error {
+  margin-top: 10px;
+  font-size: 10px;
+  line-height: 1.5;
+  color: #fca5a5;
+}
+
+@media (max-width: 640px) {
+  .photo-uploader {
+    padding: 14px;
+  }
+  .photo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .photo-add {
+    width: 100%;
+  }
+}

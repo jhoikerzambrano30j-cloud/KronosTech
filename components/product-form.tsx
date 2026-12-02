@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
+import ProductPhotos from "@/components/product-photos";
 
 type FormState = {
   brand: string;
@@ -22,6 +23,7 @@ type FormState = {
   stock: string;
   status: string;
   notes: string;
+  photos: string[];
 };
 
 const initial: FormState = {
@@ -41,6 +43,7 @@ const initial: FormState = {
   stock: "1",
   status: "disponible",
   notes: "",
+  photos: [],
 };
 
 const inputClass =
@@ -48,6 +51,13 @@ const inputClass =
 
 const labelClass =
   "mb-2 block text-[10px] font-semibold uppercase tracking-[0.22em] text-white/45";
+
+function storagePath(url: string) {
+  const marker = "/storage/v1/object/public/productos/";
+  const index = url.indexOf(marker);
+  if (index === -1) return null;
+  return decodeURIComponent(url.slice(index + marker.length).split("?")[0]);
+}
 
 type ProductInitial = {
   id: string;
@@ -67,6 +77,7 @@ type ProductInitial = {
   stock: number;
   status: string;
   notes: string | null;
+  photos: string[] | null;
 };
 
 export default function ProductForm({
@@ -108,6 +119,7 @@ export default function ProductForm({
           stock: String(product.stock ?? 1),
           status: product.status,
           notes: product.notes ?? "",
+          photos: product.photos ?? [],
         }
       : {
           ...initial,
@@ -201,6 +213,7 @@ export default function ProductForm({
       stock: finalStock,
       status: form.status,
       notes: form.notes.trim() || null,
+      photos: form.photos,
     };
 
     if (product) {
@@ -213,6 +226,16 @@ export default function ProductForm({
         setError(error.message);
         setSaving(false);
         return;
+      }
+
+      const removed = (product.photos ?? []).filter(
+        (photo) => !form.photos.includes(photo)
+      );
+      const paths = removed
+        .map(storagePath)
+        .filter((path): path is string => Boolean(path));
+      if (paths.length > 0) {
+        await supabase.storage.from("productos").remove(paths);
       }
     } else {
       const { error } = await supabase.from("products").insert(payload);
@@ -460,6 +483,11 @@ export default function ProductForm({
           </p>
         </div>
       </div>
+
+      <ProductPhotos
+        photos={form.photos}
+        onChange={(photos) => setForm((prev) => ({ ...prev, photos }))}
+      />
 
       <div>
         <p className={labelClass}>Verificaciones del equipo</p>

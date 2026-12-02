@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import PublicHeader from "@/components/public-header";
 import PublicFooter from "@/components/public-footer";
-import ProductVisual from "@/components/product-visual";
+import ProductGallery from "@/components/product-gallery";
 import AddToCart from "@/components/add-to-cart";
 import AppleMark from "@/components/apple-mark";
 import { WHATSAPP_NUMBER } from "@/lib/share-message";
@@ -96,12 +96,11 @@ export default async function ProductoPage({
 
         <div className="mt-7 grid gap-8 lg:grid-cols-2">
           <div>
-            <ProductVisual
+            <ProductGallery
               brand={product.brand}
               model={product.model}
               category={product.category?.name}
-              photo={product.photos?.[0]}
-              className="!aspect-square"
+              photos={product.photos ?? []}
             />
             <div className="mt-4 grid grid-cols-2 gap-3">
               <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.02] px-3 py-3.5">
