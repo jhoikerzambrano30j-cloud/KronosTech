@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import ProductForm from "@/components/product-form";
 import ProductPublish from "@/components/product-publish";
+import ProductPoster from "@/components/product-poster";
 import ProductActions from "@/components/product-actions";
 import { createClient } from "@/lib/supabase/server";
 
@@ -21,7 +22,11 @@ export default async function EditarProductoPage({
   const supabase = await createClient();
   const [{ data: product }, { data: categories }, { data: brands }] =
     await Promise.all([
-      supabase.from("products").select("*").eq("id", id).single(),
+      supabase
+        .from("products")
+        .select("*, category:categories(name,slug)")
+        .eq("id", id)
+        .single(),
       supabase
         .from("categories")
         .select("id,name,slug")
@@ -63,9 +68,14 @@ export default async function EditarProductoPage({
       </p>
 
       {!product.archived_at ? (
-        <div className="mt-6">
-          <ProductPublish product={product} />
-        </div>
+        <>
+          <div className="mt-6">
+            <ProductPublish product={product} />
+          </div>
+          <div className="mt-6">
+            <ProductPoster product={product} />
+          </div>
+        </>
       ) : null}
 
       <div className="mt-8 rounded-2xl border border-white/10 bg-white/[0.02] p-6 md:p-8">

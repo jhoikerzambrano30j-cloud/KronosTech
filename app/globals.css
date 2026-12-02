@@ -2763,3 +2763,191 @@ body {
     width: 100%;
   }
 }
+
+/* ============================================================
+   PUBLICIDAD · IMAGEN DE PRODUCTO CON MARCA
+   ============================================================ */
+.poster-panel {
+  padding: 20px;
+  border: 1px solid rgba(155, 120, 255, 0.24);
+  border-radius: 18px;
+  background:
+    radial-gradient(560px 260px at 8% 0%, rgba(124, 77, 255, 0.2), transparent 70%),
+    radial-gradient(520px 280px at 100% 100%, rgba(95, 232, 255, 0.1), transparent 70%),
+    rgba(7, 5, 12, 0.74);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 18px 44px rgba(20, 8, 45, 0.24);
+}
+.poster-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+.poster-kicker {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  color: #b9a6ff;
+}
+.poster-title {
+  margin-top: 4px;
+  font-family: var(--font-montserrat), sans-serif;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: #f1ecff;
+}
+.poster-format {
+  padding: 6px 11px;
+  border: 1px solid rgba(155, 120, 255, 0.35);
+  border-radius: 999px;
+  background: rgba(124, 77, 255, 0.1);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: #d4c8ff;
+}
+.poster-help {
+  margin-top: 10px;
+  max-width: 670px;
+  font-size: 10px;
+  line-height: 1.7;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.38);
+}
+.poster-layout {
+  display: grid;
+  grid-template-columns: 360px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+  margin-top: 16px;
+}
+.poster-preview {
+  position: relative;
+  padding: 8px;
+  border: 1px solid rgba(155, 120, 255, 0.22);
+  border-radius: 16px;
+  background: #05040a;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+}
+.poster-preview canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 11px;
+}
+.poster-loading {
+  position: absolute;
+  inset: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 11px;
+  background: rgba(5, 4, 10, 0.78);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: #b9f4fb;
+}
+.poster-side {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.poster-note {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 13px 14px;
+  border: 1px solid rgba(95, 232, 255, 0.18);
+  border-radius: 12px;
+  background: rgba(95, 232, 255, 0.05);
+}
+.poster-note b {
+  font-family: var(--font-montserrat), sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: #d8ceff;
+}
+.poster-note span {
+  font-size: 10px;
+  line-height: 1.6;
+  letter-spacing: 0.05em;
+  color: rgba(255, 255, 255, 0.38);
+}
+.poster-download,
+.poster-secondary,
+.poster-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 0 16px;
+  border-radius: 11px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  transition: filter 0.2s ease, background 0.2s ease, border-color 0.2s ease,
+    color 0.2s ease;
+}
+.poster-download {
+  border: 0;
+  background: linear-gradient(135deg, #5fe8ff, #a78bfa);
+  color: #07050c;
+  box-shadow: 0 8px 24px rgba(124, 77, 255, 0.24);
+}
+.poster-download:hover {
+  filter: brightness(1.07);
+}
+.poster-secondary {
+  border: 1px solid rgba(95, 232, 255, 0.32);
+  background: rgba(95, 232, 255, 0.07);
+  color: #c9f7fd;
+}
+.poster-secondary:hover {
+  background: rgba(95, 232, 255, 0.14);
+}
+.poster-ghost {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: transparent;
+  color: rgba(255, 255, 255, 0.45);
+}
+.poster-ghost:hover {
+  border-color: rgba(255, 255, 255, 0.25);
+  color: rgba(255, 255, 255, 0.72);
+}
+.poster-download:disabled,
+.poster-secondary:disabled,
+.poster-ghost:disabled {
+  opacity: 0.4;
+  cursor: wait;
+}
+.poster-hint {
+  font-size: 9px;
+  line-height: 1.6;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.28);
+}
+.poster-error {
+  font-size: 10px;
+  color: #fca5a5;
+}
+
+@media (max-width: 900px) {
+  .poster-layout {
+    grid-template-columns: 1fr;
+  }
+  .poster-preview {
+    max-width: 420px;
+    margin: 0 auto;
+    width: 100%;
+  }
+}
+@media (max-width: 640px) {
+  .poster-panel {
+    padding: 16px;
+  }
+  .poster-title {
+    font-size: 17px;
+  }
+}
