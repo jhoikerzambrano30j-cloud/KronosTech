@@ -25,9 +25,11 @@ const labelClass =
 export default function SaleForm({
   products,
   defaultWarrantyDays = 30,
+  paymentMethods = ["Pago móvil", "Transferencia", "Efectivo", "Zelle", "Binance / USDT"],
 }: {
   products: Product[];
   defaultWarrantyDays?: number;
+  paymentMethods?: string[];
 }) {
   const router = useRouter();
   const [productId, setProductId] = useState(products[0]?.id ?? "");
@@ -41,7 +43,7 @@ export default function SaleForm({
   const [warrantyDays, setWarrantyDays] = useState(
     String(defaultWarrantyDays ?? 30)
   );
-  const [paymentMethod, setPaymentMethod] = useState("Pago móvil");
+  const [paymentMethod, setPaymentMethod] = useState(paymentMethods[0] ?? "Efectivo");
   const [error, setError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const [result, setResult] = useState<{
@@ -308,11 +310,11 @@ export default function SaleForm({
             onChange={(event) => setPaymentMethod(event.target.value)}
             className={inputClass}
           >
-            <option>Pago móvil</option>
-            <option>Transferencia</option>
-            <option>Efectivo</option>
-            <option>Zelle</option>
-            <option>Binance / USDT</option>
+            {paymentMethods.map((method) => (
+              <option key={method} value={method}>
+                {method}
+              </option>
+            ))}
           </select>
         </div>
       </div>

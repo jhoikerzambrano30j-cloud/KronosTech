@@ -6,10 +6,13 @@ import PublicHeader from "@/components/public-header";
 import PublicFooter from "@/components/public-footer";
 import { WHATSAPP_NUMBER } from "@/lib/share-message";
 import { useCart } from "@/components/cart-provider";
+import { useSite } from "@/components/site-provider";
+import PaymentMethods from "@/components/payment-methods";
 import { createClient } from "@/lib/supabase/client";
 
 export default function CarritoPage() {
   const { items, total, setQty, remove, clear, mounted } = useCart();
+  const { settings } = useSite();
   const supabase = useMemo(() => createClient(), []);
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
@@ -89,6 +92,14 @@ export default function CarritoPage() {
             <p className="mt-4 font-heading text-2xl text-[#5FE8FF]">
               ${confirmed.total.toFixed(2)}
             </p>
+            <div className="mt-5 border-t border-white/10 pt-4">
+              <p className="text-[10px] uppercase tracking-[0.18em] text-white/35">
+                {settings.payment.title}
+              </p>
+              <div className="mt-3">
+                <PaymentMethods payment={settings.payment} compact />
+              </div>
+            </div>
             <div className="mt-6 flex flex-wrap gap-3">
               <Link
                 href="/catalogo"
@@ -255,6 +266,15 @@ export default function CarritoPage() {
                 <span className="font-heading text-2xl text-[#5FE8FF]">
                   ${total.toFixed(2)}
                 </span>
+              </div>
+
+              <div className="mt-4 border-t border-white/10 pt-4">
+                <p className="text-[10px] uppercase tracking-[0.18em] text-white/35">
+                  {settings.payment.title}
+                </p>
+                <div className="mt-3">
+                  <PaymentMethods payment={settings.payment} compact />
+                </div>
               </div>
 
               <button

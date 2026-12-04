@@ -33,6 +33,65 @@ export default function SettingsForm({ initial }: { initial: SiteSettings }) {
     }));
   }
 
+  function updatePaymentMethod(
+    index: number,
+    field: "name" | "details" | "enabled",
+    value: string | boolean
+  ) {
+    setSaved(false);
+    setForm((prev) => ({
+      ...prev,
+      payment: {
+        ...prev.payment,
+        methods: prev.payment.methods.map((method, current) =>
+          current === index ? { ...method, [field]: value } : method
+        ),
+      },
+    }));
+  }
+
+  function addPaymentMethod() {
+    setSaved(false);
+    const id =
+      typeof crypto !== "undefined" && "randomUUID" in crypto
+        ? crypto.randomUUID()
+        : `metodo-${Date.now()}`;
+    setForm((prev) => ({
+      ...prev,
+      payment: {
+        ...prev.payment,
+        methods: [
+          ...prev.payment.methods,
+          { id, name: "Nuevo método", details: "", enabled: true },
+        ],
+      },
+    }));
+  }
+
+  function removePaymentMethod(index: number) {
+    setSaved(false);
+    setForm((prev) => ({
+      ...prev,
+      payment: {
+        ...prev.payment,
+        methods: prev.payment.methods.filter(
+          (_, current) => current !== index
+        ),
+      },
+    }));
+  }
+
+  function movePaymentMethod(index: number, direction: -1 | 1) {
+    setSaved(false);
+    setForm((prev) => {
+      const methods = [...prev.payment.methods];
+      const target = index + direction;
+      if (target < 0 || target >= methods.length) return prev;
+      [methods[index], methods[target]] = [methods[target], methods[index]];
+      return { ...prev, payment: { ...prev.payment, methods } };
+    });
+  }
+
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setSaving(true);
@@ -247,6 +306,132 @@ export default function SettingsForm({ initial }: { initial: SiteSettings }) {
               onChange={(e) => setValue("contact", "hours", e.target.value)}
             />
           </div>
+        </div>
+      </section>
+
+      <section className="rounded-2xl border border-white/10 bg-white/[0.02] p-5 md:p-6">
+        <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#5FE8FF]">
+          Pagos
+        </p>
+        <h2 className="mt-2 font-heading text-xl font-semibold">
+          Métodos de pago
+        </h2>
+        <p className="mt-2 max-w-2xl text-xs leading-relaxed text-white/40">
+          Estos datos se usan en el cobro de cada producto, en el carrito y en
+          las ventas. Puedes ordenar, activar o desactivar cada método.
+        </p>
+
+        <div className="mt-5 grid gap-4 md:grid-cols-2">
+          <div>
+            <label className={label}>Título</label>
+            <input
+              className={input}
+              value={form.payment.title}
+              onChange={(e) => setValue("payment", "title", e.target.value)}
+            />
+          </div>
+          <div>
+            <label className={label}>Frase de apoyo</label>
+            <input
+              className={input}
+              value={form.payment.subtitle}
+              onChange={(e) => setValue("payment", "subtitle", e.target.value)}
+            />
+          </div>
+          <div className="md:col-span-2">
+            <label className={label}>Nota final</label>
+            <input
+              className={input}
+              value={form.payment.note}
+              onChange={(e) => setValue("payment", "note", e.target.value)}
+            />
+          </div>
+        </div>
+
+        <div className="mt-5 space-y-3">
+          {form.payment.methods.map((method, index) => (
+            <div
+              key={method.id}
+              className="rounded-xl border border-white/10 bg-black/20 p-4"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="text-[10px] uppercase tracking-[0.18em] text-white/35">
+                  Método {index + 1}
+                </span>
+                <div className="flex items-center gap-1">
+                  <button
+                    type="button"
+                    onClick={() => movePaymentMethod(index, -1)}
+                    disabled={index === 0}
+                    className="rounded-md border border-white/10 px-2 py-1 text-[10px] text-white/45 disabled:opacity-25"
+                    aria-label="Mover arriba"
+                  >
+                    ↑
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => movePaymentMethod(index, 1)}
+                    disabled={index === form.payment.methods.length - 1}
+                    className="rounded-md border border-white/10 px-2 py-1 text-[10px] text-white/45 disabled:opacity-25"
+                    aria-label="Mover abajo"
+                  >
+                    ↓
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => removePaymentMethod(index)}
+                    className="rounded-md border border-red-400/25 px-2 py-1 text-[10px] text-red-300 transition hover:bg-red-400/10"
+                  >
+                    Quitar
+                  </button>
+                </div>
+              </div>
+
+              <div className="mt-3 grid gap-3 md:grid-cols-[1fr_auto]">
+                <input
+                  className={input}
+                  value={method.name}
+                  onChange={(e) =>
+                    updatePaymentMethod(index, "name", e.target.value)
+                  }
+                  placeholder="Pago Móvil, Binance, Zelle…"
+                />
+                <label className="flex items-center gap-2 rounded-xl border border-white/10 px-4 py-3 text-xs text-white/60">
+                  <input
+                    type="checkbox"
+                    checked={method.enabled}
+                    onChange={(e) =>
+                      updatePaymentMethod(index, "enabled", e.target.checked)
+                    }
+                    className="h-4 w-4 accent-[#5FE8FF]"
+                  />
+                  Activo
+                </label>
+              </div>
+
+              <textarea
+                rows={3}
+                className={`${input} mt-3`}
+                value={method.details}
+                onChange={(e) =>
+                  updatePaymentMethod(index, "details", e.target.value)
+                }
+                placeholder={"Banco: ...\nTeléfono: ...\nCédula: ..."}
+              />
+              <p className="mt-2 text-[10px] text-white/30">
+                Una línea por dato. Ejemplo: Banco, teléfono, cédula, correo o
+                red.
+              </p>
+            </div>
+          ))}
+
+          <button
+            type="button"
+            onClick={addPaymentMethod}
+            className="rounded-xl border border-[#5FE8FF]/30 bg-[#5FE8FF]/[0.06] px-4 py-3 text-xs text-[#5FE8FF] transition hover:bg-[#5FE8FF]/10"
+          >
+            + Agregar método de pago
+          </button>
         </div>
       </section>
 

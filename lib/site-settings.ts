@@ -1,6 +1,20 @@
 import { cache } from "react";
 import { createClient } from "@/lib/supabase/server";
 
+export type PaymentMethod = {
+  id: string;
+  name: string;
+  details: string;
+  enabled: boolean;
+};
+
+export type PaymentSettings = {
+  title: string;
+  subtitle: string;
+  note: string;
+  methods: PaymentMethod[];
+};
+
 export type SiteSettings = {
   hero: {
     kicker: string;
@@ -32,6 +46,7 @@ export type SiteSettings = {
     title: string;
     subtitle: string;
   };
+  payment: PaymentSettings;
   footer: {
     tagline: string;
     note: string;
@@ -80,6 +95,38 @@ export const defaultSettings: SiteSettings = {
     subtitle:
       "iPhone, cargadores certificados y accesorios. Calidad premium 100% certificada, factura y garantía real.",
   },
+  payment: {
+    title: "Métodos de pago",
+    subtitle:
+      "Elige el método que prefieras y envíanos el comprobante por WhatsApp.",
+    note: "Todos los pagos se confirman con comprobante.",
+    methods: [
+      {
+        id: "pago-movil",
+        name: "Pago Móvil",
+        details: "",
+        enabled: true,
+      },
+      {
+        id: "binance",
+        name: "Binance / USDT",
+        details: "",
+        enabled: true,
+      },
+      {
+        id: "zelle",
+        name: "Zelle",
+        details: "",
+        enabled: true,
+      },
+      {
+        id: "efectivo",
+        name: "Efectivo",
+        details: "Pago en mano al momento de la entrega.",
+        enabled: true,
+      },
+    ],
+  },
   footer: {
     tagline:
       "Tecnología premium con respaldo real. Equipos verificados, factura y garantía en cada compra.",
@@ -90,12 +137,26 @@ export const defaultSettings: SiteSettings = {
 
 export function normalizeSettings(raw: unknown): SiteSettings {
   const value = (raw ?? {}) as Partial<SiteSettings>;
+  const payment = value.payment;
+  const paymentMethods = Array.isArray(payment?.methods)
+    ? payment.methods.map((method, index) => ({
+        id: String(method?.id || `metodo-${index + 1}`),
+        name: String(method?.name ?? ""),
+        details: String(method?.details ?? ""),
+        enabled: method?.enabled !== false,
+      }))
+    : defaultSettings.payment.methods;
 
   return {
     hero: { ...defaultSettings.hero, ...(value.hero ?? {}) },
     contact: { ...defaultSettings.contact, ...(value.contact ?? {}) },
     home: { ...defaultSettings.home, ...(value.home ?? {}) },
     catalog: { ...defaultSettings.catalog, ...(value.catalog ?? {}) },
+    payment: {
+      ...defaultSettings.payment,
+      ...(payment ?? {}),
+      methods: paymentMethods,
+    },
     footer: { ...defaultSettings.footer, ...(value.footer ?? {}) },
     store: {
       ...defaultSettings.store,

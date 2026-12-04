@@ -3088,3 +3088,310 @@ body {
     height: 20px;
   }
 }
+
+/* ============================================================
+   MÉTODOS DE PAGO Y COBRO POR PRODUCTO
+   ============================================================ */
+.payment-methods {
+  display: grid;
+  gap: 8px;
+}
+.payment-methods.is-compact {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.payment-method {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 11px 12px;
+  border: 1px solid rgba(155, 120, 255, 0.2);
+  border-radius: 11px;
+  background: linear-gradient(
+    135deg,
+    rgba(124, 77, 255, 0.1),
+    rgba(5, 4, 10, 0.4)
+  );
+}
+.payment-method-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+  border-radius: 9px;
+  border: 1px solid rgba(95, 232, 255, 0.32);
+  background: linear-gradient(
+    135deg,
+    rgba(95, 232, 255, 0.16),
+    rgba(124, 77, 255, 0.24)
+  );
+  color: #d9f8fd;
+  font-size: 11px;
+  font-weight: 700;
+}
+.payment-method-copy {
+  min-width: 0;
+}
+.payment-method-copy b {
+  display: block;
+  font-family: var(--font-montserrat), sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: #f1ecff;
+}
+.payment-method-copy > span {
+  display: block;
+  margin-top: 3px;
+}
+.payment-line {
+  display: block;
+  font-size: 9px;
+  line-height: 1.55;
+  letter-spacing: 0.02em;
+  color: rgba(255, 255, 255, 0.42);
+  word-break: break-word;
+}
+.payment-line-muted {
+  color: rgba(255, 255, 255, 0.28);
+}
+.payment-empty {
+  padding: 10px 12px;
+  border: 1px dashed rgba(155, 120, 255, 0.25);
+  border-radius: 10px;
+  font-size: 9px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.charge-panel {
+  padding: 20px;
+  border: 1px solid rgba(95, 232, 255, 0.24);
+  border-radius: 18px;
+  background:
+    radial-gradient(520px 240px at 10% 0%, rgba(95, 232, 255, 0.12), transparent 70%),
+    radial-gradient(500px 260px at 100% 100%, rgba(124, 77, 255, 0.18), transparent 70%),
+    rgba(7, 5, 12, 0.74);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 18px 44px rgba(20, 8, 45, 0.22);
+}
+.charge-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+.charge-kicker {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  color: #9fe7f0;
+}
+.charge-title {
+  margin-top: 4px;
+  font-family: var(--font-montserrat), sans-serif;
+  font-size: 19px;
+  font-weight: 600;
+  color: #f1ecff;
+}
+.charge-badge {
+  padding: 6px 11px;
+  border: 1px solid rgba(95, 232, 255, 0.3);
+  border-radius: 999px;
+  background: rgba(95, 232, 255, 0.07);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  color: #b9f4fb;
+}
+.charge-help {
+  margin-top: 10px;
+  max-width: 650px;
+  font-size: 10px;
+  line-height: 1.7;
+  letter-spacing: 0.05em;
+  color: rgba(255, 255, 255, 0.38);
+}
+.charge-layout {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 16px;
+  align-items: start;
+  margin-top: 16px;
+}
+.charge-preview {
+  padding: 16px;
+  border: 1px solid rgba(155, 120, 255, 0.28);
+  border-radius: 15px;
+  background:
+    radial-gradient(420px 220px at 10% 0%, rgba(124, 77, 255, 0.22), transparent 70%),
+    #06040c;
+}
+.charge-preview-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: #c7b6ff;
+}
+.charge-preview-head span:last-child {
+  color: #9fe7f0;
+}
+.charge-product {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-top: 14px;
+}
+.charge-product img {
+  width: 52px;
+  height: 52px;
+  flex: 0 0 52px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  object-fit: cover;
+  background: #05040a;
+}
+.charge-product span {
+  display: block;
+  font-size: 8px;
+  letter-spacing: 0.12em;
+  color: rgba(255, 255, 255, 0.35);
+}
+.charge-product b {
+  display: block;
+  margin-top: 3px;
+  font-family: var(--font-montserrat), sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #f1ecff;
+}
+.charge-amount {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 15px;
+  padding-top: 13px;
+  border-top: 1px solid rgba(155, 120, 255, 0.18);
+}
+.charge-amount span {
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  color: rgba(255, 255, 255, 0.38);
+}
+.charge-amount b {
+  font-family: var(--font-montserrat), sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: #5fe8ff;
+}
+.charge-methods {
+  margin-top: 14px;
+}
+.charge-methods > p {
+  margin-bottom: 7px;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: #c7b6ff;
+}
+.charge-note {
+  margin-top: 12px;
+  font-size: 9px;
+  line-height: 1.6;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.3);
+}
+.charge-side {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.charge-share,
+.charge-copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 0 16px;
+  border-radius: 11px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  transition: filter 0.2s ease, background 0.2s ease;
+}
+.charge-share {
+  background: linear-gradient(135deg, #5fe8ff, #a78bfa);
+  color: #07050c;
+  box-shadow: 0 8px 24px rgba(124, 77, 255, 0.22);
+}
+.charge-share:hover {
+  filter: brightness(1.07);
+}
+.charge-copy {
+  border: 1px solid rgba(95, 232, 255, 0.32);
+  background: rgba(95, 232, 255, 0.07);
+  color: #c9f7fd;
+}
+.charge-copy:hover {
+  background: rgba(95, 232, 255, 0.14);
+}
+.charge-share:disabled,
+.charge-copy:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.charge-hint {
+  font-size: 9px;
+  line-height: 1.6;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.28);
+}
+.charge-config {
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  color: #9fe7f0;
+}
+.charge-config:hover {
+  color: #fff;
+}
+.charge-warning {
+  padding: 11px 12px;
+  border: 1px solid rgba(251, 191, 36, 0.25);
+  border-radius: 10px;
+  background: rgba(251, 191, 36, 0.06);
+  font-size: 9px;
+  line-height: 1.6;
+  color: #fcd34d;
+}
+.charge-warning a {
+  color: #fde68a;
+  text-decoration: underline;
+}
+
+@media (max-width: 900px) {
+  .charge-layout {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 640px) {
+  .charge-panel {
+    padding: 16px;
+  }
+  .payment-methods.is-compact {
+    grid-template-columns: 1fr;
+  }
+  .charge-title {
+    font-size: 17px;
+  }
+}
+
+/* El cobro necesita una columna para que los datos bancarios respiren */
+.charge-methods .payment-methods.is-compact {
+  grid-template-columns: 1fr;
+}

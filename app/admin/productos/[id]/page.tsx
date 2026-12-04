@@ -4,7 +4,9 @@ import ProductForm from "@/components/product-form";
 import ProductPublish from "@/components/product-publish";
 import ProductPoster from "@/components/product-poster";
 import ProductActions from "@/components/product-actions";
+import ProductCharge from "@/components/product-charge";
 import { createClient } from "@/lib/supabase/server";
+import { getSiteSettings } from "@/lib/site-settings";
 
 export const dynamic = "force-dynamic";
 
@@ -20,7 +22,7 @@ export default async function EditarProductoPage({
   }
 
   const supabase = await createClient();
-  const [{ data: product }, { data: categories }, { data: brands }] =
+  const [{ data: product }, { data: categories }, { data: brands }, settings] =
     await Promise.all([
       supabase
         .from("products")
@@ -37,6 +39,7 @@ export default async function EditarProductoPage({
         .select("id,name")
         .eq("active", true)
         .order("sort_order", { ascending: true }),
+      getSiteSettings(),
     ]);
 
   if (!product) {
@@ -74,6 +77,9 @@ export default async function EditarProductoPage({
           </div>
           <div className="mt-6">
             <ProductPoster product={product} />
+          </div>
+          <div className="mt-6">
+            <ProductCharge product={product} payment={settings.payment} />
           </div>
         </>
       ) : null}
